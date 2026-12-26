@@ -10,74 +10,138 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding-bottom:76px;min-height:100vh}
 header{padding:14px;text-align:center;border-bottom:1px solid var(--border);background:var(--card);position:sticky;top:0;z-index:10}
-header h1{font-size:1.1rem;display:flex;gap:6px;justify-content:center;align-items:center}
+header h1{font-size:1.05rem;display:flex;gap:6px;justify-content:center;align-items:center}
 main{padding:12px;max-width:640px;margin:auto}
 .tab{display:none}
 .tab.active{display:block}
 .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px}
-.card h2{font-size:.98rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none}
-.card h2 .arrow{color:var(--muted);font-size:.8rem;transition:.2s}
+.card h2{font-size:.95rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none}
+.card h2 .arrow{color:var(--muted);font-size:.75rem;transition:.2s}
 .card.open h2 .arrow{transform:rotate(180deg)}
 .card .body{display:none}
 .card.open .body{display:block;margin-top:10px}
-.score{font-size:48px;font-weight:900;text-align:center;margin:4px 0;color:var(--bad)}
+.score{font-size:44px;font-weight:900;text-align:center;margin:4px 0;color:var(--bad)}
 .bar{height:10px;background:var(--border);border-radius:99px;overflow:hidden}
 .bar>div{height:100%;width:0;background:var(--bad);transition:.3s;border-radius:99px}
-label.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;font-size:.9rem;border-bottom:1px solid var(--border);cursor:pointer}
+label.chk{display:flex;gap:10px;align-items:flex-start;padding:9px 4px;font-size:.88rem;border-bottom:1px solid var(--border);cursor:pointer}
 label.chk:last-child{border-bottom:0}
 input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);margin-top:2px;flex-shrink:0}
-input[type=text],input[type=password]{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:#0f172a;color:var(--text);font-size:16px;outline:none}
-input:focus{border-color:var(--accent)}
-button{padding:12px 16px;border:0;border-radius:10px;background:var(--accent);color:#0f172a;font-weight:700;cursor:pointer;font-size:.95rem;width:100%;font-family:inherit}
+input[type=text],input[type=password],select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid var(--border);background:#0f172a;color:var(--text);font-size:15px;outline:none;font-family:inherit}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+textarea{resize:vertical;min-height:60px}
+button{padding:11px 14px;border:0;border-radius:10px;background:var(--accent);color:#0f172a;font-weight:700;cursor:pointer;font-size:.9rem;width:100%;font-family:inherit}
 button:active{transform:scale(.97)}
-.msg{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.4}
-.flag{display:flex;gap:8px;padding:8px 10px;background:#0f172a;border-radius:8px;margin-top:6px;font-size:.84rem;border-left:3px solid var(--warn);line-height:1.4}
+.btn-sm{padding:7px 10px;font-size:.8rem;width:auto}
+.btn-danger{background:var(--bad);color:#fff}
+.btn-ghost{background:#0f172a;color:var(--accent);border:1px solid var(--border)}
+.msg{font-size:.8rem;color:var(--muted);margin-top:6px;line-height:1.45}
+.flag{display:flex;gap:8px;padding:8px 10px;background:#0f172a;border-radius:8px;margin-top:6px;font-size:.82rem;border-left:3px solid var(--warn);line-height:1.4}
 .flag.bad{border-color:var(--bad)}
 .flag.ok{border-color:var(--ok)}
-.tip{font-size:.9rem;line-height:1.55;padding:6px 0;border-bottom:1px solid var(--border)}
+.tip{font-size:.87rem;line-height:1.55;padding:6px 0;border-bottom:1px solid var(--border)}
 .tip:last-child{border-bottom:0}
+.tip b{color:var(--accent)}
+.warnbox{background:#1f1a0a;border:1px solid #92400e;border-left:4px solid var(--warn);border-radius:10px;padding:12px;margin:10px 0;font-size:.85rem;line-height:1.55}
+.warnbox b{color:var(--warn)}
+.dangerbox{background:#1f0a0a;border:1px solid #7f1d1d;border-left:4px solid var(--bad);border-radius:10px;padding:12px;margin:10px 0;font-size:.85rem;line-height:1.55}
+.dangerbox b{color:var(--bad)}
+.okbox{background:#0a1f12;border:1px solid #14532d;border-left:4px solid var(--ok);border-radius:10px;padding:12px;margin:10px 0;font-size:.85rem;line-height:1.55}
+.okbox b{color:var(--ok)}
+.step{display:flex;gap:10px;padding:8px 0;font-size:.87rem;line-height:1.5;border-bottom:1px solid var(--border)}
+.step:last-child{border-bottom:0}
+.step .num{background:var(--accent);color:#0f172a;font-weight:800;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;margin-top:2px}
 .nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--border);z-index:20}
-.nav button{flex:1;background:none;color:var(--muted);font-size:.65rem;font-weight:600;padding:8px 2px;border-radius:0;display:flex;flex-direction:column;align-items:center;gap:2px;width:auto}
-.nav button .ico{font-size:1.3rem;line-height:1}
+.nav button{flex:1;background:none;color:var(--muted);font-size:.58rem;font-weight:600;padding:7px 2px;border-radius:0;display:flex;flex-direction:column;align-items:center;gap:2px;width:auto}
+.nav button .ico{font-size:1.2rem;line-height:1}
 .nav button.active{color:var(--accent)}
-.lnk{display:block;padding:12px;background:#0f172a;border-radius:10px;margin:6px 0;color:var(--accent);text-decoration:none;font-size:.88rem;border:1px solid var(--border)}
-.lnk small{color:var(--muted);display:block;font-size:.72rem;margin-top:2px}
-.emg{display:flex;gap:12px;padding:14px;background:#0f172a;border-radius:12px;text-decoration:none;color:var(--text);border:1px solid var(--border);margin-bottom:8px;align-items:center}
+.lnk{display:block;padding:11px;background:#0f172a;border-radius:10px;margin:6px 0;color:var(--accent);text-decoration:none;font-size:.85rem;border:1px solid var(--border)}
+.lnk small{color:var(--muted);display:block;font-size:.7rem;margin-top:2px}
+.emg{display:flex;gap:12px;padding:13px;background:#0f172a;border-radius:12px;text-decoration:none;color:var(--text);border:1px solid var(--border);margin-bottom:8px;align-items:center}
 .emg:active{background:var(--card)}
-.emg .ico{font-size:1.6rem;flex-shrink:0}
-.emg b{display:block;font-size:.92rem}
-.emg small{color:var(--muted);font-size:.76rem}
+.emg .ico{font-size:1.5rem;flex-shrink:0}
+.emg b{display:block;font-size:.88rem}
+.emg small{color:var(--muted);font-size:.72rem}
 .center{text-align:center}
-.pw-wrap{margin-top:4px}
-@media(max-width:360px){.score{font-size:40px}header h1{font-size:1rem}}
+.row{display:flex;gap:8px;align-items:center;margin-top:8px}
+.row>*{flex:1}
+.row .btn-sm{flex:0 0 auto}
+.chk-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chk-row label{display:flex;gap:6px;align-items:center;font-size:.82rem;padding:6px 10px;background:#0f172a;border-radius:8px;border:1px solid var(--border);cursor:pointer}
+.gen-out{font-family:ui-monospace,Menlo,monospace;font-size:.95rem;padding:11px;background:#0f172a;border-radius:10px;border:1px solid var(--border);margin-top:8px;word-break:break-all;min-height:42px;color:var(--accent)}
+.log-item{background:#0f172a;border:1px solid var(--border);border-radius:10px;padding:10px;margin-top:8px;font-size:.82rem}
+.log-item .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.72rem;margin-bottom:4px}
+.log-item .del{background:none;color:var(--bad);padding:2px 6px;font-size:.72rem;width:auto;border:0}
+.ec-card{background:#0f172a;border:1px solid var(--border);border-radius:10px;padding:14px;font-size:.85rem;line-height:1.7}
+.ec-card b{color:var(--accent)}
+.divider{height:1px;background:var(--border);margin:12px 0}
+@media(max-width:360px){.score{font-size:38px}header h1{font-size:.95rem}.nav button{font-size:.5rem}}
 </style>
 </head>
 <body>
-<header><h1>🛡️ Cyber Self-Defence</h1></header>
+<header>
+  <h1>🛡️ <span>Cyber Self-Defence</span></h1>
+</header>
 <main>
 
-<!-- ============ DASHBOARD ============ -->
-<section id="tab-dash" class="tab active">
+<!-- ================= HOME ================= -->
+<section id="tab-home" class="tab active">
   <div class="card center">
     <div class="msg" style="margin:0">Aapka Security Score</div>
     <div class="score" id="scoreTxt">0%</div>
     <div class="bar"><div id="scoreBar"></div></div>
     <div class="msg">Tools tab me checklist complete karo</div>
   </div>
+
   <div class="card open">
-    <h2 onclick="toggleCard(this)">Aaj ke 3 zaroori kaam <span class="arrow">▼</span></h2>
+    <h2 onclick="toggleCard(this)">📅 Weekly Review <span class="arrow">▼</span></h2>
+    <div class="body">
+      <div class="msg" id="reviewStatus">Abhi tak review nahi kiya</div>
+      <button class="btn-ghost" style="margin-top:8px" onclick="markReview()">✅ Aaj review complete kiya</button>
+      <div class="msg" style="margin-top:8px">Har Sunday ye button dabao — score, backups, 2FA dobara check karo.</div>
+    </div>
+  </div>
+
+  <div class="card open">
+    <h2 onclick="toggleCard(this)">🎯 Aaj ke 3 zaroori kaam <span class="arrow">▼</span></h2>
     <div class="body">
       <div class="tip">🔑 Har account ka alag strong password use karo</div>
       <div class="tip">🔐 2FA authenticator app se on karo (SMS se better)</div>
       <div class="tip">💾 Backup 3-2-1 rule follow karo</div>
     </div>
   </div>
+
   <div class="card">
-    <div class="msg center" style="margin:0">📵 Sab data sirf aapke phone me save hota hai. Koi server nahi.</div>
+    <h2 onclick="toggleCard(this)">💾 Export / Import Data <span class="arrow">▼</span></h2>
+    <div class="body">
+      <div class="msg">Apna pura data JSON file me backup karo. Naya phone me import kar sakte ho.</div>
+      <div class="row">
+        <button class="btn-sm" onclick="exportData()">⬇️ Export</button>
+        <label class="btn-sm btn-ghost" style="text-align:center;cursor:pointer;padding:8px 10px;border-radius:10px;border:1px solid var(--border);color:var(--accent);font-weight:700;font-size:.8rem">
+          ⬆️ Import
+          <input type="file" accept=".json" onchange="importData(event)" style="display:none">
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 onclick="toggleCard(this)">🔌 Server Sync (Coming soon) <span class="arrow">▼</span></h2>
+    <div class="body">
+      <div class="msg">Jab server banaoge tab ye details bharo. Abhi data local hi rahega.</div>
+      <input type="text" id="srvUrl" placeholder="https://your-server.com/api/sync" style="margin-top:8px">
+      <input type="password" id="srvKey" placeholder="API Key (optional)" style="margin-top:8px">
+      <button class="btn-ghost" style="margin-top:8px" onclick="saveServer()">Save settings</button>
+      <div class="msg" id="srvStatus"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="msg center" style="margin:0">📵 Sab data sirf aapke phone me. Koi server nahi. Ye app sirf defensive hai.</div>
   </div>
 </section>
 
-<!-- ============ TOOLS ============ -->
+<!-- ================= TOOLS ================= -->
 <section id="tab-tools" class="tab">
   <div class="card">
     <h2 onclick="toggleCard(this)">🔑 Password Strength Checker <span class="arrow">▼</span></h2>
@@ -89,8 +153,41 @@ button:active{transform:scale(.97)}
   </div>
 
   <div class="card">
+    <h2 onclick="toggleCard(this)">🔐 Password Generator <span class="arrow">▼</span></h2>
+    <div class="body">
+      <div class="msg">Length: <b id="genLenVal">16</b></div>
+      <input type="range" id="genLen" min="8" max="32" value="16" oninput="document.getElementById('genLenVal').textContent=this.value">
+      <div class="chk-row">
+        <label><input type="checkbox" id="genLo" checked> abc</label>
+        <label><input type="checkbox" id="genUp" checked> ABC</label>
+        <label><input type="checkbox" id="genDi" checked> 123</label>
+        <label><input type="checkbox" id="genSy" checked> !@#</label>
+        <label><input type="checkbox" id="genAm"> no 0O1l</label>
+      </div>
+      <button onclick="genPw()">Generate</button>
+      <div class="gen-out" id="genOut">—</div>
+      <button class="btn-ghost btn-sm" style="margin-top:8px" onclick="copyPw()">📋 Copy</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 onclick="toggleCard(this)">🛡️ Password Breach Check <span class="arrow">▼</span></h2>
+    <div class="body">
+      <input type="password" id="bcIn" placeholder="Password type karo (kabhi upload nahi hota)" autocomplete="off">
+      <button onclick="breachCheck()" style="margin-top:8px">Check (HIBP)</button>
+      <div id="bcOut" style="margin-top:8px"></div>
+      <div class="msg">Sirf SHA-1 hash ke pehle 5 chars bheje jaate hain. Password kabhi nahi. Internet chahiye.</div>
+    </div>
+  </div>
+
+  <div class="card">
     <h2 onclick="toggleCard(this)">🔐 2FA Tracker <span class="arrow">▼</span></h2>
     <div class="body" id="twofaList"></div>
+  </div>
+
+  <div class="card">
+    <h2 onclick="toggleCard(this)">🗝️ Recovery Codes Tracker <span class="arrow">▼</span></h2>
+    <div class="body" id="recList"></div>
   </div>
 
   <div class="card">
@@ -104,12 +201,42 @@ button:active{transform:scale(.97)}
   </div>
 
   <div class="card">
+    <h2 onclick="toggleCard(this)">📱 Phone App Audit <span class="arrow">▼</span></h2>
+    <div class="body" id="phoneList"></div>
+  </div>
+
+  <div class="card">
+    <h2 onclick="toggleCard(this)">📵 SIM Swap Protection <span class="arrow">▼</span></h2>
+    <div class="body" id="simList"></div>
+  </div>
+
+  <div class="card">
+    <h2 onclick="toggleCard(this)">📶 Wi-Fi Safety <span class="arrow">▼</span></h2>
+    <div class="body" id="wifiList"></div>
+  </div>
+
+  <div class="card">
+    <h2 onclick="toggleCard(this)">💳 Credit Card Safety <span class="arrow">▼</span></h2>
+    <div class="body" id="cardList"></div>
+  </div>
+
+  <div class="card">
+    <h2 onclick="toggleCard(this)">📍 Location Privacy <span class="arrow">▼</span></h2>
+    <div class="body" id="locList"></div>
+  </div>
+
+  <div class="card">
+    <h2 onclick="toggleCard(this)">🚫 Fake App Check <span class="arrow">▼</span></h2>
+    <div class="body" id="fakeList"></div>
+  </div>
+
+  <div class="card">
     <h2 onclick="toggleCard(this)">🔗 Link Safety Checker <span class="arrow">▼</span></h2>
     <div class="body">
       <input type="text" id="urlIn" placeholder="URL paste karo (offline check)" autocomplete="off">
       <button onclick="checkUrl()" style="margin-top:8px">Check</button>
       <div id="urlOut" style="margin-top:8px"></div>
-      <div class="msg">Ye offline pattern check hai. 100% guarantee nahi. Unknown link pe login/OTP/PIN kabhi nahi.</div>
+      <div class="msg">Offline pattern check. 100% guarantee nahi. Unknown link pe login/OTP/PIN kabhi nahi.</div>
     </div>
   </div>
 
@@ -119,69 +246,384 @@ button:active{transform:scale(.97)}
       <a class="lnk" href="https://tryhackme.com" target="_blank" rel="noopener">TryHackMe<small>Beginner-friendly rooms</small></a>
       <a class="lnk" href="https://portswigger.net/web-security" target="_blank" rel="noopener">PortSwigger Academy<small>Web security labs</small></a>
       <a class="lnk" href="https://overthewire.org/wargames/bandit/" target="_blank" rel="noopener">OverTheWire Bandit<small>Linux basics</small></a>
-      <div class="msg">Sirf authorized labs / apne devices par practice karo.</div>
     </div>
   </div>
 </section>
 
-<!-- ============ FAMILY ============ -->
-<section id="tab-family" class="tab">
+<!-- ================= GUIDE ================= -->
+<section id="tab-guide" class="tab">
+
+  <!-- LOAN SPAM -->
   <div class="card open">
-    <h2 onclick="toggleCard(this)">👨‍👩‍👧 Bachchon ke liye <span class="arrow">▼</span></h2>
+    <h2 onclick="toggleCard(this)">🎯 Loan Spam se kaise bachein <span class="arrow">▼</span></h2>
     <div class="body">
-      <div class="tip">• Screen time + parental controls on karo</div>
-      <div class="tip">• Unknown game/app download mat karne do</div>
-      <div class="tip">• In-game purchase ke liye password maango</div>
-      <div class="tip">• Stranger se chat/meet ki baat karo</div>
+      <div class="warnbox">
+        <b>Kyun aate hain?</b> Aapka credit score high hai, isliye banks/NBFCs aur unke agents aapko target karte hain. Data leak ki wajah se aapka number spam lists me hai. Roz naye numbers se message aate hain.
+      </div>
+      <div class="msg" style="margin-bottom:8px">Ye 4 kaam karo — ek saath:</div>
+      <div class="step"><span class="num">1</span><span><b>WhatsApp me Block + Report</b> — sirf block mat karo, "Report" bhi karo. Chat kholo → number par tap → Block + Report.</span></div>
+      <div class="step"><span class="num">2</span><span><b>TRAI 1909 par complaint</b> — 1909 par call karo ya SMS bhejo: <code>UCC, 98XXXXXXXX, DD/MM/YY</code>. Ye India ka official spam complaint number hai.</span></div>
+      <div class="step"><span class="num">3</span><span><b>DND register karo</b> — TRAI DND app me "Banking/Insurance/Financial" category select karo.</span></div>
+      <div class="step"><span class="num">4</span><span><b>cybercrime.gov.in par report</b> — kisi bhi suspicious link ya number ko report karo.</span></div>
+      <div class="divider"></div>
+      <div class="dangerbox">
+        <b>⚠️ Loan scam ke red flags:</b><br>
+        • "Processing fee" pehle maange — asli bank nahi karta<br>
+        • "Guaranteed approval without CIBIL" — jhooth<br>
+        • WhatsApp pe OTP/PIN/UPI PIN maange — <b>kabhi mat do</b><br>
+        • APK file download karne ko bole — install mat karo<br>
+        • "Loan approved, click here" — link kabhi mat kholo
+      </div>
+      <div class="okbox">
+        <b>✅ Apna CIBIL khud check karo</b> — saal me ek baar free (RBI rule). Official: <b>cibil.com</b>, <b>experian.in</b>, <b>crifhighmark.com</b>.
+      </div>
     </div>
   </div>
+
+  <!-- HACK PROTECTION -->
   <div class="card">
-    <h2 onclick="toggleCard(this)">👴 Buzurgon ke liye <span class="arrow">▼</span></h2>
+    <h2 onclick="toggleCard(this)">📱 Phone + Data hack se kaise bachein <span class="arrow">▼</span></h2>
     <div class="body">
-      <div class="tip">• "Bank se hoon" phone kare to OTP/PIN kabhi mat do</div>
-      <div class="tip">• Lottery/prize call = scam</div>
-      <div class="tip">• UPI "request money" accept mat karo without verify</div>
-      <div class="tip">• Suspicious call turant cut karo, family ko batao</div>
+      <div class="warnbox"><b>🔑 Passwords</b></div>
+      <div class="step"><span class="num">✓</span><span>Har account ka <b>alag password</b>. Ek leak = sab leak.</span></div>
+      <div class="step"><span class="num">✓</span><span>12+ characters, capital + small + number + symbol.</span></div>
+      <div class="step"><span class="num">✓</span><span>Password manager use karo (Bitwarden free hai).</span></div>
+
+      <div class="warnbox" style="margin-top:12px"><b>🔐 2FA</b></div>
+      <div class="step"><span class="num">✓</span><span>Email, bank, WhatsApp, social media — sab me <b>2FA on karo</b>.</span></div>
+      <div class="step"><span class="num">✓</span><span>Authenticator app (Google Authenticator, Aegis) use karo — SMS 2FA se better.</span></div>
+      <div class="step"><span class="num">✓</span><span>Recovery codes safe jagah rakho.</span></div>
+
+      <div class="warnbox" style="margin-top:12px"><b>💳 OTP, PIN, UPI</b></div>
+      <div class="step"><span class="num">✓</span><span><b>OTP, ATM PIN, UPI PIN, CVV — kisi ko kabhi mat do</b>.</span></div>
+      <div class="step"><span class="num">✓</span><span>UPI pe "request money" accept karne ke liye PIN nahi lagta — PIN tab lagta hai jab aap paise bhej rahe ho.</span></div>
+
+      <div class="warnbox" style="margin-top:12px"><b>🚨 Phone kho jaye to</b></div>
+      <div class="step"><span class="num">1</span><span>Google Find My Device — locate, lock, erase.</span></div>
+      <div class="step"><span class="num">2</span><span><b>ceir.gov.in</b> par IMEI report karo — government phone block kar sakti hai.</span></div>
+      <div class="step"><span class="num">3</span><span>SIM block karwao, naya SIM lo.</span></div>
+      <div class="step"><span class="num">4</span><span>Passwords change karo (clean device se).</span></div>
+      <div class="step"><span class="num">5</span><span>Police complaint + cybercrime.gov.in</span></div>
     </div>
   </div>
+
+  <!-- AUTOPAY -->
   <div class="card">
-    <h2 onclick="toggleCard(this)">💑 Ghar ke sabhi members <span class="arrow">▼</span></h2>
+    <h2 onclick="toggleCard(this)">💳 Autopay — khatra aur kaise band karein <span class="arrow">▼</span></h2>
     <div class="body">
-      <div class="tip">• Har account ka alag password + password manager</div>
-      <div class="tip">• Authenticator app se 2FA on karo</div>
-      <div class="tip">• Public Wi-Fi pe banking mat karo</div>
-      <div class="tip">• Bank SMS/email alerts on rakho</div>
-      <div class="tip">• Ek "safe word" family me rakho — call pe verify karne ke liye</div>
+      <div class="dangerbox">
+        <b>⚠️ Autopay kya hai?</b><br>
+        Jab aap subscription lete ho, app ek "mandate" sign karwa deti hai. Har mahine/inteval pe paisa apne aap kat jaata hai — bina OTP/PIN.<br><br>
+        <b>Sabse bada khatra:</b> Free trial → 1 mahine baad paid → aap bhool jaate ho → <b>saalon tak paisa katta rehta hai</b>.
+      </div>
+      <div class="warnbox">
+        <b>🎯 Kahan-kahan chhupa hota hai:</b><br>
+        • Free trial wale apps (OTT, fitness, photo editing, VPN)<br>
+        • Gaming subscriptions<br>
+        • Cloud storage plans<br>
+        • Google Play / Apple subscriptions<br>
+        • Times Prime, Zomato Gold, Swiggy One<br>
+        • Unknown apps jo silently subscribe kar deti hain
+      </div>
+      <div class="okbox">
+        <b>✅ RBI Rule:</b> Autopay debit hone se <b>24 ghante pehle</b> notification aana chahiye. Nahi aata — RBI ko report karo.
+      </div>
+      <div class="divider"></div>
+      <div class="msg" style="margin-bottom:8px"><b>🔍 Kaise check karein:</b></div>
+      <div class="step"><span class="num">1</span><span><b>UPI apps:</b> GPay/PhonePe/Paytm → profile → "Autopay" / "Mandates"</span></div>
+      <div class="step"><span class="num">2</span><span><b>Bank net banking:</b> "Standing Instructions" / "Recurring Payments"</span></div>
+      <div class="step"><span class="num">3</span><span><b>Credit card:</b> Monthly statement me "recurring" charges</span></div>
+      <div class="step"><span class="num">4</span><span><b>Google Play:</b> Play Store → profile → Payments & subscriptions → Subscriptions</span></div>
+      <div class="step"><span class="num">5</span><span><b>Email me:</b> "subscription", "renewal", "auto-debit" search karo</span></div>
+      <div class="divider"></div>
+      <div class="msg" style="margin-bottom:8px"><b>❌ Cancel kaise karein:</b></div>
+      <div class="step"><span class="num">1</span><span>UPI Autopay → cancel mandate</span></div>
+      <div class="step"><span class="num">2</span><span>Google Play → Subscriptions → cancel</span></div>
+      <div class="step"><span class="num">3</span><span>Bank standing instruction cancel</span></div>
+      <div class="step"><span class="num">4</span><span>App ke andar Settings → Subscription → Cancel</span></div>
+      <div class="step"><span class="num">5</span><span>Samajh na aaye — card block karwao, naya card lo</span></div>
+      <div class="okbox">
+        <b>🛡️ Safe tarika:</b><br>
+        • Free trial lete waqt calendar reminder lagao<br>
+        • Trial ke turant baad cancel karo (service tab tak chalegi)<br>
+        • Har mahine autopay list check karo
+      </div>
+      <div class="msg"><b>Complaint:</b> Bank → <b>RBI Ombudsman</b> (rbi.org.in → Complaints) → cybercrime.gov.in → <b>1930</b></div>
     </div>
   </div>
+
+  <!-- CREDIT CARD CONTROL (NEW) -->
   <div class="card">
-    <h2 onclick="toggleCard(this)">📱 Phone settings <span class="arrow">▼</span></h2>
+    <h2 onclick="toggleCard(this)">💳 Credit Card Control — limit aur safety <span class="arrow">▼</span></h2>
     <div class="body">
-      <div class="tip">• Play Protect on rakho</div>
-      <div class="tip">• Unknown sources se install band karo</div>
-      <div class="tip">• App permissions regular review karo</div>
-      <div class="tip">• Screen lock + biometric on rakho</div>
-      <div class="tip">• Phone find/lock feature on rakho</div>
+      <div class="okbox">
+        <b>✅ Sabse zaroori:</b> Bank aapko <b>limit khud set karne</b> ka option deta hai. Aap daily limit, online limit, international usage — sab apne hisaab se control kar sakte ho. <b>Iska use karo</b> — scammer ko card mila bhi to zyada se zyada kitna hi nikaal payega.
+      </div>
+
+      <div class="warnbox">
+        <b>🎯 Ye 6 settings har credit card me hoti hain:</b><br>
+        • <b>Daily transaction limit</b> — ek din me kitna kharch ho sakta hai<br>
+        • <b>Online transaction limit</b> — internet purchases ki limit<br>
+        • <b>POS limit</b> — dukaan pe swipe ki limit<br>
+        • <b>ATM withdrawal limit</b> — cash nikalne ki limit<br>
+        • <b>International usage</b> — videsh me chalega ya nahi (ON/OFF)<br>
+        • <b>Contactless (Tap & Pay) limit</b> — ₹5000 tak bina PIN
+      </div>
+
+      <div class="divider"></div>
+      <div class="msg" style="margin-bottom:8px"><b>🔧 Kaise set karein (tarika):</b></div>
+      <div class="step"><span class="num">1</span><span><b>Bank app / net banking:</b> Login → Credit Card section → "Manage Card" / "Set Limits" / "Card Controls" dhundo. Yahan sab limits aur toggles milenge.</span></div>
+      <div class="step"><span class="num">2</span><span><b>SMS/IVR:</b> Kai banks SMS se limit change karne dete hain (jaise HDFC ka "LIMIT" SMS). Bank ko call karke bhi kar sakte ho.</span></div>
+      <div class="step"><span class="num">3</span><span><b>Customer care:</b> 1800-XXXX (card ke peeche likha hota hai) — bol "credit card limit change karni hai".</span></div>
+
+      <div class="divider"></div>
+      <div class="msg" style="margin-bottom:8px"><b>🛡️ Smart settings (recommended):</b></div>
+      <div class="step"><span class="num">✓</span><span><b>International usage OFF</b> rakho — jab tak videsh na jao. Yahi sabse zyada fraud hota hai.</span></div>
+      <div class="step"><span class="num">✓</span><span><b>Online limit</b> — jitna usually kharch karte ho, usse thoda zyada. Roz ₹50k ki zarurat nahi to ₹20k rakho.</span></div>
+      <div class="step"><span class="num">✓</span><span><b>Daily limit</b> — ₹10k–₹20k enough. Bade purchase ke time temporarily badhao.</span></div>
+      <div class="step"><span class="num">✓</span><span><b>Contactless/Tap&Pay OFF</b> rakho — phone se card scan hone ka risk kam.</span></div>
+      <div class="step"><span class="num">✓</span><span><b>Transaction alerts ON</b> — har kharch ka SMS + email aana chahiye.</span></div>
+
+      <div class="divider"></div>
+      <div class="msg" style="margin-bottom:8px"><b>🥶 Card Freeze — emergency button:</b></div>
+      <div class="warnbox">
+        Aaj kal kai banks app me hi <b>"Freeze Card" / "Lock Card"</b> ka option dete hain. Ek tap me card band — jab tak aap wapas unlock na karo. <b>Agar card kho jaye, churaya jaye, ya koi suspicious activity dikhe</b> — turant freeze karo. Ye limit se bhi tez hai.
+      </div>
+      <div class="step"><span class="num">1</span><span>Bank app → Card → <b>Freeze / Lock</b> button dhundo.</span></div>
+      <div class="step"><span class="num">2</span><span>Freeze ke baad card se koi bhi transaction nahi hoga.</span></div>
+      <div class="step"><span class="num">3</span><span>Safe lage to app se hi "Unfreeze" kar do.</span></div>
+
+      <div class="divider"></div>
+      <div class="msg" style="margin-bottom:8px"><b>💳 Virtual Card — online shopping ke liye sabse safe:</b></div>
+      <div class="okbox">
+        <b>Kya hai?</b> Bank app me ek option hota hai "Create Virtual Card" ya "Single-use card". Ye ek temporary card number deta hai — <b>sirf ek transaction ke liye</b> valid hota hai. Real card ka number kisi website pe jaata hi nahi. <b>Online shopping ke liye hamesha virtual card use karo</b> — agar website leak ho gayi to koi farak nahi padta.
+      </div>
+      <div class="step"><span class="num">✓</span><span>Bank app me "Virtual Card" / "e-Card" / "Shop Safe" option dhundo (HDFC, ICICI, SBI, Axis sab dete hain).</span></div>
+      <div class="step"><span class="num">✓</span><span>Har online purchase ke liye naya virtual card banao.</span></div>
+      <div class="step"><span class="num">✓</span><span>Ek hi merchant pe use karo — dobara use nahi.</span></div>
+
+      <div class="divider"></div>
+      <div class="dangerbox">
+        <b>🚨 Credit card fraud ke red flags:</b><br>
+        • Chhota amount (₹1, ₹5, ₹10) bar-bar kata → <b>card test ho raha hai</b> — turant freeze karo<br>
+        • Aapne nahi kharida, phir bhi SMS aaya → bank ko turant call<br>
+        • International charge dikha jab aap India me ho → card clone hua hai<br>
+        • "Card verify karo" call/email pe CVV/OTP maange → scam<br>
+        • Unknown merchant ka naam → statement check karo
+      </div>
+
+      <div class="okbox">
+        <b>✅ Card kho jaye / churaya jaye:</b><br>
+        <b>1.</b> Bank ko turant call karo — card block karwao<br>
+        <b>2.</b> App se "Freeze Card" karo<br>
+        <b>3.</b> Last 30 din ke transactions check karo — koi unknown charge?<br>
+        <b>4.</b> Written complaint bhejo bank ko (email se)<br>
+        <b>5.</b> 3 din me bank resolve nahi karta → RBI Ombudsman (rbi.org.in → Complaints)<br>
+        <b>6.</b> Fraud amount ₹1 lakh+ → police complaint + cybercrime.gov.in
+      </div>
+    </div>
+  </div>
+
+  <!-- LOCATION PRIVACY (NEW) -->
+  <div class="card">
+    <h2 onclick="toggleCard(this)">📍 Location Privacy — kab ON, kab OFF <span class="arrow">▼</span></h2>
+    <div class="body">
+      <div class="dangerbox">
+        <b>⚠️ Kyun zaroori hai?</b><br>
+        Aapka location data bahut kimti hai. Apps usse bechti hain, ads companies ko deti hain, aur hackers use kar sakte hain. <b>Jab zarurat nahi, tab location OFF rakho</b> — ye simple rule 90% tracking band kar deta hai.
+      </div>
+
+      <div class="warnbox">
+        <b>🎯 Ye 3 level hote hain — samajh lo:</b><br>
+        • <b>GPS/Location</b> — phone kis jagah hai, exact<br>
+        • <b>Precise Location</b> — meter-level exact address<br>
+        • <b>Approximate Location</b> — sirf city/area level<br><br>
+        <b>Apps ko "Approximate" hi do</b> — "Precise" tab jab zarurat ho (maps, cab, food delivery)
+      </div>
+
+      <div class="divider"></div>
+      <div class="msg" style="margin-bottom:8px"><b>🔧 Location kaise OFF karein:</b></div>
+      <div class="step"><span class="num">1</span><span><b>Quick settings:</b> Phone ki top bar se neeche swipe karo → "Location" icon tap karo → OFF. Ek tap me band.</span></div>
+      <div class="step"><span class="num">2</span><span><b>Settings:</b> Settings → Location → "Location" toggle OFF. Ya "App location permissions" me har app ka control.</span></div>
+      <div class="step"><span class="num">3</span><span><b>Google Account:</b> Settings → Google → Manage your Google Account → Data & privacy → Location History → OFF (aur "Delete all" kar do).</span></div>
+      <div class="step"><span class="num">4</span><span><b>Google Maps:</b> Maps app → profile → "Location Sharing" → koi bhi sharing OFF.</span></div>
+
+      <div class="divider"></div>
+      <div class="msg" style="margin-bottom:8px"><b>📱 Har app pe kya setting karein:</b></div>
+      <div class="step"><span class="num">✓</span><span><b>Maps, Uber/Ola, Zomato/Swiggy:</b> Location <b>"While using the app"</b> — hamesha nahi</span></div>
+      <div class="step"><span class="num">✓</span><span><b>WhatsApp:</b> Location <b>OFF</b> — zarurat ho tab hi "Live location" bhejo</span></div>
+      <div class="step"><span class="num">✓</span><span><b>Instagram, Facebook, Snapchat:</b> Location <b>OFF</b> — photo pe location tag mat karo</span></div>
+      <div class="step"><span class="num">✓</span><span><b>Camera app:</b> Location <b>OFF</b> — nahi to har photo me GPS embed ho jaata hai</span></div>
+      <div class="step"><span class="num">✓</span><span><b>Flashlight, Calculator, Games:</b> Location <b>DENY</b> — kyun maang rahe hain? Zarurat nahi</span></div>
+      <div class="step"><span class="num">✓</span><span><b>Banking apps:</b> Location <b>"While using"</b> — kai banks security check ke liye maangte hain</span></div>
+      <div class="step"><span class="num">✓</span><span><b>Google/Chrome:</b> Location <b>OFF</b> — search ke liye zarurat nahi</span></div>
+
+      <div class="divider"></div>
+      <div class="msg" style="margin-bottom:8px"><b>🕐 Kab location ON rakho (aur kabhi nahi):</b></div>
+      <div class="okbox">
+        <b>ON karo:</b> Cab book karte waqt, food delivery, maps navigation, emergency (112)<br>
+        <b>OFF rakho:</b> Ghar pe, office me, sote waqt, camera use karte waqt, random apps me
+      </div>
+
+      <div class="dangerbox">
+        <b>🚨 Advanced privacy settings:</b><br>
+        • <b>Google Timeline / Location History:</b> Settings → Google → Location History → OFF. Purana data delete kar do.<br>
+        • <b>"Find My Device":</b> ON rakho — ye location nahi, phone tracking hai, phone kho jaye to kaam aayega<br>
+        • <b>Wi-Fi scanning:</b> Settings → Location → Wi-Fi & Bluetooth scanning → OFF (ye chupke se location track karta hai)<br>
+        • <b>Ads personalization:</b> Settings → Google → Ads → "Delete advertising ID" / "Opt out of ads personalization"
+      </div>
+
+      <div class="okbox">
+        <b>✅ Simple rule:</b> Jab tak koi app kaam ke liye location nahi maang raha — <b>OFF</b>. Ek tap me off karna aadat bana lo. Har hafte ek baar app permissions review karo.
+      </div>
+    </div>
+  </div>
+
+  <!-- FAKE APPS (NEW) -->
+  <div class="card">
+    <h2 onclick="toggleCard(this)">🚫 Fake Apps se kaise bachein <span class="arrow">▼</span></h2>
+    <div class="body">
+      <div class="dangerbox">
+        <b>⚠️ Fake app kya karti hai?</b><br>
+        Asli app jaisa naam, icon, aur dikhne me same — lekin andar se aapka data chura leti hai. Banking details, OTP, contacts, photos — sab. Kabhi kabhi aapke account se paisa bhi nikaal leti hai ya premium SMS bhejti hai.<br><br>
+        <b>Sabse zyada fake apps:</b> Loan apps, banking apps, government scheme apps, cryptocurrency, "earn money" apps, antivirus, VPN, "cleaner" apps.
+      </div>
+
+      <div class="warnbox">
+        <b>🎯 Fake app ki pehchan (install se pehle):</b>
+      </div>
+      <div class="step"><span class="num">1</span><span><b>Developer ka naam check karo</b> — asli bank ka developer "HDFC Bank Ltd" hota hai, "HDFC Bank Customer Care" nahi. Spelling galat ho sakti hai.</span></div>
+      <div class="step"><span class="num">2</span><span><b>Downloads aur reviews</b> — 10 lakh+ downloads = probably safe. 100 downloads = shaq karo. Reviews padho — <b>1-star reviews me scam ka zikr hota hai</b>.</span></div>
+      <div class="step"><span class="num">3</span><span><b>App ka naam</b> — "SBI YONO" asli hai, "SBI Online Banking" fake ho sakta hai. Official bank website pe jaake app ka exact naam check karo.</span></div>
+      <div class="step"><span class="num">4</span><span><b>Publish date</b> — 2 din pehle publish hui app = suspicious. Kai saal purani = probably safe.</span></div>
+      <div class="step"><span class="num">5</span><span><b>Permissions</b> — flashlight app ko "contacts + SMS + location" kyun chahiye? Zarurat se zyada permissions = fake.</span></div>
+      <div class="step"><span class="num">6</span><span><b>App ki website</b> — asli app ki proper website hoti hai. Fake app ki website ya to nahi hoti ya bahut kharab hoti hai.</span></div>
+
+      <div class="divider"></div>
+      <div class="msg" style="margin-bottom:8px"><b>🚫 Kaunse sources se install NAHI karna:</b></div>
+      <div class="step"><span class="num">✗</span><span><b>WhatsApp/Telegram pe aayi APK file</b> — kabhi mat kholo, kabhi install mat karo.</span></div>
+      <div class="step"><span class="num">✗</span><span><b>SMS me aaya link</b> — "install our app" — mat karo.</span></div>
+      <div class="step"><span class="num">✗</span><span><b>Unknown websites</b> — "download APK here" wali sites — mat karo.</span></div>
+      <div class="step"><span class="num">✗</span><span><b>Google Play ke bahar se APK</b> — sirf Play Store se apps lo. Kabhi bhi "Unknown sources" ON mat karo.</span></div>
+      <div class="step"><span class="num">✗</span><span><b>Loan apps jo WhatsApp pe link bheje</b> — pakka fake ya fraud.</span></div>
+
+      <div class="divider"></div>
+      <div class="msg" style="margin-bottom:8px"><b>✅ Safe install ka tarika:</b></div>
+      <div class="step"><span class="num">1</span><span><b>Sirf Play Store / App Store se</b> — 100% guarantee nahi, par sabse safe.</span></div>
+      <div class="step"><span class="num">2</span><span>Install se pehle <b>developer, downloads, reviews</b> check karo.</span></div>
+      <div class="step"><span class="num">3</span><span>Install ke baad <b>permissions review karo</b> — jo extra hain, deny karo.</span></div>
+      <div class="step"><span class="num">4</span><span><b>Play Protect ON</b> rakho — Settings → Play Store → Play Protect.</span></div>
+      <div class="step"><span class="num">5</span><span>App use karke <b>kuch din baad</b> uninstall karo — agar lagta hai ki bekaar hai to.</span></div>
+
+      <div class="divider"></div>
+      <div class="msg" style="margin-bottom:8px"><b>🏦 Banking apps ke liye extra care:</b></div>
+      <div class="okbox">
+        <b>Sirf bank ki official website se link</b> lekar install karo. Bank ke SMS me aaya link kabhi mat dabao. Play Store pe bhi developer check karo — "State Bank of India", "HDFC Bank Ltd", "ICICI Bank Ltd" — ye asli hain. "<b>SBI Customer Care</b>", "<b>HDFC YONO Lite</b>" (agar official nahi) — shaq karo.
+      </div>
+
+      <div class="dangerbox">
+        <b>🚨 Agar fake app install ho gayi:</b><br>
+        <b>1.</b> Turant uninstall karo<br>
+        <b>2.</b> Phone ko airplane mode me daalo (agar banking details di thi)<br>
+        <b>3.</b> Clean device se bank/email passwords change karo<br>
+        <b>4.</b> Bank ko call karo — card block karwao<br>
+        <b>5.</b> Play Store pe app report karo<br>
+        <b>6.</b> cybercrime.gov.in par complaint<br>
+        <b>7.</b> 1930 par call agar paisa kata ho<br>
+        <b>8.</b> Phone ka factory reset (agar zarurat ho)
+      </div>
+
+      <div class="okbox">
+        <b>💡 Bonus tip:</b> <b>Play Protect</b> — Play Store → profile icon → Play Protect → "Scan device" dabao. Ye har app ko check karta hai. Regular scan karo — fake app pakad me aayegi.
+      </div>
+    </div>
+  </div>
+
+  <!-- FAMILY -->
+  <div class="card">
+    <h2 onclick="toggleCard(this)">👨‍👩‍👧 Family ke liye tips <span class="arrow">▼</span></h2>
+    <div class="body">
+      <div class="tip"><b>Bachchon ke liye:</b> Screen time + parental control on karo, unknown game/app download mat karne do, in-game purchase ke liye password maango.</div>
+      <div class="tip"><b>Buzurgon ke liye:</b> "Bank se hoon" call pe OTP/PIN kabhi mat do, lottery/prize call = scam, UPI request accept mat karo.</div>
+      <div class="tip"><b>Ghar ke sabhi members:</b> Har account ka alag password + password manager, 2FA on, public Wi-Fi pe banking nahi.</div>
+    </div>
+  </div>
+
+  <!-- SAFE WORD -->
+  <div class="card">
+    <h2 onclick="toggleCard(this)">🔑 Safe Word Generator <span class="arrow">▼</span></h2>
+    <div class="body">
+      <div class="msg">Family me secret word pair rakho. Koi call kare aur "emergency" bole, to safe word poocho — nahi pata to scam.</div>
+      <button onclick="genSafeWord()" style="margin-top:8px">Generate</button>
+      <div class="gen-out" id="swOut">—</div>
+      <div class="msg" id="swSaved"></div>
+    </div>
+  </div>
+
+  <!-- EMERGENCY CARD -->
+  <div class="card">
+    <h2 onclick="toggleCard(this)">🪪 Emergency Card <span class="arrow">▼</span></h2>
+    <div class="body">
+      <div class="msg">Ye info family ke saath share karo. Fraud ho jaye to kaam aayega.</div>
+      <input type="text" id="ecName" placeholder="Aapka naam" style="margin-top:8px">
+      <input type="text" id="ecContact" placeholder="Emergency contact ka naam" style="margin-top:8px">
+      <input type="text" id="ecPhone" placeholder="Emergency contact ka phone" style="margin-top:8px" inputmode="tel">
+      <input type="text" id="ecWord" placeholder="Family safe word" style="margin-top:8px">
+      <button class="btn-ghost" style="margin-top:8px" onclick="saveEc()">Save</button>
+      <button class="btn-ghost btn-sm" style="margin-top:8px" onclick="showEc()">👁️ Show card</button>
+      <div id="ecOut" style="margin-top:8px"></div>
     </div>
   </div>
 </section>
 
-<!-- ============ EMERGENCY ============ -->
+<!-- ================= LOG ================= -->
+<section id="tab-log" class="tab">
+  <div class="card open">
+    <h2 onclick="toggleCard(this)">📝 Suspicious Activity Log <span class="arrow">▼</span></h2>
+    <div class="body">
+      <div class="msg">Fraudy call/SMS/email/unknown login ka record rakho. Investigation me kaam aayega.</div>
+      <input type="date" id="logDate" style="margin-top:8px">
+      <select id="logType" style="margin-top:8px">
+        <option value="Loan spam">🎯 Loan spam</option>
+        <option value="Suspicious call">📞 Suspicious call</option>
+        <option value="Phishing SMS">💬 Phishing SMS</option>
+        <option value="Phishing email">📧 Phishing email</option>
+        <option value="Unknown login">🔓 Unknown login</option>
+        <option value="Fraud attempt">🚨 Fraud attempt</option>
+        <option value="Autopay issue">💳 Autopay issue</option>
+        <option value="Card fraud">💳 Card fraud</option>
+        <option value="Fake app">🚫 Fake app</option>
+        <option value="Other">📌 Other</option>
+      </select>
+      <textarea id="logText" placeholder="Kya hua? Number, link, details..." style="margin-top:8px"></textarea>
+      <button onclick="addLog()" style="margin-top:8px">➕ Add entry</button>
+      <div id="logList" style="margin-top:10px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EMERGENCY ================= -->
 <section id="tab-emg" class="tab">
   <div class="card open">
     <h2 onclick="toggleCard(this)">🚨 Fraud ho jaye to — turant steps <span class="arrow">▼</span></h2>
     <div class="body">
-      <div class="tip"><b>1.</b> Device ko internet se disconnect karo</div>
-      <div class="tip"><b>2.</b> Clean device se email/bank password change karo</div>
-      <div class="tip"><b>3.</b> 2FA enable karo; sabhi sessions logout karo</div>
-      <div class="tip"><b>4.</b> Bank ko call karo — transaction block/freeze</div>
-      <div class="tip"><b>5.</b> Screenshots/evidence save karo</div>
-      <div class="tip"><b>6.</b> Police complaint + cybercrime portal</div>
+      <div class="step"><span class="num">1</span><span>Device ko internet se disconnect karo</span></div>
+      <div class="step"><span class="num">2</span><span>Clean device se email/bank password change karo</span></div>
+      <div class="step"><span class="num">3</span><span>Card freeze / block karwao (bank app ya call se)</span></div>
+      <div class="step"><span class="num">4</span><span>2FA enable karo; sabhi sessions logout karo</span></div>
+      <div class="step"><span class="num">5</span><span>Bank ko call karo — transaction block/freeze</span></div>
+      <div class="step"><span class="num">6</span><span>Screenshots/evidence save karo</span></div>
+      <div class="step"><span class="num">7</span><span>Police complaint + cybercrime portal</span></div>
+      <div class="step"><span class="num">8</span><span>Log tab me entry add karo</span></div>
     </div>
   </div>
   <a class="emg" href="tel:1930"><span class="ico">📞</span><span><b>1930 — Cyber Fraud Helpline</b><small>Turant call karo, 24x7</small></span></a>
+  <a class="emg" href="tel:1909"><span class="ico">📵</span><span><b>1909 — TRAI Spam Complaint</b><small>Loan/unknown SMS/calls ke liye</small></span></a>
   <a class="emg" href="https://cybercrime.gov.in" target="_blank" rel="noopener"><span class="ico">🌐</span><span><b>cybercrime.gov.in</b><small>Official complaint portal</small></span></a>
+  <a class="emg" href="https://rbi.org.in/complaints" target="_blank" rel="noopener"><span class="ico">🏦</span><span><b>RBI Ombudsman</b><small>Bank/card complaint</small></span></a>
   <a class="emg" href="tel:112"><span class="ico">🆘</span><span><b>112 — Emergency</b><small>Police / Emergency</small></span></a>
+  <a class="emg" href="https://ceir.gov.in" target="_blank" rel="noopener"><span class="ico">📵</span><span><b>CEIR Portal — Block Lost Phone</b><small>IMEI block & trace</small></span></a>
+  <a class="emg" href="https://www.google.com/android/find" target="_blank" rel="noopener"><span class="ico">🔍</span><span><b>Google Find My Device</b><small>Locate, lock, erase</small></span></a>
   <div class="card">
     <div class="msg">Note: Ye app sirf guidance deta hai. Bank/police ki official process follow karo. Kisi ko bhi OTP/PIN/UPI PIN mat do — koi bank phone pe nahi maangta.</div>
   </div>
@@ -190,57 +632,63 @@ button:active{transform:scale(.97)}
 </main>
 
 <nav class="nav">
-  <button class="active" onclick="go('dash',this)"><span class="ico">🏠</span>Dashboard</button>
+  <button class="active" onclick="go('home',this)"><span class="ico">🏠</span>Home</button>
   <button onclick="go('tools',this)"><span class="ico">🛠️</span>Tools</button>
-  <button onclick="go('family',this)"><span class="ico">👨‍👩‍👧</span>Family</button>
+  <button onclick="go('guide',this)"><span class="ico">📚</span>Guide</button>
+  <button onclick="go('log',this)"><span class="ico">📝</span>Log</button>
   <button onclick="go('emg',this)"><span class="ico">🚨</span>Emergency</button>
 </nav>
 
 <script>
-const KEY='sdef_v1';
+const KEY='sdef_v5';
 let state={};
 try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){state={}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
 
 function toggleCard(h){h.parentElement.classList.toggle('open')}
-
 function go(name,btn){
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
   document.getElementById('tab-'+name).classList.add('active');
   document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   window.scrollTo(0,0);
-  if(name==='dash')updateScore();
+  if(name==='home')updateScore();
 }
 
 function buildList(id,prefix,items){
   const el=document.getElementById(id);
+  if(!el)return;
   el.innerHTML=items.map((t,i)=>{
     const k=prefix+'_'+i;
     return '<label class="chk"><input type="checkbox" data-k="'+k+'"'+(state[k]?' checked':'')+'><span>'+t+'</span></label>';
   }).join('');
   el.querySelectorAll('input').forEach(cb=>cb.addEventListener('change',e=>{
-    state[e.target.dataset.k]=e.target.checked;
-    save();updateScore();
+    state[e.target.dataset.k]=e.target.checked;save();updateScore();
   }));
 }
 
-buildList('twofaList','2FA',['Email','Bank','UPI','Social Media','Cloud Storage','Government/ID']);
-buildList('backupList','Backup',['Copy 1: External drive','Copy 2: Cloud','Copy 3: Second device/media','Restore test kiya']);
-buildList('phishList','Phish',['Sender email/domain check kiya','Link hover karke URL dekha','Urgency/panic language pe doubt kiya','Attachment/APK download nahi kiya','OTP/PIN kisi ko nahi diya','Unknown login alert verify kiya']);
+const GROUPS={
+  '2FA':['Email','Bank','UPI','Social Media','Cloud Storage','Government/ID'],
+  'Rec':['Email recovery codes','Bank recovery codes','2FA backup codes','Cloud recovery codes'],
+  'Backup':['Copy 1: External drive','Copy 2: Cloud','Copy 3: Second device/media','Restore test kiya'],
+  'Phish':['Sender email/domain check kiya','Link hover karke URL dekha','Urgency/panic language pe doubt kiya','Attachment/APK download nahi kiya','OTP/PIN kisi ko nahi diya','Unknown login alert verify kiya'],
+  'Phone':['Play Protect on hai','Unknown sources OFF','App permissions review kiye','Screen lock + biometric on','Find My Device on'],
+  'SIM':['SIM pe PIN lock hai','Bank me alternate number diya','SIM swap alert SMS on','Koi unknown SIM duplicate nahi hua'],
+  'WiFi':['Public Wi-Fi pe banking nahi','VPN use karta hoon public Wi-Fi pe','Router ka admin password change','WPA2/WPA3 on hai','Guest Wi-Fi alag hai'],
+  'Card':['Daily limit set ki','Online limit set ki','International usage OFF','Transaction alerts ON','Virtual card use karta hoon online','Card freeze option pata hai','Statement monthly check karta hoon'],
+  'Loc':['Location default OFF','Precise location deny karta hoon','Camera location OFF','Social media location OFF','Google Location History OFF','Wi-Fi/Bluetooth scanning OFF','App permissions monthly review'],
+  'Fake':['Apps sirf Play Store se','Developer name check karta hoon','Permissions install se pehle dekhta hoon','Play Protect ON','Unknown APK kabhi install nahi','Bank app official site se link leta hoon']
+};
+Object.keys(GROUPS).forEach(g=>buildList(g.toLowerCase()+'List',g,GROUPS[g]));
 
 function updateScore(){
-  const groups={'2FA':6,'Backup':4,'Phish':6};
   let total=0,done=0;
-  for(const g in groups){
-    for(let i=0;i<groups[g];i++){
-      total++;
-      if(state[g+'_'+i])done++;
-    }
+  for(const g in GROUPS){
+    total+=GROUPS[g].length;
+    for(let i=0;i<GROUPS[g].length;i++) if(state[g+'_'+i])done++;
   }
   const pct=total?Math.round(done/total*100):0;
-  const el=document.getElementById('scoreTxt');
-  const bar=document.getElementById('scoreBar');
+  const el=document.getElementById('scoreTxt'),bar=document.getElementById('scoreBar');
   if(el&&bar){
     el.textContent=pct+'%';
     const c=pct>=80?'var(--ok)':pct>=50?'var(--warn)':'var(--bad)';
@@ -248,21 +696,77 @@ function updateScore(){
   }
 }
 
+function markReview(){
+  state.lastReview=new Date().toISOString().slice(0,10);
+  save();showReview();
+}
+function showReview(){
+  const el=document.getElementById('reviewStatus');
+  if(!el)return;
+  if(!state.lastReview){el.textContent='Abhi tak review nahi kiya';return}
+  const days=Math.floor((Date.now()-new Date(state.lastReview).getTime())/86400000);
+  el.textContent='Last review: '+state.lastReview+' ('+days+' din pehle)';
+  if(days>7)el.innerHTML+=' <span style="color:var(--warn)">— ab review karo!</span>';
+}
+showReview();
+
 document.getElementById('pwIn').addEventListener('input',e=>{
-  const v=e.target.value;
-  let s=0;
-  if(v.length>=12)s++;
-  if(v.length>=16)s++;
+  const v=e.target.value;let s=0;
+  if(v.length>=12)s++;if(v.length>=16)s++;
   if(/[a-z]/.test(v)&&/[A-Z]/.test(v))s++;
   if(/\d/.test(v))s++;
   if(/[^A-Za-z0-9]/.test(v))s++;
   const pct=Math.min(s/5*100,100);
-  const bar=document.getElementById('pwBar');
-  const msg=document.getElementById('pwMsg');
+  const bar=document.getElementById('pwBar'),msg=document.getElementById('pwMsg');
   bar.style.width=pct+'%';
   bar.style.background=s<=2?'var(--bad)':s==3?'var(--warn)':'var(--ok)';
   msg.textContent=s<=2?'Weak — 12+ chars, mix, unique use karo.':s==3?'Medium — aur lamba/unique banao.':'Strong-looking — har account alag rakho.';
 });
+
+function genPw(){
+  const len=+document.getElementById('genLen').value;
+  let chars='';
+  if(document.getElementById('genLo').checked)chars+='abcdefghijklmnopqrstuvwxyz';
+  if(document.getElementById('genUp').checked)chars+='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  if(document.getElementById('genDi').checked)chars+='0123456789';
+  if(document.getElementById('genSy').checked)chars+='!@#$%^&*()-_=+[]{};:,.<>?/';
+  if(document.getElementById('genAm').checked)chars=chars.replace(/[0OolI1]/g,'');
+  if(!chars){document.getElementById('genOut').textContent='Kam se kam ek option choose karo';return}
+  let pw='';const arr=new Uint32Array(len);
+  crypto.getRandomValues(arr);
+  for(let i=0;i<len;i++)pw+=chars[arr[i]%chars.length];
+  document.getElementById('genOut').textContent=pw;
+}
+function copyPw(){
+  const t=document.getElementById('genOut').textContent;
+  if(!t||t==='—')return;
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert('Copied!'));
+  else alert('Copy manually karo');
+}
+
+async function breachCheck(){
+  const pw=document.getElementById('bcIn').value;
+  const out=document.getElementById('bcOut');
+  if(!pw){out.innerHTML='';return}
+  out.innerHTML='<div class="msg">Checking...</div>';
+  try{
+    const enc=new TextEncoder();
+    const hashBuf=await crypto.subtle.digest('SHA-1',enc.encode(pw));
+    const hex=Array.from(new Uint8Array(hashBuf)).map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+    const prefix=hex.slice(0,5),suffix=hex.slice(5);
+    const res=await fetch('https://api.pwnedpasswords.com/range/'+prefix);
+    const text=await res.text();
+    let found=0;
+    for(const line of text.split('\r\n')){
+      const p=line.split(':');
+      if(p[0]===suffix){found=parseInt(p[1]);break}
+    }
+    if(found>0)out.innerHTML='<div class="flag bad">❌ Ye password '+found.toLocaleString()+' baar breaches me aa chuka hai. Turant change karo.</div>';
+    else out.innerHTML='<div class="flag ok">✅ Known breaches me nahi mila. Phir bhi unique rakhna.</div>';
+  }catch(e){
+    out.innerHTML='<div class="flag">⚠️ Check nahi ho paya. Internet/HTTPS check karo.</div>';
+  }
+}
 
 const BRANDS=['sbi','hdfc','icici','axis','paytm','phonepe','gpay','amazon','flipkart','netflix','irctc','uidai'];
 function checkUrl(){
@@ -272,19 +776,122 @@ function checkUrl(){
   const flags=[];
   if(!url.startsWith('https://'))flags.push(['bad','HTTPS nahi hai — khatarnak']);
   if(/^https?:\/\/\d+\.\d+\.\d+\.\d+/.test(url))flags.push(['bad','IP address URL — suspicious']);
-  if(url.includes('xn--'))flags.push(['bad','Punycode (xn--) — homograph attack ho sakta hai']);
-  if(url.includes('@'))flags.push(['bad','URL me @ hai — real domain dhoka de sakta hai']);
+  if(url.includes('xn--'))flags.push(['bad','Punycode — homograph attack ho sakta hai']);
+  if(url.includes('@'))flags.push(['bad','URL me @ hai — real domain dhoka']);
   if(/\.(zip|apk|exe|scr|bat)$/.test(url))flags.push(['bad','Direct file download — APK/EXE install mat karo']);
-  if(url.includes('bit.ly')||url.includes('tinyurl')||url.includes('t.co'))flags.push(['warn','Shortened URL — real destination chhupa hai']);
-  if(/free|win|prize|lucky|urgent|verify|login-|secure-/.test(url))flags.push(['warn','Phishing-style keyword (free/win/verify)']);
+  if(url.includes('bit.ly')||url.includes('tinyurl')||url.includes('t.co'))flags.push(['warn','Shortened URL — destination chhupa hai']);
+  if(/free|win|prize|lucky|urgent|verify|login-|secure-/.test(url))flags.push(['warn','Phishing-style keyword']);
   for(const b of BRANDS){
     if(url.includes(b)&&!url.includes(b+'.com')&&!url.includes(b+'.co.in')){
-      flags.push(['bad','"'+b+'" naam hai par official domain nahi — typosquatting']);
-      break;
+      flags.push(['bad','"'+b+'" naam hai par official domain nahi — typosquatting']);break;
     }
   }
   if(!flags.length)flags.push(['ok','Koi obvious red flag nahi — phir bhi unknown link pe login mat karo']);
   out.innerHTML=flags.map(f=>'<div class="flag '+f[0]+'"><span>'+(f[0]==='ok'?'✅':f[0]==='warn'?'⚠️':'❌')+'</span><span>'+f[1]+'</span></div>').join('');
+}
+
+const SW=['tiger','monsoon','cobra','diwali','sparrow','mango','thunder','lotus','peacock','banyan','cricket','chai','bazaar','temple','ocean','mountain','chakra','sitar','himalaya','jasmine','kite','saffron','coconut','parrot','river','forest','delta','mumbai','delhi','kolkata'];
+function genSafeWord(){
+  const a=SW[Math.floor(Math.random()*SW.length)];
+  const b=SW[Math.floor(Math.random()*SW.length)];
+  const n=Math.floor(Math.random()*90)+10;
+  const w=a+'-'+b+'-'+n;
+  document.getElementById('swOut').textContent=w;
+  state.safeWord=w;save();
+  document.getElementById('swSaved').textContent='✅ Saved (local). Family ko batao — phone pe mat likho!';
+}
+if(state.safeWord){document.getElementById('swOut').textContent=state.safeWord}
+
+function loadEc(){
+  if(state.ec){
+    document.getElementById('ecName').value=state.ec.name||'';
+    document.getElementById('ecContact').value=state.ec.contact||'';
+    document.getElementById('ecPhone').value=state.ec.phone||'';
+    document.getElementById('ecWord').value=state.ec.word||'';
+  }
+}
+function saveEc(){
+  state.ec={
+    name:document.getElementById('ecName').value,
+    contact:document.getElementById('ecContact').value,
+    phone:document.getElementById('ecPhone').value,
+    word:document.getElementById('ecWord').value
+  };
+  save();alert('Saved!');
+}
+function showEc(){
+  const e=state.ec||{};
+  const out=document.getElementById('ecOut');
+  out.innerHTML='<div class="ec-card">'+
+    '<b>Name:</b> '+(e.name||'—')+'<br>'+
+    '<b>Emergency contact:</b> '+(e.contact||'—')+'<br>'+
+    '<b>Phone:</b> '+(e.phone||'—')+'<br>'+
+    '<b>Safe word:</b> '+(e.word||'—')+'<br>'+
+    '<b>Helplines:</b> 1930 (fraud), 1909 (spam), 112 (emergency)<br>'+
+    '<b>Portals:</b> cybercrime.gov.in, ceir.gov.in, rbi.org.in'+
+  '</div>';
+}
+loadEc();
+
+function addLog(){
+  const date=document.getElementById('logDate').value||new Date().toISOString().slice(0,10);
+  const type=document.getElementById('logType').value;
+  const text=document.getElementById('logText').value.trim();
+  if(!text){alert('Description likho');return}
+  state.logs=state.logs||[];
+  state.logs.unshift({id:Date.now(),date,type,text});
+  save();
+  document.getElementById('logText').value='';
+  renderLogs();
+}
+function renderLogs(){
+  const el=document.getElementById('logList');
+  if(!el)return;
+  const logs=state.logs||[];
+  if(!logs.length){el.innerHTML='<div class="msg">Abhi koi entry nahi.</div>';return}
+  el.innerHTML=logs.map(l=>'<div class="log-item"><div class="meta"><span>'+l.date+' • '+l.type+'</span><button class="del" onclick="delLog('+l.id+')">✕</button></div><div>'+esc(l.text)+'</div></div>').join('');
+}
+function delLog(id){
+  if(!confirm('Delete?'))return;
+  state.logs=(state.logs||[]).filter(l=>l.id!==id);
+  save();renderLogs();
+}
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+document.getElementById('logDate').value=new Date().toISOString().slice(0,10);
+renderLogs();
+
+function exportData(){
+  const blob=new Blob([JSON.stringify({version:5,data:state,exported:new Date().toISOString()},null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='cyber-self-defence-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+function importData(e){
+  const file=e.target.files[0];
+  if(!file)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    try{
+      const obj=JSON.parse(ev.target.result);
+      if(obj&&obj.data){
+        if(confirm('Import karega to existing data merge ho jayega. Continue?')){
+          state=Object.assign({},state,obj.data);save();location.reload();
+        }
+      }else alert('Invalid backup file');
+    }catch(err){alert('File read nahi ho payi')}
+  };
+  r.readAsText(file);
+}
+
+if(state.serverUrl){document.getElementById('srvUrl').value=state.serverUrl}
+if(state.apiKey){document.getElementById('srvKey').value=state.apiKey}
+function saveServer(){
+  state.serverUrl=document.getElementById('srvUrl').value.trim();
+  state.apiKey=document.getElementById('srvKey').value.trim();
+  save();
+  document.getElementById('srvStatus').textContent='✅ Saved locally. Server integration baad me connect karenge.';
 }
 
 updateScore();
