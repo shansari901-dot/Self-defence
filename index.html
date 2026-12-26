@@ -1,1549 +1,276 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#0f172a">
-<title>Cyber Self-Defence</title>
-<style>
+<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#0f172a"><title>साइबर सेल्फ-डिफेंस</title><style>
 :root{--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--muted:#94a3b8;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--accent:#38bdf8;--border:#334155}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding-bottom:80px;min-height:100vh}
-header{padding:10px 12px;text-align:center;border-bottom:1px solid var(--border);background:var(--card);position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:8px}
-header h1{font-size:.95rem;display:flex;gap:5px;align-items:center;flex:1;justify-content:center}
-.lang-btn{background:#0f172a;color:var(--accent);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:.75rem;font-weight:700;cursor:pointer;width:auto}
+body{font-family:-apple-system,sans-serif;background:var(--bg);color:var(--text);padding-bottom:70px;min-height:100vh;font-size:14px}
+header{padding:12px;text-align:center;border-bottom:1px solid var(--border);background:var(--card);position:sticky;top:0;z-index:10}
+header h1{font-size:1rem}
 main{padding:10px;max-width:640px;margin:auto}
-.tab{display:none}
-.tab.active{display:block}
-.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:10px}
-.card h2{font-size:.9rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none}
-.card h2 .arrow{color:var(--muted);font-size:.75rem;transition:.2s}
+.tab{display:none}.tab.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px}
+.card h2{font-size:.9rem;display:flex;justify-content:space-between;cursor:pointer;user-select:none;gap:6px}
+.card h2 .arrow{color:var(--muted);font-size:.7rem;transition:.2s;flex-shrink:0}
 .card.open h2 .arrow{transform:rotate(180deg)}
-.card .body{display:none}
-.card.open .body{display:block;margin-top:8px}
-.score{font-size:42px;font-weight:900;text-align:center;margin:4px 0;color:var(--bad)}
-.bar{height:10px;background:var(--border);border-radius:99px;overflow:hidden}
+.card .body{display:none}.card.open .body{display:block;margin-top:8px}
+.score{font-size:42px;font-weight:900;text-align:center;color:var(--bad)}
+.bar{height:9px;background:var(--border);border-radius:99px;overflow:hidden}
 .bar>div{height:100%;width:0;background:var(--bad);transition:.3s;border-radius:99px}
-label.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 4px;font-size:.85rem;border-bottom:1px solid var(--border);cursor:pointer}
+label.chk{display:flex;gap:8px;padding:8px 2px;font-size:.85rem;border-bottom:1px solid var(--border);cursor:pointer;align-items:flex-start}
 label.chk:last-child{border-bottom:0}
-input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);margin-top:2px;flex-shrink:0}
-input[type=text],input[type=password],select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);background:#0f172a;color:var(--text);font-size:15px;outline:none;font-family:inherit}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);margin-top:2px;flex-shrink:0}
+input[type=text],input[type=password],input[type=email],select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);background:#0f172a;color:var(--text);font-size:14px;outline:none;font-family:inherit}
 input:focus,textarea:focus,select:focus{border-color:var(--accent)}
 input[type=range]{width:100%;accent-color:var(--accent)}
-textarea{resize:vertical;min-height:60px}
-button{padding:10px 14px;border:0;border-radius:10px;background:var(--accent);color:#0f172a;font-weight:700;cursor:pointer;font-size:.88rem;width:100%;font-family:inherit}
+textarea{resize:vertical;min-height:50px}
+button{padding:10px 12px;border:0;border-radius:8px;background:var(--accent);color:#0f172a;font-weight:700;cursor:pointer;font-size:.85rem;width:100%;font-family:inherit}
 button:active{transform:scale(.97)}
-.btn-sm{padding:6px 10px;font-size:.78rem;width:auto}
-.btn-danger{background:var(--bad);color:#fff}
+.btn-sm{padding:6px 9px;font-size:.75rem;width:auto}
 .btn-ghost{background:#0f172a;color:var(--accent);border:1px solid var(--border)}
-.msg{font-size:.78rem;color:var(--muted);margin-top:6px;line-height:1.45}
-.flag{display:flex;gap:8px;padding:8px 10px;background:#0f172a;border-radius:8px;margin-top:6px;font-size:.8rem;border-left:3px solid var(--warn);line-height:1.4}
-.flag.bad{border-color:var(--bad)}
-.flag.ok{border-color:var(--ok)}
-.tip{font-size:.85rem;line-height:1.5;padding:5px 0;border-bottom:1px solid var(--border)}
-.tip:last-child{border-bottom:0}
-.tip b{color:var(--accent)}
-.warnbox{background:#1f1a0a;border:1px solid #92400e;border-left:4px solid var(--warn);border-radius:10px;padding:10px;margin:8px 0;font-size:.83rem;line-height:1.55}
+.msg{font-size:.75rem;color:var(--muted);margin-top:5px;line-height:1.4}
+.flag{padding:7px 9px;background:#0f172a;border-radius:8px;margin-top:5px;font-size:.78rem;border-left:3px solid var(--warn);line-height:1.4}
+.flag.bad{border-color:var(--bad)}.flag.ok{border-color:var(--ok)}
+.tip{font-size:.83rem;line-height:1.5;padding:5px 0;border-bottom:1px solid var(--border)}
+.tip:last-child{border-bottom:0}.tip b{color:var(--accent)}
+.warnbox{background:#1f1a0a;border-left:4px solid var(--warn);border-radius:8px;padding:10px;margin:8px 0;font-size:.8rem;line-height:1.5}
 .warnbox b{color:var(--warn)}
-.dangerbox{background:#1f0a0a;border:1px solid #7f1d1d;border-left:4px solid var(--bad);border-radius:10px;padding:10px;margin:8px 0;font-size:.83rem;line-height:1.55}
+.dangerbox{background:#1f0a0a;border-left:4px solid var(--bad);border-radius:8px;padding:10px;margin:8px 0;font-size:.8rem;line-height:1.5}
 .dangerbox b{color:var(--bad)}
-.okbox{background:#0a1f12;border:1px solid #14532d;border-left:4px solid var(--ok);border-radius:10px;padding:10px;margin:8px 0;font-size:.83rem;line-height:1.55}
+.okbox{background:#0a1f12;border-left:4px solid var(--ok);border-radius:8px;padding:10px;margin:8px 0;font-size:.8rem;line-height:1.5}
 .okbox b{color:var(--ok)}
-.step{display:flex;gap:10px;padding:7px 0;font-size:.85rem;line-height:1.5;border-bottom:1px solid var(--border)}
+.step{display:flex;gap:8px;padding:6px 0;font-size:.82rem;line-height:1.45;border-bottom:1px solid var(--border)}
 .step:last-child{border-bottom:0}
-.step .num{background:var(--accent);color:#0f172a;font-weight:800;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;flex-shrink:0;margin-top:2px}
+.step .num{background:var(--accent);color:#0f172a;font-weight:800;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;flex-shrink:0;margin-top:1px}
 .nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--border);z-index:20}
-.nav button{flex:1;background:none;color:var(--muted);font-size:.55rem;font-weight:600;padding:6px 1px;border-radius:0;display:flex;flex-direction:column;align-items:center;gap:2px;width:auto}
-.nav button .ico{font-size:1.15rem;line-height:1}
+.nav button{flex:1;background:none;color:var(--muted);font-size:.55rem;font-weight:600;padding:6px 2px;border-radius:0;display:flex;flex-direction:column;align-items:center;gap:1px;width:auto}
+.nav button .ico{font-size:1.1rem;line-height:1}
 .nav button.active{color:var(--accent)}
-.lnk{display:block;padding:10px;background:#0f172a;border-radius:10px;margin:6px 0;color:var(--accent);text-decoration:none;font-size:.83rem;border:1px solid var(--border)}
+.lnk{display:block;padding:10px;background:#0f172a;border-radius:8px;margin:5px 0;color:var(--accent);text-decoration:none;font-size:.8rem;border:1px solid var(--border)}
 .lnk small{color:var(--muted);display:block;font-size:.68rem;margin-top:2px}
-.emg{display:flex;gap:10px;padding:11px;background:#0f172a;border-radius:12px;text-decoration:none;color:var(--text);border:1px solid var(--border);margin-bottom:7px;align-items:center}
+.emg{display:flex;gap:10px;padding:11px;background:#0f172a;border-radius:10px;text-decoration:none;color:var(--text);border:1px solid var(--border);margin-bottom:7px;align-items:center}
 .emg .ico{font-size:1.4rem;flex-shrink:0}
-.emg b{display:block;font-size:.85rem}
+.emg b{display:block;font-size:.83rem}
 .emg small{color:var(--muted);font-size:.7rem}
 .center{text-align:center}
-.row{display:flex;gap:6px;align-items:center;margin-top:8px}
-.row>*{flex:1}
-.row .btn-sm{flex:0 0 auto}
-.chk-row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.chk-row label{display:flex;gap:5px;align-items:center;font-size:.78rem;padding:5px 9px;background:#0f172a;border-radius:8px;border:1px solid var(--border);cursor:pointer}
-.gen-out{font-family:ui-monospace,Menlo,monospace;font-size:.9rem;padding:10px;background:#0f172a;border-radius:10px;border:1px solid var(--border);margin-top:8px;word-break:break-all;min-height:40px;color:var(--accent)}
-.log-item{background:#0f172a;border:1px solid var(--border);border-radius:10px;padding:10px;margin-top:8px;font-size:.8rem}
-.log-item .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.7rem;margin-bottom:4px}
-.log-item .del{background:none;color:var(--bad);padding:2px 6px;font-size:.7rem;width:28px;border:0;font-weight:700}
-.ec-card{background:#0f172a;border:1px solid var(--border);border-radius:10px;padding:12px;font-size:.83rem;line-height:1.7}
+.row{display:flex;gap:6px;margin-top:6px}.row>*{flex:1}.row .btn-sm{flex:0 0 auto}
+.chk-row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chk-row label{display:flex;gap:5px;align-items:center;font-size:.78rem;padding:5px 8px;background:#0f172a;border-radius:6px;border:1px solid var(--border);cursor:pointer}
+.gen-out{font-family:monospace;font-size:.9rem;padding:10px;background:#0f172a;border-radius:8px;border:1px solid var(--border);margin-top:6px;word-break:break-all;min-height:38px;color:var(--accent)}
+.log-item{background:#0f172a;border:1px solid var(--border);border-radius:8px;padding:8px;margin-top:6px;font-size:.78rem}
+.log-item .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.68rem;margin-bottom:3px}
+.log-item .del{background:none;color:var(--bad);padding:2px 6px;font-size:.68rem;width:auto;border:0}
+.ec-card{background:#0f172a;border:1px solid var(--border);border-radius:8px;padding:12px;font-size:.8rem;line-height:1.6}
 .ec-card b{color:var(--accent)}
 .divider{height:1px;background:var(--border);margin:10px 0}
-.module-hidden{display:none !important}
-.settings-group{font-size:.75rem;color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin:12px 0 4px;padding:4px 0;border-bottom:1px solid var(--border)}
-.lang-select{display:flex;gap:8px;margin:8px 0}
-.lang-select button{flex:1;background:#0f172a;color:var(--muted);border:1px solid var(--border)}
-.lang-select button.active{background:var(--accent);color:#0f172a;border-color:var(--accent)}
-@media(max-width:360px){.score{font-size:36px}header h1{font-size:.85rem}.nav button{font-size:.48rem}.nav button .ico{font-size:1rem}}
-</style>
-</head>
-<body>
-<header>
-  <h1>🛡️ <span data-i18n="appTitle">Cyber Self-Defence</span></h1>
-  <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
-</header>
-<main>
+pre{font-family:monospace;font-size:.7rem;background:#0f172a;padding:10px;border-radius:8px;overflow:auto;max-height:300px;white-space:pre-wrap;word-break:break-all}
+</style></head><body>
+<header><h1>🛡️ साइबर सेल्फ-डिफेंस</h1></header><main>
 
-<!-- ================= HOME ================= -->
 <section id="tab-home" class="tab active">
-  <div class="card center">
-    <div class="msg" style="margin:0" data-i18n="scoreLabel"></div>
-    <div class="score" id="scoreTxt">0%</div>
-    <div class="bar"><div id="scoreBar"></div></div>
-    <div class="msg" data-i18n="scoreHint"></div>
-  </div>
-
-  <div class="card open">
-    <h2 onclick="toggleCard(this)">📅 <span data-i18n="weeklyReview"></span> <span class="arrow">▼</span></h2>
-    <div class="body">
-      <div class="msg" id="reviewStatus"></div>
-      <button class="btn-ghost" style="margin-top:8px" onclick="markReview()" data-i18n="markReviewBtn"></button>
-      <div class="msg" style="margin-top:8px" data-i18n="reviewHint"></div>
-    </div>
-  </div>
-
-  <div class="card open">
-    <h2 onclick="toggleCard(this)">🎯 <span data-i18n="todayTasks"></span> <span class="arrow">▼</span></h2>
-    <div class="body">
-      <div class="tip" data-i18n="tip1"></div>
-      <div class="tip" data-i18n="tip2"></div>
-      <div class="tip" data-i18n="tip3"></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="msg center" style="margin:0" data-i18n="localDataNote"></div>
-  </div>
+<div class="card center"><div class="msg" style="margin:0">आपका सुरक्षा स्कोर</div><div class="score" id="scoreTxt">0%</div><div class="bar"><div id="scoreBar"></div></div><div class="msg">टूल्स टैब में चेकलिस्ट पूरी करें</div></div>
+<div class="card open"><h2 onclick="toggleCard(this)">📅 साप्ताहिक समीक्षा <span class="arrow">▼</span></h2><div class="body"><div class="msg" id="reviewStatus">अभी तक समीक्षा नहीं की</div><button class="btn-ghost" style="margin-top:6px" onclick="markReview()">✅ आज की समीक्षा पूरी</button><div class="msg" style="margin-top:6px">हर रविवार ये बटन दबाएँ।</div></div></div>
+<div class="card open"><h2 onclick="toggleCard(this)">🎯 आज के 3 ज़रूरी काम <span class="arrow">▼</span></h2><div class="body"><div class="tip">🔑 हर अकाउंट का अलग मज़बूत पासवर्ड</div><div class="tip">🔐 2FA ऑथेंटिकेटर ऐप से चालू करें</div><div class="tip">💾 बैकअप 3-2-1 नियम अपनाएँ</div></div></div>
+<div class="card"><h2 onclick="toggleCard(this)">💾 एक्सपोर्ट / इम्पोर्ट <span class="arrow">▼</span></h2><div class="body"><div class="msg">पूरा डेटा JSON में बैकअप/रीस्टोर करें।</div><div class="row"><button class="btn-sm" onclick="exportData()">⬇️ एक्सपोर्ट</button><label class="btn-sm btn-ghost" style="text-align:center;cursor:pointer;padding:6px 9px;border-radius:8px;border:1px solid var(--border);color:var(--accent);font-weight:700;font-size:.75rem">⬆️ इम्पोर्ट<input type="file" accept=".json" onchange="importData(event)" style="display:none"></label></div></div></div>
+<div class="card"><h2 onclick="toggleCard(this)">🔌 सर्वर सिंक (जल्द आ रहा है) <span class="arrow">▼</span></h2><div class="body"><div class="msg">सर्वर बनने पर ये डिटेल भरें। अभी डेटा लोकल ही रहेगा।</div><input type="text" id="srvUrl" placeholder="https://your-server.com/api/sync" style="margin-top:6px"><input type="password" id="srvKey" placeholder="API Key (वैकल्पिक)" style="margin-top:6px"><button class="btn-ghost" style="margin-top:6px" onclick="saveServer()">सेटिंग सेव करें</button><div class="msg" id="srvStatus"></div></div></div>
+<div class="card"><div class="msg center" style="margin:0">📵 सारा डेटा सिर्फ आपके फ़ोन में। कोई सर्वर नहीं। सिर्फ़ बचाव के लिए।</div></div>
+<div class="card" id="adminLoginCard"><h2 onclick="toggleCard(this)">🔒 एडमिन एक्सेस <span class="arrow">▼</span></h2><div class="body"><div class="msg">एडमिन पैनल + एक्स्ट्रा टूल्स अनलॉक करें।</div><input type="email" id="admEmail" placeholder="ईमेल" style="margin-top:6px"><input type="password" id="admPw" placeholder="पासवर्ड" style="margin-top:6px"><button style="margin-top:6px" onclick="tryAdminLogin()">🔓 अनलॉक</button><div class="msg" id="admLoginMsg"></div></div></div>
 </section>
 
-<!-- ================= TOOLS ================= -->
 <section id="tab-tools" class="tab">
-  <div class="card" data-module="mod_pwCheck">
-    <h2 onclick="toggleCard(this)">🔑 <span data-i18n="pwChecker"></span> <span class="arrow">▼</span></h2>
-    <div class="body">
-      <input type="password" id="pwIn" autocomplete="off">
-      <div class="bar" style="margin-top:10px"><div id="pwBar"></div></div>
-      <div class="msg" id="pwMsg" data-i18n="pwMsg"></div>
-    </div>
-  </div>
-
-  <div class="card" data-module="mod_pwGen">
-    <h2 onclick="toggleCard(this)">🔐 <span data-i18n="pwGen"></span> <span class="arrow">▼</span></h2>
-    <div class="body">
-      <div class="msg"><span data-i18n="pwGenLength"></span>: <b id="genLenVal">16</b></div>
-      <input type="range" id="genLen" min="8" max="32" value="16" oninput="document.getElementById('genLenVal').textContent=this.value">
-      <div class="chk-row">
-        <label><input type="checkbox" id="genLo" checked> abc</label>
-        <label><input type="checkbox" id="genUp" checked> ABC</label>
-        <label><input type="checkbox" id="genDi" checked> 123</label>
-        <label><input type="checkbox" id="genSy" checked> !@#</label>
-        <label><input type="checkbox" id="genAm"> <span data-i18n="pwGenNoAmb"></span></label>
-      </div>
-      <button onclick="genPw()" data-i18n="generateBtn"></button>
-      <div class="gen-out" id="genOut">—</div>
-      <button class="btn-ghost btn-sm" style="margin-top:8px" onclick="copyPw()" data-i18n="copyBtn"></button>
-    </div>
-  </div>
-
-  <div class="card" data-module="mod_breachCheck">
-    <h2 onclick="toggleCard(this)">🛡️ <span data-i18n="breachCheck"></span> <span class="arrow">▼</span></h2>
-    <div class="body">
-      <input type="password" id="bcIn" autocomplete="off">
-      <button onclick="breachCheck()" style="margin-top:8px" data-i18n="checkHibpBtn"></button>
-      <div id="bcOut" style="margin-top:8px"></div>
-      <div class="msg" data-i18n="breachHint"></div>
-    </div>
-  </div>
-
-  <div class="card" data-module="mod_2fa">
-    <h2 onclick="toggleCard(this)">🔐 <span data-i18n="twofaTracker"></span> <span class="arrow">▼</span></h2>
-    <div class="body" id="twofaList"></div>
-  </div>
-
-  <div class="card" data-module="mod_recoveryCodes">
-    <h2 onclick="toggleCard(this)">🗝️ <span data-i18n="recTracker"></span> <span class="arrow">▼</span></h2>
-    <div class="body" id="recList"></div>
-  </div>
-
-  <div class="card" data-module="mod_backup">
-    <h2 onclick="toggleCard(this)">💾 <span data-i18n="backupTracker"></span> <span class="arrow">▼</span></h2>
-    <div class="body" id="backupList"></div>
-  </div>
-
-  <div class="card" data-module="mod_phishing">
-    <h2 onclick="toggleCard(this)">🎣 <span data-i18n="phishChecklist"></span> <span class="arrow">▼</span></h2>
-    <div class="body" id="phishList"></div>
-  </div>
-
-  <div class="card" data-module="mod_phoneAudit">
-    <h2 onclick="toggleCard(this)">📱 <span data-i18n="phoneAudit"></span> <span class="arrow">▼</span></h2>
-    <div class="body" id="phoneList"></div>
-  </div>
-
-  <div class="card" data-module="mod_sim">
-    <h2 onclick="toggleCard(this)">📵 <span data-i18n="simProtect"></span> <span class="arrow">▼</span></h2>
-    <div class="body" id="simList"></div>
-  </div>
-
-  <div class="card" data-module="mod_wifi">
-    <h2 onclick="toggleCard(this)">📶 <span data-i18n="wifiSafety"></span> <span class="arrow">▼</span></h2>
-    <div class="body" id="wifiList"></div>
-  </div>
-
-  <div class="card" data-module="mod_creditCard">
-    <h2 onclick="toggleCard(this)">💳 <span data-i18n="creditCardSafety"></span> <span class="arrow">▼</span></h2>
-    <div class="body" id="cardList"></div>
-  </div>
-
-  <div class="card" data-module="mod_location">
-    <h2 onclick="toggleCard(this)">📍 <span data-i18n="locationPrivacy"></span> <span class="arrow">▼</span></h2>
-    <div class="body" id="locList"></div>
-  </div>
-
-  <div class="card" data-module="mod_fakeApps">
-    <h2 onclick="toggleCard(this)">🚫 <span data-i18n="fakeAppCheck"></span> <span class="arrow">▼</span></h2>
-    <div class="body" id="fakeList"></div>
-  </div>
-
-  <div class="card" data-module="mod_linkCheck">
-    <h2 onclick="toggleCard(this)">🔗 <span data-i18n="linkChecker"></span> <span class="arrow">▼</span></h2>
-    <div class="body">
-      <input type="text" id="urlIn" autocomplete="off">
-      <button onclick="checkUrl()" style="margin-top:8px" data-i18n="checkBtn"></button>
-      <div id="urlOut" style="margin-top:8px"></div>
-      <div class="msg" data-i18n="linkHint"></div>
-    </div>
-  </div>
-
-  <div class="card" data-module="mod_labs">
-    <h2 onclick="toggleCard(this)">🧪 <span data-i18n="labs"></span> <span class="arrow">▼</span></h2>
-    <div class="body">
-      <a class="lnk" href="https://tryhackme.com" target="_blank" rel="noopener">TryHackMe<small>Beginner-friendly rooms</small></a>
-      <a class="lnk" href="https://portswigger.net/web-security" target="_blank" rel="noopener">PortSwigger Academy<small>Web security labs</small></a>
-      <a class="lnk" href="https://overthewire.org/wargames/bandit/" target="_blank" rel="noopener">OverTheWire Bandit<small>Linux basics</small></a>
-    </div>
-  </div>
+<div class="card"><h2 onclick="toggleCard(this)">🔑 पासवर्ड मज़बूती जाँच <span class="arrow">▼</span></h2><div class="body"><input type="password" id="pwIn" placeholder="पासवर्ड टाइप करें (सेव नहीं होता)" autocomplete="off"><div class="bar" style="margin-top:8px"><div id="pwBar"></div></div><div class="msg" id="pwMsg">12+ अक्षर, मिश्रण, अनोखा</div></div></div>
+<div class="card"><h2 onclick="toggleCard(this)">🔐 पासवर्ड जनरेटर <span class="arrow">▼</span></h2><div class="body"><div class="msg">लंबाई: <b id="genLenVal">16</b></div><input type="range" id="genLen" min="8" max="32" value="16" oninput="document.getElementById('genLenVal').textContent=this.value"><div class="chk-row"><label><input type="checkbox" id="genLo" checked> abc</label><label><input type="checkbox" id="genUp" checked> ABC</label><label><input type="checkbox" id="genDi" checked> 123</label><label><input type="checkbox" id="genSy" checked> !@#</label><label><input type="checkbox" id="genAm"> 0O1l हटाएँ</label></div><button onclick="genPw()">बनाएँ</button><div class="gen-out" id="genOut">—</div><button class="btn-ghost btn-sm" style="margin-top:6px" onclick="copyPw()">📋 कॉपी</button></div></div>
+<div class="card"><h2 onclick="toggleCard(this)">🛡️ ब्रीच जाँच (HIBP) <span class="arrow">▼</span></h2><div class="body"><input type="password" id="bcIn" placeholder="पासवर्ड टाइप करें" autocomplete="off"><button onclick="breachCheck()" style="margin-top:6px">जाँचें</button><div id="bcOut" style="margin-top:6px"></div><div class="msg">सिर्फ SHA-1 हैश के 5 अक्षर भेजे जाते हैं। इंटरनेट चाहिए।</div></div></div>
+<div class="card"><h2 onclick="toggleCard(this)">🔐 2FA ट्रैकर <span class="arrow">▼</span></h2><div class="body" id="twofaList"></div></div>
+<div class="card"><h2 onclick="toggleCard(this)">🗝️ रिकवरी कोड <span class="arrow">▼</span></h2><div class="body" id="recList"></div></div>
+<div class="card"><h2 onclick="toggleCard(this)">💾 बैकअप 3-2-1 <span class="arrow">▼</span></h2><div class="body" id="backupList"></div></div>
+<div class="card"><h2 onclick="toggleCard(this)">🎣 फिशिंग चेकलिस्ट <span class="arrow">▼</span></h2><div class="body" id="phishList"></div></div>
+<div class="card"><h2 onclick="toggleCard(this)">📱 फ़ोन ऐप ऑडिट <span class="arrow">▼</span></h2><div class="body" id="phoneList"></div></div>
+<div class="card"><h2 onclick="toggleCard(this)">📵 सिम स्वैप सुरक्षा <span class="arrow">▼</span></h2><div class="body" id="simList"></div></div>
+<div class="card"><h2 onclick="toggleCard(this)">📶 वाई-फाई सुरक्षा <span class="arrow">▼</span></h2><div class="body" id="wifiList"></div></div>
+<div class="card"><h2 onclick="toggleCard(this)">🔗 लिंक सुरक्षा जाँच <span class="arrow">▼</span></h2><div class="body"><input type="text" id="urlIn" placeholder="URL पेस्ट करें" autocomplete="off"><button onclick="checkUrl()" style="margin-top:6px">जाँचें</button><div id="urlOut" style="margin-top:6px"></div><div class="msg">ऑफ़लाइन पैटर्न जाँच।</div></div></div>
+<div class="card"><h2 onclick="toggleCard(this)">🧪 कानूनी अभ्यास लैब्स <span class="arrow">▼</span></h2><div class="body"><a class="lnk" href="https://tryhackme.com" target="_blank">TryHackMe<small>शुरुआती रूम्स</small></a><a class="lnk" href="https://portswigger.net/web-security" target="_blank">PortSwigger<small>वेब सुरक्षा लैब्स</small></a><a class="lnk" href="https://overthewire.org/wargames/bandit/" target="_blank">OverTheWire<small>Linux बेसिक्स</small></a></div></div>
 </section>
 
-<!-- ================= GUIDE ================= -->
 <section id="tab-guide" class="tab">
-  <div class="card open" data-module="mod_loanSpam">
-    <h2 onclick="toggleCard(this)">🎯 <span data-i18n="loanSpamTitle"></span> <span class="arrow">▼</span></h2>
-    <div class="body" id="guideLoanSpam"></div>
-  </div>
+<div class="card open"><h2 onclick="toggleCard(this)">🎯 लोन स्पैम से बचाव <span class="arrow">▼</span></h2><div class="body">
+<div class="warnbox"><b>क्यों आते हैं?</b> क्रेडिट स्कोर हाई है, इसलिए बैंक/एजेंट टारगेट करते हैं। डेटा लीक से नंबर स्पैम लिस्ट में है। रोज़ नए नंबर से मैसेज आते हैं।</div>
+<div class="step"><span class="num">1</span><span><b>WhatsApp ब्लॉक + रिपोर्ट</b> — सिर्फ ब्लॉक नहीं, रिपोर्ट भी। चैट → नंबर टैप → Block + Report।</span></div>
+<div class="step"><span class="num">2</span><span><b>TRAI 1909</b> — कॉल करें या SMS: <code>UCC, 98XXXXXXXX, DD/MM/YY</code>। सरकारी शिकायत नंबर।</span></div>
+<div class="step"><span class="num">3</span><span><b>DND रजिस्टर</b> — TRAI DND 2.0 ऐप में "Banking/Financial" श्रेणी चुनें।</span></div>
+<div class="step"><span class="num">4</span><span><b>cybercrime.gov.in</b> — "Report Suspect" में नंबर/लिंक रिपोर्ट करें।</span></div>
+<div class="dangerbox"><b>⚠️ खतरे के संकेत:</b><br>• प्रोसेसिंग फीस पहले माँगे — असली बैंक नहीं करता<br>• "CIBIL बिना गारंटीड अप्रूवल" — झूठ<br>• WhatsApp पर OTP/PIN/UPI PIN माँगे — <b>कभी मत दो</b><br>• APK फाइल डाउनलोड करने को कहे — इंस्टॉल मत करो<br>• "लोन अप्रूव्ड, यहाँ क्लिक करें" लिंक — मत खोलो</div>
+<div class="okbox"><b>✅ CIBIL खुद जाँचें</b> — साल में एक बार मुफ़्त (RBI नियम)। cibil.com, experian.in, crifhighmark.com। पता चलेगा कोई फ़र्ज़ी लोन आपके नाम पर तो नहीं लिया।</div>
+</div></div>
 
-  <div class="card" data-module="mod_hackGuide">
-    <h2 onclick="toggleCard(this)">📱 <span data-i18n="hackGuideTitle"></span> <span class="arrow">▼</span></h2>
-    <div class="body" id="guideHack"></div>
-  </div>
+<div class="card"><h2 onclick="toggleCard(this)">📱 फ़ोन + डेटा हैक से बचाव <span class="arrow">▼</span></h2><div class="body">
+<div class="warnbox"><b>🔑 पासवर्ड</b></div>
+<div class="step"><span class="num">✓</span><span>हर अकाउंट का <b>अलग पासवर्ड</b>। एक लीक = सब लीक।</span></div>
+<div class="step"><span class="num">✓</span><span>12+ अक्षर, capital + small + number + symbol। उदाहरण: <code>Chai@Bazaar#2026!</code></span></div>
+<div class="step"><span class="num">✓</span><span>पासवर्ड मैनेजर (Bitwarden मुफ़्त) इस्तेमाल करें।</span></div>
+<div class="step"><span class="num">✓</span><span>किसी को भी पासवर्ड मत दो।</span></div>
+<div class="warnbox" style="margin-top:8px"><b>🔐 2FA</b></div>
+<div class="step"><span class="num">✓</span><span>Email, बैंक, WhatsApp, सोशल — सब में <b>2FA चालू</b>।</span></div>
+<div class="step"><span class="num">✓</span><span>ऑथेंटिकेटर ऐप (Google Auth, Aegis) इस्तेमाल करें — SMS से बेहतर।</span></div>
+<div class="step"><span class="num">✓</span><span>रिकवरी कोड सुरक्षित जगह लिखकर रखें।</span></div>
+<div class="warnbox" style="margin-top:8px"><b>📲 ऐप्स</b></div>
+<div class="step"><span class="num">✓</span><span>सिर्फ Play Store से इंस्टॉल। WhatsApp/Telegram पर आई APK कभी मत करो।</span></div>
+<div class="step"><span class="num">✓</span><span>ऐप परमिशन देखें — flashlight को contacts क्यों चाहिए?</span></div>
+<div class="step"><span class="num">✓</span><span>पुराने ऐप्स जो इस्तेमाल नहीं — अनइंस्टॉल करो।</span></div>
+<div class="step"><span class="num">✓</span><span>Play Protect चालू रखें।</span></div>
+<div class="warnbox" style="margin-top:8px"><b>🌐 लिंक</b></div>
+<div class="step"><span class="num">✓</span><span>WhatsApp/SMS लिंक पर लॉगिन मत करो। बैंक का नाम हो तो भी नहीं।</span></div>
+<div class="step"><span class="num">✓</span><span>पब्लिक Wi-Fi पर बैंकिंग/UPI मत करो। मोबाइल डेटा इस्तेमाल करो।</span></div>
+<div class="step"><span class="num">✓</span><span>https:// और ताला आइकन देखें — बिना HTTPS लॉगिन नहीं।</span></div>
+<div class="step"><span class="num">✓</span><span>छोटे लिंक (bit.ly, tinyurl) — मत खोलो।</span></div>
+<div class="warnbox" style="margin-top:8px"><b>💳 OTP/PIN/UPI</b></div>
+<div class="step"><span class="num">✓</span><span><b>OTP, ATM PIN, UPI PIN, CVV — किसी को कभी मत दो</b>। बैंक/पुलिस/डिलीवरी — कोई नहीं।</span></div>
+<div class="step"><span class="num">✓</span><span>"बैंक से हूँ, OTP बताओ" → तुरंत काटो, ऑफ़िशियल नंबर पर कॉल करो।</span></div>
+<div class="step"><span class="num">✓</span><span>UPI पर "request money" accept करने में PIN नहीं लगता। PIN तब लगता है जब <b>आप पैसे भेज रहे हो</b>।</span></div>
+<div class="warnbox" style="margin-top:8px"><b>📱 फ़ोन सेटिंग</b></div>
+<div class="step"><span class="num">✓</span><span>स्क्रीन लॉक + फिंगरप्रिंट चालू। ऑटो-लॉक 30 सेकंड।</span></div>
+<div class="step"><span class="num">✓</span><span>Find My Device चालू करो (Google Account → Security)।</span></div>
+<div class="step"><span class="num">✓</span><span>अपडेट नियमित करो।</span></div>
+<div class="step"><span class="num">✓</span><span>Unknown sources से इंस्टॉल बंद।</span></div>
+<div class="warnbox" style="margin-top:8px"><b>💾 बैकअप</b></div>
+<div class="step"><span class="num">✓</span><span>3-2-1 नियम: 3 कॉपी, 2 मीडिया, 1 क्लाउड।</span></div>
+<div class="step"><span class="num">✓</span><span>फ़ोटो/कॉन्टैक्ट/डॉक्यूमेंट Google में बैकअप चालू।</span></div>
+<div class="step"><span class="num">✓</span><span>साल में एक बार restore टेस्ट करो।</span></div>
+<div class="dangerbox" style="margin-top:8px"><b>🚨 फ़ोन खो जाए तो</b></div>
+<div class="step"><span class="num">1</span><span>Google Find My Device → locate, lock, erase।</span></div>
+<div class="step"><span class="num">2</span><span><b>ceir.gov.in</b> — IMEI रिपोर्ट करो। सरकार फ़ोन ब्लॉक करेगी।</span></div>
+<div class="step"><span class="num">3</span><span>SIM ब्लॉक करवाओ, नया SIM लो।</span></div>
+<div class="step"><span class="num">4</span><span>Email/बैंक/सोशल पासवर्ड बदलो (साफ़ डिवाइस से)।</span></div>
+<div class="step"><span class="num">5</span><span>पुलिस + cybercrime.gov.in पर रिपोर्ट।</span></div>
+</div></div>
 
-  <div class="card" data-module="mod_autopay">
-    <h2 onclick="toggleCard(this)">💳 <span data-i18n="autopayTitle"></span> <span class="arrow">▼</span></h2>
-    <div class="body" id="guideAutopay"></div>
-  </div>
+<div class="card"><h2 onclick="toggleCard(this)">💳 ऑटोपे — खतरा + रद्द करने का तरीका <span class="arrow">▼</span></h2><div class="body">
+<div class="dangerbox"><b>⚠️ ऑटोपे क्या है?</b> सब्सक्रिप्शन लेते हो → "mandate" साइन होता है → हर महीने/अवधि पर <b>बिना OTP/PIN पैसा कट जाता है</b>।<br><br><b>सबसे बड़ा खतरा:</b> फ्री ट्रायल → 1 महीने बाद पेड → भूल जाते हो → <b>सालों तक पैसा कटता रहता है</b>।</div>
+<div class="warnbox"><b>🎯 कहाँ छुपा होता है:</b><br>• फ्री ट्रायल वाले ऐप्स (OTT, फिटनेस, VPN)<br>• गेमिंग सब्सक्रिप्शन<br>• क्लाउड स्टोरेज<br>• EMI / लोन पेमेंट<br>• Google Play / Apple सब्सक्रिप्शन<br>• Times Prime, Zomato Gold, Swiggy One</div>
+<div class="okbox"><b>✅ RBI नियम:</b> ऑटोपे डेबिट से <b>24 घंटे पहले</b> SMS/email/notification आना चाहिए। नहीं आता तो RBI में शिकायत करो।</div>
+<div class="divider"></div>
+<div class="msg" style="margin-bottom:6px"><b>🔍 कहाँ-कहाँ चल रहा है:</b></div>
+<div class="step"><span class="num">1</span><span><b>UPI ऐप्स:</b> GPay/PhonePe/Paytm → profile → Autopay/Mandates सेक्शन।</span></div>
+<div class="step"><span class="num">2</span><span><b>नेट बैंकिंग:</b> Standing Instructions / Recurring Payments सेक्शन।</span></div>
+<div class="step"><span class="num">3</span><span><b>क्रेडिट कार्ड स्टेटमेंट:</b> "recurring" या "subscription" चार्ज।</span></div>
+<div class="step"><span class="num">4</span><span><b>Google Play:</b> Profile → Payments & subscriptions → Subscriptions।</span></div>
+<div class="step"><span class="num">5</span><span><b>Email खोज:</b> "subscription", "renewal", "auto-debit" — 6 महीने की ईमेल।</span></div>
+<div class="divider"></div>
+<div class="msg" style="margin-bottom:6px"><b>❌ रद्द कैसे करें:</b></div>
+<div class="step"><span class="num">1</span><span><b>UPI ऑटोपे:</b> GPay/PhonePe/Paytm → Autopay → mandate टैप → "Cancel/Revoke"।</span></div>
+<div class="step"><span class="num">2</span><span><b>Google Play:</b> Payments & subscriptions → Subscriptions → cancel।</span></div>
+<div class="step"><span class="num">3</span><span><b>बैंक SI:</b> नेट बैंकिंग → Standing Instructions → cancel।</span></div>
+<div class="step"><span class="num">4</span><span><b>ऐप के अंदर:</b> Settings → Subscription → Cancel।</span></div>
+<div class="step"><span class="num">5</span><span><b>सबसे आख़िरी:</b> कार्ड ब्लॉक करवाओ — सब ऑटोपे रुक जाएँगे। नया कार्ड लो।</span></div>
+<div class="dangerbox" style="margin-top:8px"><b>🚨 खतरे के संकेत:</b><br>• सब्सक्रिप्शन नहीं ली, फिर भी पैसा कट रहा — बैंक कॉल + RBI शिकायत<br>• अनजान ऐप का mandate — cancel करो<br>• फ्री ट्रायल के बाद बिना notification पैसा कटा — RBI Ombudsman शिकायत<br>• छोटी रकम (₹99, ₹149) बार-बार — छुपा सब्सक्रिप्शन</div>
+<div class="okbox"><b>🛡️ सुरक्षित तरीका:</b><br>• फ्री ट्रायल पर calendar reminder (2 दिन पहले)<br>• ट्रायल के तुरंत बाद ऑटोपे cancel करो<br>• हर महीने UPI/बैंक autopay लिस्ट जाँचो (5 मिनट)<br>• अनजान ऐप्स को payment permission मत दो</div>
+<div class="msg" style="margin-top:6px"><b>शिकायत:</b> बैंक कस्टमर केयर → RBI Ombudsman (rbi.org.in) → cybercrime.gov.in → 1930</div>
+</div></div>
 
-  <div class="card" data-module="mod_creditCard">
-    <h2 onclick="toggleCard(this)">💳 <span data-i18n="creditCardTitle"></span> <span class="arrow">▼</span></h2>
-    <div class="body" id="guideCreditCard"></div>
-  </div>
+<div class="card"><h2 onclick="toggleCard(this)">👨‍👩‍👧 परिवार के लिए सुझाव <span class="arrow">▼</span></h2><div class="body">
+<div class="tip"><b>बच्चे:</b> पैरेंटल कंट्रोल चालू, अनजान ऐप डाउनलोड नहीं, इन-गेम खरीद पर पासवर्ड।</div>
+<div class="tip"><b>बुज़ुर्ग:</b> "बैंक से हूँ" कॉल पर OTP/PIN नहीं, लॉटरी कॉल = स्कैम, UPI request accept नहीं।</div>
+<div class="tip"><b>सभी:</b> अलग पासवर्ड + मैनेजर, 2FA चालू, पब्लिक Wi-Fi पर बैंकिंग नहीं, बैंक अलर्ट चालू, परिवार में safe word रखो।</div>
+</div></div>
 
-  <div class="card" data-module="mod_location">
-    <h2 onclick="toggleCard(this)">📍 <span data-i18n="locationTitle"></span> <span class="arrow">▼</span></h2>
-    <div class="body" id="guideLocation"></div>
-  </div>
+<div class="card"><h2 onclick="toggleCard(this)">🔑 सेफ वर्ड जनरेटर <span class="arrow">▼</span></h2><div class="body"><div class="msg">परिवार में गुप्त शब्द रखो। कॉल पर पहचान के लिए।</div><button onclick="genSafeWord()" style="margin-top:6px">बनाएँ</button><div class="gen-out" id="swOut">—</div><div class="msg" id="swSaved"></div></div></div>
 
-  <div class="card" data-module="mod_fakeApps">
-    <h2 onclick="toggleCard(this)">🚫 <span data-i18n="fakeAppsTitle"></span> <span class="arrow">▼</span></h2>
-    <div class="body" id="guideFakeApps"></div>
-  </div>
-
-  <div class="card" data-module="mod_family">
-    <h2 onclick="toggleCard(this)">👨‍👩‍👧 <span data-i18n="familyTips"></span> <span class="arrow">▼</span></h2>
-    <div class="body" id="guideFamily"></div>
-  </div>
-
-  <div class="card" data-module="mod_safeWord">
-    <h2 onclick="toggleCard(this)">🔑 <span data-i18n="safeWord"></span> <span class="arrow">▼</span></h2>
-    <div class="body">
-      <div class="msg" data-i18n="safeWordHint"></div>
-      <button onclick="genSafeWord()" style="margin-top:8px" data-i18n="generateBtn"></button>
-      <div class="gen-out" id="swOut">—</div>
-      <div class="msg" id="swSaved"></div>
-    </div>
-  </div>
-
-  <div class="card" data-module="mod_emergencyCard">
-    <h2 onclick="toggleCard(this)">🪪 <span data-i18n="emergencyCard"></span> <span class="arrow">▼</span></h2>
-    <div class="body">
-      <div class="msg" data-i18n="emergencyCardHint"></div>
-      <input type="text" id="ecName" style="margin-top:8px">
-      <input type="text" id="ecContact" style="margin-top:8px">
-      <input type="text" id="ecPhone" style="margin-top:8px" inputmode="tel">
-      <input type="text" id="ecWord" style="margin-top:8px">
-      <button class="btn-ghost" style="margin-top:8px" onclick="saveEc()" data-i18n="saveBtn"></button>
-      <button class="btn-ghost btn-sm" style="margin-top:8px" onclick="showEc()" data-i18n="showCardBtn"></button>
-      <div id="ecOut" style="margin-top:8px"></div>
-    </div>
-  </div>
+<div class="card"><h2 onclick="toggleCard(this)">🪪 इमरजेंसी कार्ड <span class="arrow">▼</span></h2><div class="body"><div class="msg">परिवार को दिखाओ। फ्रॉड में काम आएगा।</div><input type="text" id="ecName" placeholder="आपका नाम" style="margin-top:6px"><input type="text" id="ecContact" placeholder="इमरजेंसी कॉन्टैक्ट नाम" style="margin-top:6px"><input type="text" id="ecPhone" placeholder="कॉन्टैक्ट फ़ोन" style="margin-top:6px" inputmode="tel"><input type="text" id="ecWord" placeholder="परिवार सेफ वर्ड" style="margin-top:6px"><button class="btn-ghost" style="margin-top:6px" onclick="saveEc()">सेव करें</button><button class="btn-ghost btn-sm" style="margin-top:6px" onclick="showEc()">👁️ दिखाएँ</button><div id="ecOut" style="margin-top:6px"></div></div></div>
 </section>
 
-<!-- ================= LOG ================= -->
 <section id="tab-log" class="tab">
-  <div class="card open" data-module="mod_log">
-    <h2 onclick="toggleCard(this)">📝 <span data-i18n="suspiciousLog"></span> <span class="arrow">▼</span></h2>
-    <div class="body">
-      <div class="msg" data-i18n="logHint"></div>
-      <input type="date" id="logDate" style="margin-top:8px">
-      <select id="logType" style="margin-top:8px"></select>
-      <textarea id="logText" style="margin-top:8px"></textarea>
-      <button onclick="addLog()" style="margin-top:8px" data-i18n="addLogBtn"></button>
-      <div id="logList" style="margin-top:10px"></div>
-    </div>
-  </div>
+<div class="card open"><h2 onclick="toggleCard(this)">📝 संदिग्ध गतिविधि लॉग <span class="arrow">▼</span></h2><div class="body"><div class="msg">फ्रॉडी कॉल/SMS/लॉगिन का रिकॉर्ड।</div><input type="date" id="logDate" style="margin-top:6px"><select id="logType" style="margin-top:6px"><option value="लोन स्पैम">🎯 लोन स्पैम</option><option value="संदिग्ध कॉल">📞 संदिग्ध कॉल</option><option value="फिशिंग SMS">💬 फिशिंग SMS</option><option value="फिशिंग ईमेल">📧 फिशिंग ईमेल</option><option value="अनजान लॉगिन">🔓 अनजान लॉगिन</option><option value="फ्रॉड कोशिश">🚨 फ्रॉड कोशिश</option><option value="ऑटोपे समस्या">💳 ऑटोपे समस्या</option><option value="अन्य">📌 अन्य</option></select><textarea id="logText" placeholder="क्या हुआ? नंबर, लिंक, डिटेल..." style="margin-top:6px"></textarea><button onclick="addLog()" style="margin-top:6px">➕ एंट्री जोड़ें</button><div id="logList" style="margin-top:8px"></div></div></div>
 </section>
 
-<!-- ================= EMERGENCY ================= -->
 <section id="tab-emg" class="tab">
-  <div class="card open">
-    <h2 onclick="toggleCard(this)">🚨 <span data-i18n="emergencySteps"></span> <span class="arrow">▼</span></h2>
-    <div class="body" id="emergencyStepsBody"></div>
-  </div>
-  <a class="emg" href="tel:1930"><span class="ico">📞</span><span><b data-i18n="helpline1930"></b><small data-i18n="helpline1930Sub"></small></span></a>
-  <a class="emg" href="tel:1909"><span class="ico">📵</span><span><b data-i18n="helpline1909"></b><small data-i18n="helpline1909Sub"></small></span></a>
-  <a class="emg" href="https://cybercrime.gov.in" target="_blank" rel="noopener"><span class="ico">🌐</span><span><b data-i18n="helplineCyber"></b><small data-i18n="helplineCyberSub"></small></span></a>
-  <a class="emg" href="https://rbi.org.in/complaints" target="_blank" rel="noopener"><span class="ico">🏦</span><span><b data-i18n="helplineRbi"></b><small data-i18n="helplineRbiSub"></small></span></a>
-  <a class="emg" href="tel:112"><span class="ico">🆘</span><span><b data-i18n="helpline112"></b><small data-i18n="helpline112Sub"></small></span></a>
-  <a class="emg" href="https://ceir.gov.in" target="_blank" rel="noopener"><span class="ico">📵</span><span><b data-i18n="helplineCeir"></b><small data-i18n="helplineCeirSub"></small></span></a>
-  <a class="emg" href="https://www.google.com/android/find" target="_blank" rel="noopener"><span class="ico">🔍</span><span><b data-i18n="helplineFind"></b><small data-i18n="helplineFindSub"></small></span></a>
-  <div class="card">
-    <div class="msg" data-i18n="emergencyNote"></div>
-  </div>
+<div class="card open"><h2 onclick="toggleCard(this)">🚨 फ्रॉड हो जाए तो <span class="arrow">▼</span></h2><div class="body">
+<div class="step"><span class="num">1</span><span>इंटरनेट से डिसकनेक्ट करो</span></div>
+<div class="step"><span class="num">2</span><span>साफ़ डिवाइस से पासवर्ड बदलो</span></div>
+<div class="step"><span class="num">3</span><span>2FA चालू, सभी sessions logout</span></div>
+<div class="step"><span class="num">4</span><span>बैंक को कॉल — ट्रांज़ैक्शन ब्लॉक</span></div>
+<div class="step"><span class="num">5</span><span>स्क्रीनशॉट/सबूत सेव करो</span></div>
+<div class="step"><span class="num">6</span><span>पुलिस + cybercrime पोर्टल</span></div>
+<div class="step"><span class="num">7</span><span>Log टैब में एंट्री जोड़ो</span></div>
+</div></div>
+<a class="emg" href="tel:1930"><span class="ico">📞</span><span><b>1930 — साइबर फ्रॉड</b><small>तुरंत कॉल, 24x7</small></span></a>
+<a class="emg" href="tel:1909"><span class="ico">📵</span><span><b>1909 — TRAI स्पैम</b><small>लोन/अनजान SMS/कॉल</small></span></a>
+<a class="emg" href="https://cybercrime.gov.in" target="_blank"><span class="ico">🌐</span><span><b>cybercrime.gov.in</b><small>ऑफ़िशियल शिकायत पोर्टल</small></span></a>
+<a class="emg" href="tel:112"><span class="ico">🆘</span><span><b>112 — इमरजेंसी</b><small>पुलिस</small></span></a>
+<a class="emg" href="https://ceir.gov.in" target="_blank"><span class="ico">📵</span><span><b>CEIR — खोया फ़ोन ब्लॉक</b><small>IMEI ब्लॉक</small></span></a>
+<a class="emg" href="https://www.google.com/android/find" target="_blank"><span class="ico">🔍</span><span><b>Find My Device</b><small>Locate/lock/erase</small></span></a>
+<div class="card"><div class="msg">सिर्फ मार्गदर्शन। बैंक/पुलिस की ऑफ़िशियल प्रक्रिया अपनाएँ। OTP/PIN किसी को मत दो।</div></div>
 </section>
 
-<!-- ================= SETTINGS ================= -->
-<section id="tab-settings" class="tab">
-  <div class="card open">
-    <h2 onclick="toggleCard(this)">🌐 <span data-i18n="settingsLang"></span> <span class="arrow">▼</span></h2>
-    <div class="body">
-      <div class="msg" data-i18n="settingsLangHint"></div>
-      <div class="lang-select">
-        <button id="langHiBtn" onclick="setLang('hi')">हिंदी</button>
-        <button id="langEnBtn" onclick="setLang('en')">English</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="card open">
-    <h2 onclick="toggleCard(this)">⚙️ <span data-i18n="settingsModules"></span> <span class="arrow">▼</span></h2>
-    <div class="body">
-      <div class="msg" data-i18n="settingsModulesHint"></div>
-      <div id="modulesList"></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2 onclick="toggleCard(this)">💾 <span data-i18n="exportImport"></span> <span class="arrow">▼</span></h2>
-    <div class="body">
-      <div class="msg" data-i18n="exportHint"></div>
-      <div class="row">
-        <button class="btn-sm" onclick="exportData()" data-i18n="exportBtn"></button>
-        <label class="btn-sm btn-ghost" style="text-align:center;cursor:pointer;padding:6px 10px;border-radius:10px;border:1px solid var(--border);color:var(--accent);font-weight:700;font-size:.78rem">
-          <span data-i18n="importBtn"></span>
-          <input type="file" accept=".json" onchange="importData(event)" style="display:none">
-        </label>
-      </div>
-    </div>
-  </div>
-
-  <div class="card" data-module="mod_serverSync">
-    <h2 onclick="toggleCard(this)">🔌 <span data-i18n="serverSync"></span> <span class="arrow">▼</span></h2>
-    <div class="body">
-      <div class="msg" data-i18n="serverHint"></div>
-      <input type="text" id="srvUrl" placeholder="https://your-server.com/api/sync" style="margin-top:8px">
-      <input type="password" id="srvKey" placeholder="API Key" style="margin-top:8px">
-      <button class="btn-ghost" style="margin-top:8px" onclick="saveServer()" data-i18n="saveBtn"></button>
-      <div class="msg" id="srvStatus"></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2 onclick="toggleCard(this)">🔄 <span data-i18n="resetOptions"></span> <span class="arrow">▼</span></h2>
-    <div class="body">
-      <button class="btn-ghost" onclick="resetSettings()" data-i18n="resetSettingsBtn"></button>
-      <button class="btn-danger" style="margin-top:8px" onclick="resetAll()" data-i18n="resetAllBtn"></button>
-      <div class="msg" data-i18n="resetHint"></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="msg center" style="margin:0" data-i18n="versionNote"></div>
-  </div>
+<section id="tab-admin" class="tab">
+<div class="card open"><h2 onclick="toggleCard(this)">📊 ऐप सांख्यिकी <span class="arrow">▼</span></h2><div class="body" id="admStats"></div></div>
+<div class="card"><h2 onclick="toggleCard(this)">💬 SMS स्कैम स्कैनर <span class="arrow">▼</span></h2><div class="body"><textarea id="smsIn" placeholder="SMS/WhatsApp मैसेज पेस्ट करें"></textarea><button onclick="scanSms()" style="margin-top:6px">स्कैन करें</button><div id="smsOut" style="margin-top:6px"></div></div></div>
+<div class="card"><h2 onclick="toggleCard(this)">🏦 बैंक स्टेटमेंट स्कैनर <span class="arrow">▼</span></h2><div class="body"><textarea id="stmtIn" placeholder="स्टेटमेंट टेक्स्ट पेस्ट करें"></textarea><button onclick="scanStmt()" style="margin-top:6px">स्कैन करें</button><div id="stmtOut" style="margin-top:6px"></div></div></div>
+<div class="card"><h2 onclick="toggleCard(this)">🚫 लोन ऐप ब्लैकलिस्ट <span class="arrow">▼</span></h2><div class="body"><input type="text" id="blIn" placeholder="ऐप का नाम खोजें"><button onclick="checkBlacklist()" style="margin-top:6px">खोजें</button><div id="blOut" style="margin-top:6px"></div><div class="msg">RBI ऑथराइज़्ड लिस्ट rbi.org.in पर देखें।</div></div></div>
+<div class="card"><h2 onclick="toggleCard(this)">💳 UPI/IFSC वैलिडेटर <span class="arrow">▼</span></h2><div class="body"><input type="text" id="upiIn" placeholder="UPI ID (name@bank)"><button onclick="valUpi()" style="margin-top:6px">जाँचें</button><div id="upiOut"></div><input type="text" id="ifscIn" placeholder="IFSC कोड" style="margin-top:8px"><button onclick="valIfsc()" style="margin-top:6px">जाँचें</button><div id="ifscOut"></div></div></div>
+<div class="card"><h2 onclick="toggleCard(this)">🔗 टेक्स्ट से URL एक्सट्रैक्टर <span class="arrow">▼</span></h2><div class="body"><textarea id="urlExIn" placeholder="मैसेज/ईमेल पेस्ट करें"></textarea><button onclick="extractUrls()" style="margin-top:6px">URL निकालें</button><div id="urlExOut" style="margin-top:6px"></div></div></div>
+<div class="card"><h2 onclick="toggleCard(this)">🧪 कॉमन पासवर्ड चेकर <span class="arrow">▼</span></h2><div class="body"><input type="password" id="cpIn" placeholder="पासवर्ड" autocomplete="off"><button onclick="checkCommonPw()" style="margin-top:6px">जाँचें</button><div id="cpOut" style="margin-top:6px"></div><div class="msg">100+ सामान्य पासवर्ड की लिस्ट — ऑफ़लाइन।</div></div></div>
+<div class="card"><h2 onclick="toggleCard(this)">🔍 डेटा इंस्पेक्टर <span class="arrow">▼</span></h2><div class="body"><button class="btn-ghost btn-sm" onclick="showRawData()">रॉ JSON दिखाएँ</button><div id="rawOut" style="margin-top:6px"></div></div></div>
+<div class="card"><h2 onclick="toggleCard(this)">⚙️ एडमिन एक्शन <span class="arrow">▼</span></h2><div class="body"><button class="btn-ghost btn-sm" onclick="exportData()">💾 फुल बैकअप</button><button class="btn-ghost btn-sm" style="margin-top:6px" onclick="adminResetAll()">🗑️ सब रीसेट</button><button class="btn-ghost btn-sm" style="margin-top:6px" onclick="adminLock()">🔒 लॉक करें</button><div id="admActOut" class="msg"></div></div></div>
 </section>
 
 </main>
-
 <nav class="nav">
-  <button class="active" onclick="go('home',this)"><span class="ico">🏠</span><span data-i18n="navHome"></span></button>
-  <button onclick="go('tools',this)"><span class="ico">🛠️</span><span data-i18n="navTools"></span></button>
-  <button onclick="go('guide',this)"><span class="ico">📚</span><span data-i18n="navGuide"></span></button>
-  <button onclick="go('log',this)"><span class="ico">📝</span><span data-i18n="navLog"></span></button>
-  <button onclick="go('emg',this)"><span class="ico">🚨</span><span data-i18n="navEmg"></span></button>
-  <button onclick="go('settings',this)"><span class="ico">⚙️</span><span data-i18n="navSettings"></span></button>
+<button class="active" onclick="go('home',this)"><span class="ico">🏠</span>होम</button>
+<button onclick="go('tools',this)"><span class="ico">🛠️</span>टूल्स</button>
+<button onclick="go('guide',this)"><span class="ico">📚</span>गाइड</button>
+<button onclick="go('log',this)"><span class="ico">📝</span>लॉग</button>
+<button onclick="go('emg',this)"><span class="ico">🚨</span>इमरजेंसी</button>
+<button id="adminNav" style="display:none;font-size:.45rem" onclick="go('admin',this)"><span class="ico">⚙️</span>एडमिन</button>
 </nav>
-
 <script>
-// ============================================================
-// I18N
-// ============================================================
-const I18N = {
-  hi: {
-    appTitle:'साइबर आत्म-रक्षा',
-    navHome:'होम', navTools:'टूल्स', navGuide:'गाइड', navLog:'लॉग', navEmg:'इमरजेंसी', navSettings:'सेटिंग्स',
-    scoreLabel:'आपका सुरक्षा स्कोर',
-    scoreHint:'टूल्स टैब में चेकलिस्ट पूरी करें',
-    weeklyReview:'साप्ताहिक समीक्षा',
-    markReviewBtn:'✅ आज की समीक्षा पूरी की',
-    reviewHint:'हर रविवार यह बटन दबाएं — स्कोर, बैकअप, 2FA दोबारा जांचें।',
-    reviewNone:'अभी तक समीक्षा नहीं की',
-    reviewPrefix:'आख़िरी समीक्षा: ',
-    reviewDays:' दिन पहले',
-    reviewOverdue:' — अब समीक्षा करें!',
-    todayTasks:'आज के 3 ज़रूरी काम',
-    tip1:'🔑 हर खाते का अलग मज़बूत पासवर्ड इस्तेमाल करें',
-    tip2:'🔐 ऑथेंटिकेटर ऐप से 2FA चालू करें (SMS से बेहतर)',
-    tip3:'💾 3-2-1 बैकअप नियम फॉलो करें',
-    localDataNote:'📵 सारा डेटा सिर्फ आपके फ़ोन में। कोई सर्वर नहीं। यह ऐप सिर्फ़ रक्षा के लिए है।',
-
-    pwChecker:'पासवर्ड मज़बूती जांच',
-    pwMsg:'12+ अक्षर, मिश्रण, हर खाते का अलग',
-    pwPlaceholder:'पासवर्ड टाइप करें (सेव नहीं होता)',
-    pwWeak:'कमज़ोर — 12+ अक्षर, मिश्रण, अलग इस्तेमाल करें।',
-    pwMed:'मध्यम — और लंबा/अलग बनाएं।',
-    pwStrong:'मज़बूत — हर खाते का अलग रखें।',
-
-    pwGen:'पासवर्ड जनरेटर',
-    pwGenLength:'लंबाई',
-    pwGenNoAmb:'भ्रमित अक्षर हटाएं',
-    generateBtn:'बनाएं',
-    copyBtn:'📋 कॉपी',
-    copiedMsg:'कॉपी हो गया!',
-    copyManual:'मैन्युअली कॉपी करें',
-    pwGenEmpty:'कम से कम एक विकल्प चुनें',
-
-    breachCheck:'पासवर्ड लीक जांच',
-    breachPlaceholder:'पासवर्ड टाइप करें (कभी अपलोड नहीं होता)',
-    checkHibpBtn:'जांचें (HIBP)',
-    breachHint:'सिर्फ SHA-1 हैश के पहले 5 अक्षर भेजे जाते हैं। पासवर्ड कभी नहीं। इंटरनेट चाहिए।',
-    breachChecking:'जांच हो रही है...',
-    breachFoundPre:'❌ यह पासवर्ड ',
-    breachFoundPost:' बार लीक हो चुका है। तुरंत बदलें।',
-    breachSafe:'✅ ज्ञात लीक में नहीं मिला। फिर भी अलग रखें।',
-    breachError:'⚠️ जांच नहीं हो पाई। इंटरनेट/HTTPS जांचें।',
-
-    twofaTracker:'2FA ट्रैकर',
-    recTracker:'रिकवरी कोड ट्रैकर',
-    backupTracker:'बैकअप 3-2-1 ट्रैकर',
-    phishChecklist:'फिशिंग चेकलिस्ट',
-    phoneAudit:'फ़ोन ऐप ऑडिट',
-    simProtect:'सिम स्वैप सुरक्षा',
-    wifiSafety:'वाईफाई सुरक्षा',
-    creditCardSafety:'क्रेडिट कार्ड सुरक्षा',
-    locationPrivacy:'लोकेशन प्राइवेसी',
-    fakeAppCheck:'फ़र्ज़ी ऐप जांच',
-
-    linkChecker:'लिंक सुरक्षा जांच',
-    linkPlaceholder:'URL पेस्ट करें (ऑफ़लाइन जांच)',
-    checkBtn:'जांचें',
-    linkHint:'ऑफ़लाइन पैटर्न जांच। 100% गारंटी नहीं। अनजान लिंक पर लॉगिन/OTP/PIN कभी नहीं।',
-
-    labs:'कानूनी अभ्यास लैब्स',
-
-    loanSpamTitle:'लोन स्पैम से कैसे बचें',
-    hackGuideTitle:'फ़ोन + डेटा हैक से कैसे बचें',
-    autopayTitle:'ऑटोपे — ख़तरा और बंद करने का तरीका',
-    creditCardTitle:'क्रेडिट कार्ड नियंत्रण',
-    locationTitle:'लोकेशन प्राइवेसी',
-    fakeAppsTitle:'फ़र्ज़ी ऐप्स से कैसे बचें',
-    familyTips:'परिवार के लिए सुझाव',
-    safeWord:'सेफ़ वर्ड जनरेटर',
-    safeWordHint:'परिवार में गुप्त शब्द रखें। कोई कॉल करे और "इमरजेंसी" बोले — सेफ़ वर्ड पूछें। न पता हो तो ठगी।',
-    safeWordSaved:'✅ सेव (लोकल)। परिवार को बताएं — फ़ोन में न लिखें!',
-    emergencyCard:'इमरजेंसी कार्ड',
-    emergencyCardHint:'यह जानकारी परिवार के साथ साझा करें। ठगी हो जाए तो काम आएगी।',
-    ecName:'आपका नाम', ecContact:'इमरजेंसी संपर्क का नाम', ecPhone:'इमरजेंसी संपर्क का फ़ोन', ecWord:'परिवार का सेफ़ वर्ड',
-    saveBtn:'सेव', showCardBtn:'👁️ कार्ड दिखाएं',
-    ecNameLabel:'नाम', ecContactLabel:'इमरजेंसी संपर्क', ecPhoneLabel:'फ़ोन', ecWordLabel:'सेफ़ वर्ड',
-    ecHelplines:'हेल्पलाइन: 1930 (ठगी), 1909 (स्पैम), 112 (इमरजेंसी)',
-    ecPortals:'पोर्टल: cybercrime.gov.in, ceir.gov.in, rbi.org.in',
-    saved:'सेव हो गया!',
-
-    suspiciousLog:'संदिग्ध गतिविधि लॉग',
-    logHint:'ठगी वाली कॉल/SMS/ईमेल/अनजान लॉगिन का रिकॉर्ड रखें। जांच में काम आएगा।',
-    logDate:'तारीख', logText:'क्या हुआ? नंबर, लिंक, विवरण...',
-    logTypeLoan:'🎯 लोन स्पैम',
-    logTypeCall:'📞 संदिग्ध कॉल',
-    logTypeSms:'💬 फिशिंग SMS',
-    logTypeEmail:'📧 फिशिंग ईमेल',
-    logTypeLogin:'🔓 अनजान लॉगिन',
-    logTypeFraud:'🚨 ठगी की कोशिश',
-    logTypeAutopay:'💳 ऑटोपे समस्या',
-    logTypeCard:'💳 कार्ड ठगी',
-    logTypeFakeApp:'🚫 फ़र्ज़ी ऐप',
-    logTypeOther:'📌 अन्य',
-    addLogBtn:'➕ प्रविष्टि जोड़ें',
-    logEmpty:'अभी कोई प्रविष्टि नहीं।',
-    logDescReq:'विवरण लिखें',
-    logDeleteConfirm:'हटाना है?',
-
-    emergencySteps:'ठगी हो जाए तो — तुरंत कदम',
-    emergencyNote:'नोट: यह ऐप सिर्फ़ मार्गदर्शन देता है। बैंक/पुलिस की आधिकारिक प्रक्रिया अपनाएं। किसी को भी OTP/PIN/UPI PIN न दें — कोई बैंक फ़ोन पर नहीं मांगता।',
-    helpline1930:'1930 — साइबर ठगी हेल्पलाइन',
-    helpline1930Sub:'तुरंत कॉल करें, 24x7',
-    helpline1909:'1909 — TRAI स्पैम शिकायत',
-    helpline1909Sub:'लोन/अनजान SMS/कॉल के लिए',
-    helplineCyber:'cybercrime.gov.in',
-    helplineCyberSub:'आधिकारिक शिकायत पोर्टल',
-    helplineRbi:'RBI ओम्बड्समैन',
-    helplineRbiSub:'बैंक/कार्ड शिकायत',
-    helpline112:'112 — इमरजेंसी',
-    helpline112Sub:'पुलिस / इमरजेंसी',
-    helplineCeir:'CEIR पोर्टल — खोया फ़ोन ब्लॉक',
-    helplineCeirSub:'IMEI ब्लॉक और ट्रेस',
-    helplineFind:'Google Find My Device',
-    helplineFindSub:'लोकेट, लॉक, मिटाएं',
-    emergencyStepsList:[
-      'डिवाइस को इंटरनेट से डिस्कनेक्ट करें',
-      'साफ़ डिवाइस से ईमेल/बैंक पासवर्ड बदलें',
-      'कार्ड फ़्रीज़/ब्लॉक करवाएं (बैंक ऐप या कॉल से)',
-      '2FA चालू करें; सभी सेशन लॉगआउट करें',
-      'बैंक को कॉल करें — लेनदेन ब्लॉक/फ़्रीज़',
-      'स्क्रीनशॉट/सबूत सेव करें',
-      'पुलिस शिकायत + साइबर पोर्टल',
-      'लॉग टैब में प्रविष्टि जोड़ें'
-    ],
-
-    settingsLang:'भाषा',
-    settingsLangHint:'ऐप की भाषा चुनें। डिफ़ॉल्ट हिंदी है।',
-    settingsModules:'मॉड्यूल सेटिंग्स',
-    settingsModulesHint:'जो फ़ीचर चाहिए उन्हें चालू करें। बंद करने पर वे छिप जाएंगे।',
-    grpBasic:'बुनियादी सुरक्षा (डिफ़ॉल्ट ON)',
-    grpAdvanced:'उन्नत सुविधाएं (डिफ़ॉल्ट OFF — अपने हिसाब से चालू करें)',
-    grpExtras:'अतिरिक्त',
-
-    exportImport:'डेटा एक्सपोर्ट / इम्पोर्ट',
-    exportHint:'अपना पूरा डेटा JSON फ़ाइल में बैकअप करें। नए फ़ोन में इम्पोर्ट कर सकते हैं।',
-    exportBtn:'⬇️ एक्सपोर्ट',
-    importBtn:'⬆️ इम्पोर्ट',
-    importConfirm:'इम्पोर्ट करने पर मौजूदा डेटा मर्ज होगा। जारी रखें?',
-    importInvalid:'अमान्य बैकअप फ़ाइल',
-    importError:'फ़ाइल पढ़ी नहीं गई',
-
-    serverSync:'सर्वर सिंक (जल्द आ रहा है)',
-    serverHint:'जब सर्वर बनाएंगे तब ये विवरण भरें। अभी डेटा लोकल ही रहेगा।',
-    serverSaved:'✅ लोकल सेव हो गया। सर्वर इंटीग्रेशन बाद में जोड़ेंगे।',
-
-    resetOptions:'रीसेट विकल्प',
-    resetSettingsBtn:'सेटिंग्स रीसेट करें',
-    resetAllBtn:'सारा डेटा मिटाएं',
-    resetHint:'सेटिंग्स रीसेट से मॉड्यूल टॉगल वापस डिफ़ॉल्ट पर आ जाएंगे। सारा डेटा मिटाने से चेकलिस्ट, लॉग, सब हट जाएगा।',
-    resetSettingsConfirm:'सेटिंग्स डिफ़ॉल्ट पर लाएं?',
-    resetAllConfirm:'सारा डेटा मिटाना है? यह वापस नहीं आएगा।',
-
-    versionNote:'संस्करण 6 • सिर्फ़ रक्षा के लिए • कोई डेटा सर्वर पर नहीं',
-
-    // Module labels
-    m_pwCheck:'पासवर्ड मज़बूती जांच',
-    m_pwGen:'पासवर्ड जनरेटर',
-    m_breachCheck:'पासवर्ड लीक जांच',
-    m_2fa:'2FA ट्रैकर',
-    m_backup:'बैकअप ट्रैकर',
-    m_phishing:'फिशिंग चेकलिस्ट',
-    m_phoneAudit:'फ़ोन ऐप ऑडिट',
-    m_sim:'सिम स्वैप सुरक्षा',
-    m_wifi:'वाईफाई सुरक्षा',
-    m_linkCheck:'लिंक जांच',
-    m_loanSpam:'लोन स्पैम गाइड',
-    m_hackGuide:'हैक सुरक्षा गाइड',
-    m_family:'परिवार सुझाव',
-    m_safeWord:'सेफ़ वर्ड जनरेटर',
-    m_emergencyCard:'इमरजेंसी कार्ड',
-    m_log:'संदिग्ध लॉग',
-    m_emergency:'इमरजेंसी',
-    m_recoveryCodes:'रिकवरी कोड ट्रैकर',
-    m_creditCard:'क्रेडिट कार्ड सुरक्षा',
-    m_autopay:'ऑटोपे गाइड',
-    m_location:'लोकेशन प्राइवेसी',
-    m_fakeApps:'फ़र्ज़ी ऐप गाइड',
-    m_labs:'कानूनी लैब्स',
-    m_serverSync:'सर्वर सिंक',
-
-    // checklist items
-    chk_2FA_0:'ईमेल', chk_2FA_1:'बैंक', chk_2FA_2:'UPI', chk_2FA_3:'सोशल मीडिया', chk_2FA_4:'क्लाउड स्टोरेज', chk_2FA_5:'सरकारी/ID',
-    chk_Rec_0:'ईमेल रिकवरी कोड', chk_Rec_1:'बैंक रिकवरी कोड', chk_Rec_2:'2FA बैकअप कोड', chk_Rec_3:'क्लाउड रिकवरी कोड',
-    chk_Backup_0:'कॉपी 1: बाहरी ड्राइव', chk_Backup_1:'कॉपी 2: क्लाउड', chk_Backup_2:'कॉपी 3: दूसरा डिवाइस/मीडिया', chk_Backup_3:'रीस्टोर टेस्ट किया',
-    chk_Phish_0:'प्रेषक ईमेल/डोमेन जांचा', chk_Phish_1:'लिंक होवर कर URL देखा', chk_Phish_2:'तुरंत/घबराहट भाषा पर शक', chk_Phish_3:'अटैचमेंट/APK डाउनलोड नहीं किया', chk_Phish_4:'OTP/PIN किसी को नहीं दिया', chk_Phish_5:'अनजान लॉगिन अलर्ट सत्यापित',
-    chk_Phone_0:'Play Protect चालू है', chk_Phone_1:'अनजान स्रोत बंद', chk_Phone_2:'ऐप अनुमतियां समीक्षित', chk_Phone_3:'स्क्रीन लॉक + बायोमेट्रिक चालू', chk_Phone_4:'Find My Device चालू',
-    chk_SIM_0:'सिम पर PIN लॉक', chk_SIM_1:'बैंक में वैकल्पिक नंबर', chk_SIM_2:'सिम स्वैप अलर्ट SMS चालू', chk_SIM_3:'कोई अनजान सिम डुप्लिकेट नहीं',
-    chk_WiFi_0:'सार्वजनिक वाईफाई पर बैंकिंग नहीं', chk_WiFi_1:'सार्वजनिक वाईफाई पर VPN', chk_WiFi_2:'राउटर एडमिन पासवर्ड बदला', chk_WiFi_3:'WPA2/WPA3 चालू', chk_WiFi_4:'गेस्ट वाईफाई अलग',
-    chk_Card_0:'दैनिक सीमा सेट', chk_Card_1:'ऑनलाइन सीमा सेट', chk_Card_2:'अंतर्राष्ट्रीय उपयोग बंद', chk_Card_3:'लेनदेन अलर्ट चालू', chk_Card_4:'ऑनलाइन वर्चुअल कार्ड', chk_Card_5:'कार्ड फ़्रीज़ विकल्प पता है', chk_Card_6:'स्टेटमेंट मासिक जांच',
-    chk_Loc_0:'लोकेशन डिफ़ॉल्ट बंद', chk_Loc_1:'सटीक लोकेशन मना', chk_Loc_2:'कैमरा लोकेशन बंद', chk_Loc_3:'सोशल मीडिया लोकेशन बंद', chk_Loc_4:'Google Location History बंद', chk_Loc_5:'वाईफाई/ब्लूटूथ स्कैनिंग बंद', chk_Loc_6:'ऐप अनुमतियां मासिक समीक्षा',
-    chk_Fake_0:'ऐप्स सिर्फ Play Store से', chk_Fake_1:'डेवलपर नाम जांचता हूं', chk_Fake_2:'अनुमतियां इंस्टॉल से पहले देखता हूं', chk_Fake_3:'Play Protect ON', chk_Fake_4:'अनजान APK कभी नहीं', chk_Fake_5:'बैंक ऐप आधिकारिक साइट से लिंक',
-  },
-  en: {
-    appTitle:'Cyber Self-Defence',
-    navHome:'Home', navTools:'Tools', navGuide:'Guide', navLog:'Log', navEmg:'Emergency', navSettings:'Settings',
-    scoreLabel:'Your Security Score',
-    scoreHint:'Complete checklists in Tools tab',
-    weeklyReview:'Weekly Review',
-    markReviewBtn:'✅ I completed today\'s review',
-    reviewHint:'Tap this every Sunday — re-check score, backups, 2FA.',
-    reviewNone:'Not reviewed yet',
-    reviewPrefix:'Last review: ',
-    reviewDays:' days ago',
-    reviewOverdue:' — review now!',
-    todayTasks:'3 essential tasks for today',
-    tip1:'🔑 Use a unique strong password for every account',
-    tip2:'🔐 Enable 2FA via authenticator app (better than SMS)',
-    tip3:'💾 Follow the 3-2-1 backup rule',
-    localDataNote:'📵 All data stays on your phone. No server. This app is defensive only.',
-
-    pwChecker:'Password Strength Checker',
-    pwMsg:'12+ chars, mix, unique per account',
-    pwPlaceholder:'Type password (not saved)',
-    pwWeak:'Weak — 12+ chars, mix, unique.',
-    pwMed:'Medium — make longer/unique.',
-    pwStrong:'Strong-looking — keep unique.',
-
-    pwGen:'Password Generator',
-    pwGenLength:'Length',
-    pwGenNoAmb:'No confusing chars',
-    generateBtn:'Generate',
-    copyBtn:'📋 Copy',
-    copiedMsg:'Copied!',
-    copyManual:'Copy manually',
-    pwGenEmpty:'Choose at least one option',
-
-    breachCheck:'Password Breach Check',
-    breachPlaceholder:'Type password (never uploaded)',
-    checkHibpBtn:'Check (HIBP)',
-    breachHint:'Only first 5 chars of SHA-1 hash sent. Password never. Needs internet.',
-    breachChecking:'Checking...',
-    breachFoundPre:'❌ This password found ',
-    breachFoundPost:' times in breaches. Change immediately.',
-    breachSafe:'✅ Not in known breaches. Still keep unique.',
-    breachError:'⚠️ Check failed. Check internet/HTTPS.',
-
-    twofaTracker:'2FA Tracker',
-    recTracker:'Recovery Codes Tracker',
-    backupTracker:'Backup 3-2-1 Tracker',
-    phishChecklist:'Phishing Checklist',
-    phoneAudit:'Phone App Audit',
-    simProtect:'SIM Swap Protection',
-    wifiSafety:'Wi-Fi Safety',
-    creditCardSafety:'Credit Card Safety',
-    locationPrivacy:'Location Privacy',
-    fakeAppCheck:'Fake App Check',
-
-    linkChecker:'Link Safety Checker',
-    linkPlaceholder:'Paste URL (offline check)',
-    checkBtn:'Check',
-    linkHint:'Offline pattern check. Not 100% guarantee. Never login/OTP/PIN on unknown links.',
-
-    labs:'Legal Practice Labs',
-
-    loanSpamTitle:'How to avoid loan spam',
-    hackGuideTitle:'How to protect phone + data from hacks',
-    autopayTitle:'Autopay — danger and how to stop',
-    creditCardTitle:'Credit Card Control',
-    locationTitle:'Location Privacy',
-    fakeAppsTitle:'How to avoid fake apps',
-    familyTips:'Tips for family',
-    safeWord:'Safe Word Generator',
-    safeWordHint:'Keep a secret word in the family. If someone calls saying "emergency", ask the safe word. Unknown = scam.',
-    safeWordSaved:'✅ Saved (local). Tell family — don\'t write on phone!',
-    emergencyCard:'Emergency Card',
-    emergencyCardHint:'Share this with family. Useful if fraud happens.',
-    ecName:'Your name', ecContact:'Emergency contact name', ecPhone:'Emergency contact phone', ecWord:'Family safe word',
-    saveBtn:'Save', showCardBtn:'👁️ Show card',
-    ecNameLabel:'Name', ecContactLabel:'Emergency contact', ecPhoneLabel:'Phone', ecWordLabel:'Safe word',
-    ecHelplines:'Helplines: 1930 (fraud), 1909 (spam), 112 (emergency)',
-    ecPortals:'Portals: cybercrime.gov.in, ceir.gov.in, rbi.org.in',
-    saved:'Saved!',
-
-    suspiciousLog:'Suspicious Activity Log',
-    logHint:'Record fraudulent calls/SMS/emails/unknown logins. Useful for investigation.',
-    logDate:'Date', logText:'What happened? Number, link, details...',
-    logTypeLoan:'🎯 Loan spam',
-    logTypeCall:'📞 Suspicious call',
-    logTypeSms:'💬 Phishing SMS',
-    logTypeEmail:'📧 Phishing email',
-    logTypeLogin:'🔓 Unknown login',
-    logTypeFraud:'🚨 Fraud attempt',
-    logTypeAutopay:'💳 Autopay issue',
-    logTypeCard:'💳 Card fraud',
-    logTypeFakeApp:'🚫 Fake app',
-    logTypeOther:'📌 Other',
-    addLogBtn:'➕ Add entry',
-    logEmpty:'No entries yet.',
-    logDescReq:'Write description',
-    logDeleteConfirm:'Delete?',
-
-    emergencySteps:'If fraud happens — immediate steps',
-    emergencyNote:'Note: This app only gives guidance. Follow official bank/police process. Never share OTP/PIN/UPI PIN — no bank asks on a call.',
-    helpline1930:'1930 — Cyber Fraud Helpline',
-    helpline1930Sub:'Call immediately, 24x7',
-    helpline1909:'1909 — TRAI Spam Complaint',
-    helpline1909Sub:'For loan/unknown SMS/calls',
-    helplineCyber:'cybercrime.gov.in',
-    helplineCyberSub:'Official complaint portal',
-    helplineRbi:'RBI Ombudsman',
-    helplineRbiSub:'Bank/card complaint',
-    helpline112:'112 — Emergency',
-    helpline112Sub:'Police / Emergency',
-    helplineCeir:'CEIR Portal — Block Lost Phone',
-    helplineCeirSub:'IMEI block & trace',
-    helplineFind:'Google Find My Device',
-    helplineFindSub:'Locate, lock, erase',
-    emergencyStepsList:[
-      'Disconnect device from internet',
-      'Change email/bank passwords from clean device',
-      'Freeze/block card (bank app or call)',
-      'Enable 2FA; logout all sessions',
-      'Call bank — block/freeze transactions',
-      'Save screenshots/evidence',
-      'Police complaint + cyber portal',
-      'Add entry in Log tab'
-    ],
-
-    settingsLang:'Language',
-    settingsLangHint:'Choose app language. Default is Hindi.',
-    settingsModules:'Module Settings',
-    settingsModulesHint:'Enable features you want. Turning off hides them.',
-    grpBasic:'Basic protection (ON by default)',
-    grpAdvanced:'Advanced features (OFF by default — enable as needed)',
-    grpExtras:'Extra',
-
-    exportImport:'Export / Import Data',
-    exportHint:'Back up all data to a JSON file. Import on new phone.',
-    exportBtn:'⬇️ Export',
-    importBtn:'⬆️ Import',
-    importConfirm:'Import will merge existing data. Continue?',
-    importInvalid:'Invalid backup file',
-    importError:'File read failed',
-
-    serverSync:'Server Sync (coming soon)',
-    serverHint:'Fill these once server is ready. For now data stays local.',
-    serverSaved:'✅ Saved locally. Server integration later.',
-
-    resetOptions:'Reset Options',
-    resetSettingsBtn:'Reset settings',
-    resetAllBtn:'Erase all data',
-    resetHint:'Reset settings → module toggles back to default. Erase all → checklists, logs, everything gone.',
-    resetSettingsConfirm:'Reset settings to default?',
-    resetAllConfirm:'Erase all data? Cannot be undone.',
-
-    versionNote:'Version 6 • Defensive only • No data to server',
-
-    m_pwCheck:'Password Strength Checker',
-    m_pwGen:'Password Generator',
-    m_breachCheck:'Password Breach Check',
-    m_2fa:'2FA Tracker',
-    m_backup:'Backup Tracker',
-    m_phishing:'Phishing Checklist',
-    m_phoneAudit:'Phone App Audit',
-    m_sim:'SIM Swap Protection',
-    m_wifi:'Wi-Fi Safety',
-    m_linkCheck:'Link Checker',
-    m_loanSpam:'Loan Spam Guide',
-    m_hackGuide:'Hack Protection Guide',
-    m_family:'Family Tips',
-    m_safeWord:'Safe Word Generator',
-    m_emergencyCard:'Emergency Card',
-    m_log:'Suspicious Log',
-    m_emergency:'Emergency',
-    m_recoveryCodes:'Recovery Codes Tracker',
-    m_creditCard:'Credit Card Safety',
-    m_autopay:'Autopay Guide',
-    m_location:'Location Privacy',
-    m_fakeApps:'Fake Apps Guide',
-    m_labs:'Legal Labs',
-    m_serverSync:'Server Sync',
-
-    chk_2FA_0:'Email', chk_2FA_1:'Bank', chk_2FA_2:'UPI', chk_2FA_3:'Social Media', chk_2FA_4:'Cloud Storage', chk_2FA_5:'Government/ID',
-    chk_Rec_0:'Email recovery codes', chk_Rec_1:'Bank recovery codes', chk_Rec_2:'2FA backup codes', chk_Rec_3:'Cloud recovery codes',
-    chk_Backup_0:'Copy 1: External drive', chk_Backup_1:'Copy 2: Cloud', chk_Backup_2:'Copy 3: Second device/media', chk_Backup_3:'Restore test done',
-    chk_Phish_0:'Checked sender email/domain', chk_Phish_1:'Hovered link to see URL', chk_Phish_2:'Doubted urgency/panic language', chk_Phish_3:'Did not download attachment/APK', chk_Phish_4:'Did not share OTP/PIN', chk_Phish_5:'Verified unknown login alert',
-    chk_Phone_0:'Play Protect ON', chk_Phone_1:'Unknown sources OFF', chk_Phone_2:'App permissions reviewed', chk_Phone_3:'Screen lock + biometric ON', chk_Phone_4:'Find My Device ON',
-    chk_SIM_0:'SIM PIN lock set', chk_SIM_1:'Alternate number in bank', chk_SIM_2:'SIM swap alert SMS ON', chk_SIM_3:'No unknown SIM duplicate',
-    chk_WiFi_0:'No banking on public Wi-Fi', chk_WiFi_1:'VPN on public Wi-Fi', chk_WiFi_2:'Router admin password changed', chk_WiFi_3:'WPA2/WPA3 ON', chk_WiFi_4:'Guest Wi-Fi separate',
-    chk_Card_0:'Daily limit set', chk_Card_1:'Online limit set', chk_Card_2:'International usage OFF', chk_Card_3:'Transaction alerts ON', chk_Card_4:'Virtual card for online', chk_Card_5:'Know card freeze option', chk_Card_6:'Monthly statement check',
-    chk_Loc_0:'Location default OFF', chk_Loc_1:'Precise location denied', chk_Loc_2:'Camera location OFF', chk_Loc_3:'Social media location OFF', chk_Loc_4:'Google Location History OFF', chk_Loc_5:'Wi-Fi/Bluetooth scanning OFF', chk_Loc_6:'Monthly app permission review',
-    chk_Fake_0:'Apps from Play Store only', chk_Fake_1:'Check developer name', chk_Fake_2:'Check permissions before install', chk_Fake_3:'Play Protect ON', chk_Fake_4:'Never install unknown APK', chk_Fake_5:'Bank app from official site',
-  }
-};
-
-// ============================================================
-// GUIDES (HTML blocks per language)
-// ============================================================
-const GUIDES = {
-  hi: {
-    loanSpam: `
-      <div class="warnbox"><b>क्यों आते हैं?</b> आपका क्रेडिट स्कोर ऊंचा है, इसलिए बैंक/NBFC और उनके एजेंट आपको टारगेट करते हैं। डेटा लीक की वजह से आपका नंबर स्पैम लिस्ट में है। रोज़ नए नंबर से मैसेज आते हैं।</div>
-      <div class="msg" style="margin-bottom:6px">ये 4 काम एक साथ करें:</div>
-      <div class="step"><span class="num">1</span><span><b>WhatsApp में Block + Report</b> — सिर्फ़ ब्लॉक नहीं, "Report" भी करें। चैट खोलें → नंबर पर टैप → Block + Report।</span></div>
-      <div class="step"><span class="num">2</span><span><b>TRAI 1909 पर शिकायत</b> — 1909 पर कॉल करें या SMS भेजें: <code>UCC, 98XXXXXXXX, DD/MM/YY</code>। यह भारत का आधिकारिक स्पैम शिकायत नंबर है।</span></div>
-      <div class="step"><span class="num">3</span><span><b>DND रजिस्टर करें</b> — TRAI DND ऐप में "Banking/Insurance/Financial" श्रेणी चुनें।</span></div>
-      <div class="step"><span class="num">4</span><span><b>cybercrime.gov.in पर रिपोर्ट</b> — किसी भी संदिग्ध लिंक या नंबर को रिपोर्ट करें।</span></div>
-      <div class="divider"></div>
-      <div class="dangerbox"><b>⚠️ लोन ठगी के संकेत:</b><br>• "प्रोसेसिंग फीस" पहले मांगे — असली बैंक नहीं करता<br>• "CIBIL चेक के बिना गारंटीड अप्रूवल" — झूठ<br>• WhatsApp पर OTP/PIN/UPI PIN मांगे — <b>कभी मत दें</b><br>• APK फ़ाइल डाउनलोड करने को बोले — इंस्टॉल मत करें<br>• "लोन अप्रूव्ड, यहां क्लिक करें" — लिंक कभी मत खोलें</div>
-      <div class="okbox"><b>✅ अपना CIBIL खुद जांचें</b> — साल में एक बार मुफ़्त (RBI नियम)। आधिकारिक: <b>cibil.com</b>, <b>experian.in</b>, <b>crifhighmark.com</b>।</div>
-    `,
-    hackGuide: `
-      <div class="warnbox"><b>🔑 पासवर्ड</b></div>
-      <div class="step"><span class="num">✓</span><span>हर खाते का <b>अलग पासवर्ड</b>. एक लीक = सब लीक।</span></div>
-      <div class="step"><span class="num">✓</span><span>12+ अक्षर, बड़े + छोटे + संख्या + प्रतीक।</span></div>
-      <div class="step"><span class="num">✓</span><span>पासवर्ड मैनेजर इस्तेमाल करें (Bitwarden मुफ़्त है)।</span></div>
-      <div class="warnbox" style="margin-top:10px"><b>🔐 2FA</b></div>
-      <div class="step"><span class="num">✓</span><span>ईमेल, बैंक, WhatsApp, सोशल मीडिया — सब में <b>2FA चालू करें</b>।</span></div>
-      <div class="step"><span class="num">✓</span><span>ऑथेंटिकेटर ऐप (Google Authenticator, Aegis) — SMS 2FA से बेहतर।</span></div>
-      <div class="step"><span class="num">✓</span><span>रिकवरी कोड सुरक्षित जगह रखें।</span></div>
-      <div class="warnbox" style="margin-top:10px"><b>💳 OTP, PIN, UPI</b></div>
-      <div class="step"><span class="num">✓</span><span><b>OTP, ATM PIN, UPI PIN, CVV — किसी को कभी मत दें</b>।</span></div>
-      <div class="step"><span class="num">✓</span><span>UPI पर "पैसे भेजने" के लिए PIN लगता है, "मांगने" के लिए नहीं। उल्टा मत करें।</span></div>
-      <div class="warnbox" style="margin-top:10px"><b>🚨 फ़ोन खो जाए तो</b></div>
-      <div class="step"><span class="num">1</span><span>Google Find My Device — लोकेट, लॉक, मिटाएं।</span></div>
-      <div class="step"><span class="num">2</span><span><b>ceir.gov.in</b> पर IMEI रिपोर्ट करें — सरकार फ़ोन ब्लॉक कर सकती है।</span></div>
-      <div class="step"><span class="num">3</span><span>सिम ब्लॉक करवाएं, नया सिम लें।</span></div>
-      <div class="step"><span class="num">4</span><span>पासवर्ड बदलें (साफ़ डिवाइस से)।</span></div>
-      <div class="step"><span class="num">5</span><span>पुलिस शिकायत + cybercrime.gov.in</span></div>
-    `,
-    autopay: `
-      <div class="dangerbox"><b>⚠️ ऑटोपे क्या है?</b><br>सदस्यता लेते ही ऐप एक "मैंडेट" साइन करवा देती है। हर महीने/अवधि पर पैसा अपने आप कटता है — बिना OTP/PIN।<br><br><b>सबसे बड़ा ख़तरा:</b> मुफ़्त ट्रायल → 1 महीने बाद पेड → भूल जाते हैं → <b>सालों तक पैसा कटता रहता है</b>।</div>
-      <div class="warnbox"><b>🎯 कहां छिपा होता है:</b><br>• मुफ़्त ट्रायल वाले ऐप (OTT, फिटनेस, फ़ोटो एडिटिंग, VPN)<br>• गेमिंग सदस्यता<br>• क्लाउड स्टोरेज प्लान<br>• Google Play / Apple subscriptions<br>• Times Prime, Zomato Gold, Swiggy One<br>• अनजान ऐप जो चुपचाप सब्सक्राइब कर देती हैं</div>
-      <div class="okbox"><b>✅ RBI नियम:</b> ऑटोपे कटने से <b>24 घंटे पहले</b> सूचना आनी चाहिए। नहीं आती — RBI को रिपोर्ट करें।</div>
-      <div class="divider"></div>
-      <div class="msg" style="margin-bottom:6px"><b>🔍 कैसे जांचें:</b></div>
-      <div class="step"><span class="num">1</span><span><b>UPI ऐप:</b> GPay/PhonePe/Paytm → प्रोफ़ाइल → "Autopay" / "Mandates"</span></div>
-      <div class="step"><span class="num">2</span><span><b>बैंक नेट बैंकिंग:</b> "Standing Instructions" / "Recurring Payments"</span></div>
-      <div class="step"><span class="num">3</span><span><b>क्रेडिट कार्ड:</b> मासिक स्टेटमेंट में "recurring" चार्ज</span></div>
-      <div class="step"><span class="num">4</span><span><b>Google Play:</b> Play Store → प्रोफ़ाइल → Payments & subscriptions → Subscriptions</span></div>
-      <div class="step"><span class="num">5</span><span><b>ईमेल में:</b> "subscription", "renewal", "auto-debit" सर्च करें</span></div>
-      <div class="divider"></div>
-      <div class="msg" style="margin-bottom:6px"><b>❌ रद्द कैसे करें:</b></div>
-      <div class="step"><span class="num">1</span><span>UPI Autopay → cancel mandate</span></div>
-      <div class="step"><span class="num">2</span><span>Google Play → Subscriptions → cancel</span></div>
-      <div class="step"><span class="num">3</span><span>बैंक standing instruction cancel</span></div>
-      <div class="step"><span class="num">4</span><span>ऐप के अंदर Settings → Subscription → Cancel</span></div>
-      <div class="step"><span class="num">5</span><span>समझ न आए — कार्ड ब्लॉक करवाएं, नया कार्ड लें</span></div>
-      <div class="okbox"><b>🛡️ सुरक्षित तरीका:</b><br>• मुफ़्त ट्रायल लेते वक़्त कैलेंडर रिमाइंडर लगाएं<br>• ट्रायल के तुरंत बाद कैंसल करें (सेवा तब तक चलेगी)<br>• हर महीने ऑटोपे लिस्ट जांचें</div>
-      <div class="msg"><b>शिकायत:</b> बैंक → <b>RBI Ombudsman</b> (rbi.org.in → Complaints) → cybercrime.gov.in → <b>1930</b></div>
-    `,
-    creditCard: `
-      <div class="okbox"><b>✅ सबसे ज़रूरी:</b> बैंक <b>सीमा खुद सेट करने</b> का विकल्प देता है। दैनिक सीमा, ऑनलाइन सीमा, अंतर्राष्ट्रीय उपयोग — सब अपने हिसाब से। <b>इसका इस्तेमाल करें</b> — ठग को कार्ड मिल भी जाए तो ज़्यादा से ज़्यादा कितना निकाल पाएगा।</div>
-      <div class="warnbox"><b>🎯 ये 6 सेटिंग हर कार्ड में होती हैं:</b><br>• <b>दैनिक लेनदेन सीमा</b> — एक दिन में कितना खर्च<br>• <b>ऑनलाइन सीमा</b> — इंटरनेट खरीदारी<br>• <b>POS सीमा</b> — दुकान पर स्वाइप<br>• <b>ATM निकासी सीमा</b> — कैश<br>• <b>अंतर्राष्ट्रीय उपयोग</b> — विदेश में चलेगा या नहीं<br>• <b>कॉन्टैक्टलेस (Tap & Pay)</b> — ₹5000 तक बिना PIN</div>
-      <div class="divider"></div>
-      <div class="msg" style="margin-bottom:6px"><b>🔧 कैसे सेट करें:</b></div>
-      <div class="step"><span class="num">1</span><span><b>बैंक ऐप / नेट बैंकिंग:</b> लॉगिन → Credit Card → "Manage Card" / "Set Limits" / "Card Controls" ढूंढें।</span></div>
-      <div class="step"><span class="num">2</span><span><b>SMS/IVR:</b> कई बैंक SMS से सीमा बदलने देते हैं।</span></div>
-      <div class="step"><span class="num">3</span><span><b>कस्टमर केयर:</b> कार्ड के पीछे नंबर — बोलें "क्रेडिट कार्ड सीमा बदलनी है"।</span></div>
-      <div class="divider"></div>
-      <div class="msg" style="margin-bottom:6px"><b>🛡️ स्मार्ट सेटिंग्स:</b></div>
-      <div class="step"><span class="num">✓</span><span><b>अंतर्राष्ट्रीय उपयोग OFF</b> रखें — जब तक विदेश न जाएं।</span></div>
-      <div class="step"><span class="num">✓</span><span><b>ऑनलाइन सीमा</b> — सामान्य खर्च से थोड़ा ज़्यादा।</span></div>
-      <div class="step"><span class="num">✓</span><span><b>दैनिक सीमा</b> — ₹10k–₹20k पर्याप्त।</span></div>
-      <div class="step"><span class="num">✓</span><span><b>कॉन्टैक्टलेस OFF</b> रखें।</span></div>
-      <div class="step"><span class="num">✓</span><span><b>लेनदेन अलर्ट ON</b> — हर खर्च का SMS + ईमेल।</span></div>
-      <div class="divider"></div>
-      <div class="msg" style="margin-bottom:6px"><b>🥶 कार्ड फ़्रीज़ — इमरजेंसी बटन:</b></div>
-      <div class="warnbox">कई बैंक ऐप में ही <b>"Freeze Card" / "Lock Card"</b> का विकल्प देते हैं। एक टैप में कार्ड बंद। <b>कार्ड खो जाए, चोरी हो, या संदिग्ध गतिविधि दिखे</b> — तुरंत फ़्रीज़ करें।</div>
-      <div class="divider"></div>
-      <div class="msg" style="margin-bottom:6px"><b>💳 वर्चुअल कार्ड — ऑनलाइन खरीदारी के लिए सबसे सुरक्षित:</b></div>
-      <div class="okbox"><b>क्या है?</b> बैंक ऐप में "Create Virtual Card" या "Single-use card" का विकल्प — <b>सिर्फ़ एक लेनदेन</b> के लिए वैध टेम्पररी नंबर। असली कार्ड का नंबर किसी वेबसाइट पर जाता ही नहीं।</div>
-      <div class="dangerbox"><b>🚨 ठगी के संकेत:</b><br>• छोटी रकम (₹1, ₹5, ₹10) बार-बार → <b>कार्ड टेस्ट हो रहा है</b> — तुरंत फ़्रीज़<br>• आपने नहीं खरीदा, फिर भी SMS आया → बैंक को कॉल<br>• भारत में रहते हुए अंतर्राष्ट्रीय चार्ज → कार्ड क्लोन<br>• "कार्ड वेरिफ़ाई करें" कॉल/ईमेल पर CVV/OTP मांगे → ठगी</div>
-      <div class="okbox"><b>✅ कार्ड खो जाए / चोरी हो:</b><br><b>1.</b> बैंक को तुरंत कॉल — कार्ड ब्लॉक<br><b>2.</b> ऐप से "Freeze Card"<br><b>3.</b> पिछले 30 दिन के लेनदेन जांचें<br><b>4.</b> लिखित शिकायत भेजें बैंक को<br><b>5.</b> 3 दिन में हल न हो → RBI Ombudsman<br><b>6.</b> ₹1 लाख+ ठगी → पुलिस + cybercrime.gov.in</div>
-    `,
-    location: `
-      <div class="dangerbox"><b>⚠️ क्यों ज़रूरी?</b><br>आपका लोकेशन डेटा बहुत कीमती है। ऐप्स उसे बेचती हैं, विज्ञापन कंपनियों को देती हैं, हैकर्स इस्तेमाल कर सकते हैं। <b>जब ज़रूरत नहीं, लोकेशन OFF रखें</b> — यह सरल नियम 90% ट्रैकिंग बंद कर देता है।</div>
-      <div class="warnbox"><b>🎯 3 स्तर होते हैं — समझ लें:</b><br>• <b>GPS/लोकेशन</b> — फ़ोन कहां है<br>• <b>सटीक लोकेशन</b> — मीटर-स्तर पता<br>• <b>अनुमानित लोकेशन</b> — सिर्फ़ शहर/क्षेत्र<br><br>ऐप्स को <b>"अनुमानित" ही दें</b> — "सटीक" तभी जब ज़रूरत हो (नक्शे, कैब, खाना डिलीवरी)</div>
-      <div class="divider"></div>
-      <div class="msg" style="margin-bottom:6px"><b>🔧 लोकेशन कैसे OFF करें:</b></div>
-      <div class="step"><span class="num">1</span><span><b>क्विक सेटिंग्स:</b> ऊपर से नीचे स्वाइप → "Location" आइकन टैप → OFF।</span></div>
-      <div class="step"><span class="num">2</span><span><b>सेटिंग्स:</b> Settings → Location → टॉगल OFF।</span></div>
-      <div class="step"><span class="num">3</span><span><b>Google खाता:</b> Settings → Google → Data & privacy → Location History → OFF (और "Delete all")।</span></div>
-      <div class="step"><span class="num">4</span><span><b>Google Maps:</b> प्रोफ़ाइल → "Location Sharing" → कोई भी शेयरिंग OFF।</span></div>
-      <div class="divider"></div>
-      <div class="msg" style="margin-bottom:6px"><b>📱 हर ऐप पर क्या सेटिंग:</b></div>
-      <div class="step"><span class="num">✓</span><span><b>Maps, Uber/Ola, Zomato/Swiggy:</b> लोकेशन <b>"ऐप इस्तेमाल करते समय"</b></span></div>
-      <div class="step"><span class="num">✓</span><span><b>WhatsApp:</b> लोकेशन <b>OFF</b> — ज़रूरत हो तब "Live location" भेजें</span></div>
-      <div class="step"><span class="num">✓</span><span><b>Instagram, Facebook, Snapchat:</b> लोकेशन <b>OFF</b></span></div>
-      <div class="step"><span class="num">✓</span><span><b>कैमरा ऐप:</b> लोकेशन <b>OFF</b> — नहीं तो हर फ़ोटो में GPS जुड़ जाता है</span></div>
-      <div class="step"><span class="num">✓</span><span><b>टॉर्च, कैलकुलेटर, गेम:</b> लोकेशन <b>DENY</b> — ज़रूरत नहीं</span></div>
-      <div class="step"><span class="num">✓</span><span><b>बैंकिंग ऐप:</b> <b>"ऐप इस्तेमाल करते समय"</b> — कई बैंक सुरक्षा जांच के लिए मांगते हैं</span></div>
-      <div class="step"><span class="num">✓</span><span><b>Google/Chrome:</b> लोकेशन <b>OFF</b></span></div>
-      <div class="divider"></div>
-      <div class="okbox"><b>✅ सरल नियम:</b> जब तक कोई ऐप काम के लिए लोकेशन नहीं मांग रहा — <b>OFF</b>। एक टैप में ऑफ करना आदत बना लें।</div>
-    `,
-    fakeApps: `
-      <div class="dangerbox"><b>⚠️ फ़र्ज़ी ऐप क्या करती है?</b><br>असली ऐप जैसा नाम, आइकन, दिखने में समान — अंदर से डेटा चुरा लेती है। बैंकिंग विवरण, OTP, संपर्क, फ़ोटो — सब। <b>सबसे ज़्यादा फ़र्ज़ी ऐप्स:</b> लोन, बैंकिंग, सरकारी योजना, क्रिप्टोकरेंसी, "पैसे कमाओ" ऐप्स, एंटीवायरस, VPN, "क्लीनर" ऐप्स।</div>
-      <div class="warnbox"><b>🎯 फ़र्ज़ी ऐप की पहचान (इंस्टॉल से पहले):</b></div>
-      <div class="step"><span class="num">1</span><span><b>डेवलपर का नाम जांचें</b> — असली बैंक का "HDFC Bank Ltd" होता है, "HDFC Customer Care" नहीं।</span></div>
-      <div class="step"><span class="num">2</span><span><b>डाउनलोड और समीक्षाएं</b> — 10 लाख+ = सुरक्षित। 100 = शक। <b>1-स्टार समीक्षाएं पढ़ें</b>।</span></div>
-      <div class="step"><span class="num">3</span><span><b>ऐप का नाम</b> — "SBI YONO" असली, "SBI Online Banking" नकली हो सकता है।</span></div>
-      <div class="step"><span class="num">4</span><span><b>प्रकाशन तारीख़</b> — 2 दिन पहले = संदिग्ध।</span></div>
-      <div class="step"><span class="num">5</span><span><b>अनुमतियां</b> — टॉर्च ऐप को "संपर्क + SMS + लोकेशन" क्यों?</span></div>
-      <div class="step"><span class="num">6</span><span><b>ऐप की वेबसाइट</b> — असली ऐप की उचित वेबसाइट होती है।</span></div>
-      <div class="divider"></div>
-      <div class="msg" style="margin-bottom:6px"><b>🚫 कहां से इंस्टॉल न करें:</b></div>
-      <div class="step"><span class="num">✗</span><span><b>WhatsApp/Telegram APK</b> — कभी मत खोलें, इंस्टॉल मत करें।</span></div>
-      <div class="step"><span class="num">✗</span><span><b>SMS लिंक</b> — "ऐप इंस्टॉल करें" — मत करें।</span></div>
-      <div class="step"><span class="num">✗</span><span><b>अनजान वेबसाइट</b> — "download APK here" — मत करें।</span></div>
-      <div class="step"><span class="num">✗</span><span><b>Play Store के बाहर से APK</b> — "Unknown sources" ON मत करें।</span></div>
-      <div class="step"><span class="num">✗</span><span><b>WhatsApp पर लोन ऐप लिंक</b> — पक्का फ़र्ज़ी/ठगी।</span></div>
-      <div class="divider"></div>
-      <div class="msg" style="margin-bottom:6px"><b>✅ सुरक्षित इंस्टॉल:</b></div>
-      <div class="step"><span class="num">1</span><span><b>सिर्फ़ Play Store / App Store</b> — 100% गारंटी नहीं, पर सबसे सुरक्षित।</span></div>
-      <div class="step"><span class="num">2</span><span>इंस्टॉल से पहले <b>डेवलपर, डाउनलोड, समीक्षाएं</b> जांचें।</span></div>
-      <div class="step"><span class="num">3</span><span>इंस्टॉल के बाद <b>अनुमतियां समीक्षा</b> — जो अतिरिक्त हैं, DENY करें।</span></div>
-      <div class="step"><span class="num">4</span><span><b>Play Protect ON</b> — Settings → Play Store → Play Protect।</span></div>
-      <div class="step"><span class="num">5</span><span>बेकार लगे ऐप को <b>अनइंस्टॉल करें</b>।</span></div>
-      <div class="okbox"><b>🏦 बैंकिंग ऐप्स के लिए अतिरिक्त सावधानी:</b><br>सिर्फ़ बैंक की आधिकारिक वेबसाइट से लिंक लेकर इंस्टॉल करें। बैंक के SMS में आए लिंक कभी मत दबाएं।</div>
-      <div class="dangerbox"><b>🚨 अगर फ़र्ज़ी ऐप इंस्टॉल हो गई:</b><br><b>1.</b> तुरंत अनइंस्टॉल<br><b>2.</b> एयरप्लेन मोड (अगर बैंकिंग विवरण दिया था)<br><b>3.</b> साफ़ डिवाइस से बैंक/ईमेल पासवर्ड बदलें<br><b>4.</b> बैंक को कॉल — कार्ड ब्लॉक<br><b>5.</b> Play Store पर रिपोर्ट<br><b>6.</b> cybercrime.gov.in पर शिकायत<br><b>7.</b> 1930 पर कॉल अगर पैसा कटा<br><b>8.</b> फ़ोन फ़ैक्टरी रीसेट</div>
-      <div class="okbox"><b>💡 बोनस:</b> <b>Play Protect</b> — Play Store → प्रोफ़ाइल → Play Protect → "Scan device"। नियमित स्कैन करें।</div>
-    `,
-    family: `
-      <div class="tip"><b>बच्चों के लिए:</b> स्क्रीन टाइम + पैरेंटल कंट्रोल ON, अनजान गेम/ऐप डाउनलोड मत करने दें, इन-गेम खरीदारी के लिए पासवर्ड मांगें, अजनबी से चैट/मीट की बात करें।</div>
-      <div class="tip"><b>बुज़ुर्गों के लिए:</b> "बैंक से हूं" कॉल पर OTP/PIN कभी मत दें, लॉटरी/इनाम कॉल = ठगी, UPI "request money" स्वीकार मत करें, संदिग्ध कॉल तुरंत काटें।</div>
-      <div class="tip"><b>घर के सभी सदस्य:</b> हर खाते का अलग पासवर्ड + पासवर्ड मैनेजर, 2FA ON, सार्वजनिक वाईफाई पर बैंकिंग नहीं, बैंक SMS अलर्ट ON, परिवार में एक "सेफ़ वर्ड"।</div>
-    `
-  },
-  en: {
-    loanSpam: `
-      <div class="warnbox"><b>Why do they come?</b> Your credit score is high, so banks/NBFCs and their agents target you. Because of data leaks, your number is on spam lists. New numbers send messages daily.</div>
-      <div class="msg" style="margin-bottom:6px">Do these 4 things together:</div>
-      <div class="step"><span class="num">1</span><span><b>WhatsApp: Block + Report</b> — don't just block, also Report. Open chat → tap number → Block + Report.</span></div>
-      <div class="step"><span class="num">2</span><span><b>Complain to TRAI 1909</b> — call 1909 or SMS: <code>UCC, 98XXXXXXXX, DD/MM/YY</code>. India's official spam complaint number.</span></div>
-      <div class="step"><span class="num">3</span><span><b>Register DND</b> — in TRAI DND app, select "Banking/Insurance/Financial" category.</span></div>
-      <div class="step"><span class="num">4</span><span><b>Report on cybercrime.gov.in</b> — report suspicious links/numbers.</span></div>
-      <div class="divider"></div>
-      <div class="dangerbox"><b>⚠️ Loan scam red flags:</b><br>• Asks "processing fee" upfront — real banks don't<br>• "Guaranteed approval without CIBIL" — lie<br>• Asks OTP/PIN/UPI PIN on WhatsApp — <b>never give</b><br>• Asks to download APK — don't install<br>• "Loan approved, click here" — never open link</div>
-      <div class="okbox"><b>✅ Check your CIBIL yourself</b> — free once a year (RBI rule). Official: <b>cibil.com</b>, <b>experian.in</b>, <b>crifhighmark.com</b>.</div>
-    `,
-    hackGuide: `
-      <div class="warnbox"><b>🔑 Passwords</b></div>
-      <div class="step"><span class="num">✓</span><span><b>Different password</b> for every account. One leak = all leak.</span></div>
-      <div class="step"><span class="num">✓</span><span>12+ characters, uppercase + lowercase + number + symbol.</span></div>
-      <div class="step"><span class="num">✓</span><span>Use a password manager (Bitwarden is free).</span></div>
-      <div class="warnbox" style="margin-top:10px"><b>🔐 2FA</b></div>
-      <div class="step"><span class="num">✓</span><span>Email, bank, WhatsApp, social media — <b>enable 2FA on all</b>.</span></div>
-      <div class="step"><span class="num">✓</span><span>Use authenticator app (Google Authenticator, Aegis) — better than SMS 2FA.</span></div>
-      <div class="step"><span class="num">✓</span><span>Store recovery codes safely.</span></div>
-      <div class="warnbox" style="margin-top:10px"><b>💳 OTP, PIN, UPI</b></div>
-      <div class="step"><span class="num">✓</span><span><b>OTP, ATM PIN, UPI PIN, CVV — never give to anyone</b>.</span></div>
-      <div class="step"><span class="num">✓</span><span>UPI PIN is needed to "send money", not to "request". Don't get it reversed.</span></div>
-      <div class="warnbox" style="margin-top:10px"><b>🚨 If phone is lost</b></div>
-      <div class="step"><span class="num">1</span><span>Google Find My Device — locate, lock, erase.</span></div>
-      <div class="step"><span class="num">2</span><span>Report IMEI on <b>ceir.gov.in</b> — government can block phone.</span></div>
-      <div class="step"><span class="num">3</span><span>Block SIM, get new SIM.</span></div>
-      <div class="step"><span class="num">4</span><span>Change passwords (from clean device).</span></div>
-      <div class="step"><span class="num">5</span><span>Police complaint + cybercrime.gov.in</span></div>
-    `,
-    autopay: `
-      <div class="dangerbox"><b>⚠️ What is autopay?</b><br>When you subscribe, the app signs a "mandate". Every month/interval, money auto-deducts — without OTP/PIN.<br><br><b>Biggest danger:</b> Free trial → paid after 1 month → you forget → <b>money keeps cutting for years</b>.</div>
-      <div class="warnbox"><b>🎯 Where it's hidden:</b><br>• Free-trial apps (OTT, fitness, photo editing, VPN)<br>• Gaming subscriptions<br>• Cloud storage plans<br>• Google Play / Apple subscriptions<br>• Times Prime, Zomato Gold, Swiggy One<br>• Unknown apps that silently subscribe</div>
-      <div class="okbox"><b>✅ RBI rule:</b> Notification must come <b>24 hours before</b> autopay debit. If not — report to RBI.</div>
-      <div class="divider"></div>
-      <div class="msg" style="margin-bottom:6px"><b>🔍 How to check:</b></div>
-      <div class="step"><span class="num">1</span><span><b>UPI apps:</b> GPay/PhonePe/Paytm → profile → "Autopay" / "Mandates"</span></div>
-      <div class="step"><span class="num">2</span><span><b>Bank net banking:</b> "Standing Instructions" / "Recurring Payments"</span></div>
-      <div class="step"><span class="num">3</span><span><b>Credit card:</b> Monthly statement "recurring" charges</span></div>
-      <div class="step"><span class="num">4</span><span><b>Google Play:</b> Play Store → profile → Payments & subscriptions → Subscriptions</span></div>
-      <div class="step"><span class="num">5</span><span><b>Email search:</b> "subscription", "renewal", "auto-debit"</span></div>
-      <div class="divider"></div>
-      <div class="msg" style="margin-bottom:6px"><b>❌ How to cancel:</b></div>
-      <div class="step"><span class="num">1</span><span>UPI Autopay → cancel mandate</span></div>
-      <div class="step"><span class="num">2</span><span>Google Play → Subscriptions → cancel</span></div>
-      <div class="step"><span class="num">3</span><span>Bank standing instruction cancel</span></div>
-      <div class="step"><span class="num">4</span><span>In-app Settings → Subscription → Cancel</span></div>
-      <div class="step"><span class="num">5</span><span>Confused — block card, get new card</span></div>
-      <div class="okbox"><b>🛡️ Safe approach:</b><br>• Set calendar reminder for free trial<br>• Cancel immediately after trial (service stays)<br>• Check autopay list monthly</div>
-      <div class="msg"><b>Complaint:</b> Bank → <b>RBI Ombudsman</b> (rbi.org.in → Complaints) → cybercrime.gov.in → <b>1930</b></div>
-    `,
-    creditCard: `
-      <div class="okbox"><b>✅ Most important:</b> Banks let you <b>set limits yourself</b>. Daily limit, online limit, international usage — all on your terms. <b>Use this</b> — even if card is stolen, fraudster can only take so much.</div>
-      <div class="warnbox"><b>🎯 6 settings in every card:</b><br>• <b>Daily transaction limit</b> — how much per day<br>• <b>Online limit</b> — internet purchases<br>• <b>POS limit</b> — swipe at shop<br>• <b>ATM withdrawal limit</b> — cash<br>• <b>International usage</b> — works abroad or not<br>• <b>Contactless (Tap & Pay)</b> — up to ₹5000 without PIN</div>
-      <div class="divider"></div>
-      <div class="msg" style="margin-bottom:6px"><b>🔧 How to set:</b></div>
-      <div class="step"><span class="num">1</span><span><b>Bank app / net banking:</b> Login → Credit Card → "Manage Card" / "Set Limits" / "Card Controls".</span></div>
-      <div class="step"><span class="num">2</span><span><b>SMS/IVR:</b> Many banks let you change limits by SMS.</span></div>
-      <div class="step"><span class="num">3</span><span><b>Customer care:</b> Number on card back — say "change credit card limit".</span></div>
-      <div class="divider"></div>
-      <div class="msg" style="margin-bottom:6px"><b>🛡️ Smart settings:</b></div>
-      <div class="step"><span class="num">✓</span><span><b>International OFF</b> — until you travel abroad.</span></div>
-      <div class="step"><span class="num">✓</span><span><b>Online limit</b> — slightly above normal spend.</span></div>
-      <div class="step"><span class="num">✓</span><span><b>Daily limit</b> — ₹10k–₹20k enough.</span></div>
-      <div class="step"><span class="num">✓</span><span><b>Contactless OFF</b>.</span></div>
-      <div class="step"><span class="num">✓</span><span><b>Transaction alerts ON</b> — SMS + email on every spend.</span></div>
-      <div class="divider"></div>
-      <div class="msg" style="margin-bottom:6px"><b>🥶 Card Freeze — emergency button:</b></div>
-      <div class="warnbox">Many banks offer <b>"Freeze Card" / "Lock Card"</b> in their app. One tap kills the card. <b>If card is lost, stolen, or suspicious activity</b> — freeze immediately.</div>
-      <div class="divider"></div>
-      <div class="msg" style="margin-bottom:6px"><b>💳 Virtual Card — safest for online:</b></div>
-      <div class="okbox"><b>What is it?</b> Bank app gives "Create Virtual Card" or "Single-use card" — a temporary number <b>valid for one transaction only</b>. Real card number never goes to any website.</div>
-      <div class="dangerbox"><b>🚨 Fraud red flags:</b><br>• Small amounts (₹1, ₹5, ₹10) repeatedly → <b>card is being tested</b> — freeze now<br>• You didn't buy, still SMS → call bank<br>• International charge while in India → card cloned<br>• "Verify card" call/email asks CVV/OTP → scam</div>
-      <div class="okbox"><b>✅ Card lost / stolen:</b><br><b>1.</b> Call bank immediately — block card<br><b>2.</b> App "Freeze Card"<br><b>3.</b> Check last 30 days transactions<br><b>4.</b> Written complaint to bank<br><b>5.</b> No resolve in 3 days → RBI Ombudsman<br><b>6.</b> ₹1 lakh+ fraud → police + cybercrime.gov.in</div>
-    `,
-    location: `
-      <div class="dangerbox"><b>⚠️ Why it matters?</b><br>Your location data is valuable. Apps sell it, give to ad companies, hackers can use it. <b>When not needed, keep location OFF</b> — this simple rule stops 90% of tracking.</div>
-      <div class="warnbox"><b>🎯 3 levels — understand them:</b><br>• <b>GPS/Location</b> — where phone is<br>• <b>Precise Location</b> — meter-level address<br>• <b>Approximate Location</b> — city/area only<br><br>Give apps <b>"Approximate" only</b> — "Precise" only when needed (maps, cab, food delivery)</div>
-      <div class="divider"></div>
-      <div class="msg" style="margin-bottom:6px"><b>🔧 How to turn OFF:</b></div>
-      <div class="step"><span class="num">1</span><span><b>Quick settings:</b> Swipe down → tap "Location" icon → OFF.</span></div>
-      <div class="step"><span class="num">2</span><span><b>Settings:</b> Settings → Location → toggle OFF.</span></div>
-      <div class="step"><span class="num">3</span><span><b>Google Account:</b> Settings → Google → Data & privacy → Location History → OFF (and "Delete all").</span></div>
-      <div class="step"><span class="num">4</span><span><b>Google Maps:</b> Profile → "Location Sharing" → turn off any.</span></div>
-      <div class="divider"></div>
-      <div class="msg" style="margin-bottom:6px"><b>📱 Per-app settings:</b></div>
-      <div class="step"><span class="num">✓</span><span><b>Maps, Uber/Ola, Zomato/Swiggy:</b> <b>"While using app"</b></span></div>
-      <div class="step"><span class="num">✓</span><span><b>WhatsApp:</b> <b>OFF</b> — send "Live location" only when needed</span></div>
-      <div class="step"><span class="num">✓</span><span><b>Instagram, Facebook, Snapchat:</b> <b>OFF</b></span></div>
-      <div class="step"><span class="num">✓</span><span><b>Camera app:</b> <b>OFF</b> — else GPS embeds in every photo</span></div>
-      <div class="step"><span class="num">✓</span><span><b>Flashlight, Calculator, Games:</b> <b>DENY</b> — not needed</span></div>
-      <div class="step"><span class="num">✓</span><span><b>Banking apps:</b> <b>"While using"</b> — some banks ask for security check</span></div>
-      <div class="step"><span class="num">✓</span><span><b>Google/Chrome:</b> <b>OFF</b></span></div>
-      <div class="divider"></div>
-      <div class="okbox"><b>✅ Simple rule:</b> If no app needs location for the task — <b>OFF</b>. One-tap off should be a habit.</div>
-    `,
-    fakeApps: `
-      <div class="dangerbox"><b>⚠️ What does a fake app do?</b><br>Same name, icon, look as real — inside, it steals data. Banking details, OTP, contacts, photos — everything. <b>Most faked:</b> loan apps, banking, government schemes, crypto, "earn money" apps, antivirus, VPN, "cleaner" apps.</div>
-      <div class="warnbox"><b>🎯 How to spot (before install):</b></div>
-      <div class="step"><span class="num">1</span><span><b>Check developer name</b> — real bank's "HDFC Bank Ltd", not "HDFC Customer Care".</span></div>
-      <div class="step"><span class="num">2</span><span><b>Downloads and reviews</b> — 10 lakh+ = safe. 100 = suspicious. <b>Read 1-star reviews</b>.</span></div>
-      <div class="step"><span class="num">3</span><span><b>App name</b> — "SBI YONO" is real, "SBI Online Banking" may be fake.</span></div>
-      <div class="step"><span class="num">4</span><span><b>Publish date</b> — 2 days ago = suspicious.</span></div>
-      <div class="step"><span class="num">5</span><span><b>Permissions</b> — flashlight app wants contacts + SMS + location? No.</span></div>
-      <div class="step"><span class="num">6</span><span><b>App's website</b> — real apps have proper websites.</span></div>
-      <div class="divider"></div>
-      <div class="msg" style="margin-bottom:6px"><b>🚫 Don't install from:</b></div>
-      <div class="step"><span class="num">✗</span><span><b>WhatsApp/Telegram APK</b> — never open, never install.</span></div>
-      <div class="step"><span class="num">✗</span><span><b>SMS link</b> — "install our app" — don't.</span></div>
-      <div class="step"><span class="num">✗</span><span><b>Unknown website</b> — "download APK here" — don't.</span></div>
-      <div class="step"><span class="num">✗</span><span><b>APK outside Play Store</b> — don't turn "Unknown sources" ON.</span></div>
-      <div class="step"><span class="num">✗</span><span><b>Loan app links via WhatsApp</b> — definitely fake/fraud.</span></div>
-      <div class="divider"></div>
-      <div class="msg" style="margin-bottom:6px"><b>✅ Safe install:</b></div>
-      <div class="step"><span class="num">1</span><span><b>Play Store / App Store only</b> — not 100% guarantee, but safest.</span></div>
-      <div class="step"><span class="num">2</span><span>Before install check <b>developer, downloads, reviews</b>.</span></div>
-      <div class="step"><span class="num">3</span><span>After install <b>review permissions</b> — DENY extras.</span></div>
-      <div class="step"><span class="num">4</span><span><b>Play Protect ON</b> — Settings → Play Store → Play Protect.</span></div>
-      <div class="step"><span class="num">5</span><span>Uninstall <b>useless apps</b>.</span></div>
-      <div class="okbox"><b>🏦 Extra care for banking apps:</b><br>Install only from bank's official website link. Never tap links in bank SMS.</div>
-      <div class="dangerbox"><b>🚨 If fake app installed:</b><br><b>1.</b> Uninstall immediately<br><b>2.</b> Airplane mode (if banking details shared)<br><b>3.</b> Change bank/email passwords from clean device<br><b>4.</b> Call bank — block card<br><b>5.</b> Report on Play Store<br><b>6.</b> Complaint on cybercrime.gov.in<br><b>7.</b> Call 1930 if money debited<br><b>8.</b> Factory reset phone</div>
-      <div class="okbox"><b>💡 Bonus:</b> <b>Play Protect</b> — Play Store → profile → Play Protect → "Scan device". Scan regularly.</div>
-    `,
-    family: `
-      <div class="tip"><b>For children:</b> Screen time + parental controls ON, don't let them download unknown games/apps, ask password for in-game purchases, talk about stranger chat/meet.</div>
-      <div class="tip"><b>For elders:</b> Never give OTP/PIN on "bank" calls, lottery/prize call = scam, don't accept UPI "request money", cut suspicious calls.</div>
-      <div class="tip"><b>For all members:</b> Unique password + password manager, 2FA ON, no banking on public Wi-Fi, bank SMS alerts ON, one "safe word" in family.</div>
-    `
-  }
-};
-
-// ============================================================
-// MODULES definition
-// ============================================================
-const MODULES_BASIC = ['mod_pwCheck','mod_pwGen','mod_breachCheck','mod_2fa','mod_backup','mod_phishing','mod_phoneAudit','mod_sim','mod_wifi','mod_linkCheck','mod_loanSpam','mod_hackGuide','mod_family','mod_safeWord','mod_emergencyCard','mod_log'];
-const MODULES_ADV = ['mod_recoveryCodes','mod_creditCard','mod_autopay','mod_location','mod_fakeApps','mod_labs'];
-const MODULES_EXTRA = ['mod_serverSync'];
-
-// Checklist item key groups
-const CHECKLIST_GROUPS = {
-  '2FA':['chk_2FA_0','chk_2FA_1','chk_2FA_2','chk_2FA_3','chk_2FA_4','chk_2FA_5'],
-  'Rec':['chk_Rec_0','chk_Rec_1','chk_Rec_2','chk_Rec_3'],
-  'Backup':['chk_Backup_0','chk_Backup_1','chk_Backup_2','chk_Backup_3'],
-  'Phish':['chk_Phish_0','chk_Phish_1','chk_Phish_2','chk_Phish_3','chk_Phish_4','chk_Phish_5'],
-  'Phone':['chk_Phone_0','chk_Phone_1','chk_Phone_2','chk_Phone_3','chk_Phone_4'],
-  'SIM':['chk_SIM_0','chk_SIM_1','chk_SIM_2','chk_SIM_3'],
-  'WiFi':['chk_WiFi_0','chk_WiFi_1','chk_WiFi_2','chk_WiFi_3','chk_WiFi_4'],
-  'Card':['chk_Card_0','chk_Card_1','chk_Card_2','chk_Card_3','chk_Card_4','chk_Card_5','chk_Card_6'],
-  'Loc':['chk_Loc_0','chk_Loc_1','chk_Loc_2','chk_Loc_3','chk_Loc_4','chk_Loc_5','chk_Loc_6'],
-  'Fake':['chk_Fake_0','chk_Fake_1','chk_Fake_2','chk_Fake_3','chk_Fake_4','chk_Fake_5']
-};
-
-// ============================================================
-// STATE
-// ============================================================
-const KEY='sdef_v6';
-let state={};
-try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){state={}}
-if(!state.settings)state.settings={};
-if(!state.lang)state.lang='hi';
-
-// Default module settings: basic ON, advanced OFF
-MODULES_BASIC.forEach(m=>{ if(state.settings[m]===undefined) state.settings[m]=true; });
-MODULES_ADV.forEach(m=>{ if(state.settings[m]===undefined) state.settings[m]=false; });
-MODULES_EXTRA.forEach(m=>{ if(state.settings[m]===undefined) state.settings[m]=false; });
-
+const KEY='sdef_v6';let state={};try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){state={}}
+if(!Object.keys(state).length){try{const o=JSON.parse(localStorage.getItem('sdef_v5')||'{}');if(Object.keys(o).length){state=o;localStorage.setItem(KEY,JSON.stringify(o))}}catch(e){}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
-
-let lang=state.lang;
-const t = k => (I18N[lang][k] !== undefined ? I18N[lang][k] : I18N.hi[k] || k);
-
-// ============================================================
-// LANGUAGE
-// ============================================================
-function applyLang(){
-  // Set lang attribute
-  document.documentElement.lang = lang;
-  
-  // Update all data-i18n elements
-  document.querySelectorAll('[data-i18n]').forEach(el=>{
-    const k = el.dataset.i18n;
-    el.textContent = t(k);
-  });
-  
-  // Placeholders
-  const pws=document.getElementById('pwIn'); if(pws)pws.placeholder=t('pwPlaceholder');
-  const bc=document.getElementById('bcIn'); if(bc)bc.placeholder=t('breachPlaceholder');
-  const url=document.getElementById('urlIn'); if(url)url.placeholder=t('linkPlaceholder');
-  const logT=document.getElementById('logText'); if(logT)logT.placeholder=t('logText');
-  
-  // EC fields
-  const ecn=document.getElementById('ecName'); if(ecn)ecn.placeholder=t('ecName');
-  const ecc=document.getElementById('ecContact'); if(ecc)ecc.placeholder=t('ecContact');
-  const ecp=document.getElementById('ecPhone'); if(ecp)ecp.placeholder=t('ecPhone');
-  const ecw=document.getElementById('ecWord'); if(ecw)ecw.placeholder=t('ecWord');
-  
-  // Header lang button
-  document.getElementById('langBtn').textContent = lang==='hi' ? 'EN' : 'हिं';
-  
-  // Settings lang buttons
-  const hiBtn=document.getElementById('langHiBtn'), enBtn=document.getElementById('langEnBtn');
-  if(hiBtn)hiBtn.classList.toggle('active', lang==='hi');
-  if(enBtn)enBtn.classList.toggle('active', lang==='en');
-  
-  // Rebuild dynamic lists with translations
-  Object.keys(CHECKLIST_GROUPS).forEach(g=>{
-    const id = g.toLowerCase()+'List';
-    const el=document.getElementById(id);
-    if(!el)return;
-    el.innerHTML = CHECKLIST_GROUPS[g].map((k,i)=>{
-      const key = g+'_'+i;
-      const checked = state[key] ? 'checked' : '';
-      return '<label class="chk"><input type="checkbox" data-k="'+key+'" '+checked+'><span>'+t(k)+'</span></label>';
-    }).join('');
-    el.querySelectorAll('input').forEach(cb=>cb.addEventListener('change',e=>{
-      state[e.target.dataset.k]=e.target.checked;save();updateScore();
-    }));
-  });
-  
-  // Build guides
-  buildGuides();
-  
-  // Build log type options
-  buildLogTypes();
-  
-  // Build emergency steps
-  buildEmergencySteps();
-  
-  // Render logs
-  renderLogs();
-  
-  // Build module toggles
-  buildModuleToggles();
-  
-  // Show/hide modules
-  applyModules();
-  
-  // Review status
-  showReview();
-}
-
-function setLang(l){
-  lang=l;state.lang=l;save();applyLang();
-}
-function toggleLang(){ setLang(lang==='hi'?'en':'hi'); }
-
-// ============================================================
-// MODULES
-// ============================================================
-function applyModules(){
-  document.querySelectorAll('[data-module]').forEach(el=>{
-    const m = el.dataset.module;
-    const on = state.settings[m];
-    el.classList.toggle('module-hidden', !on);
-  });
-}
-
-function buildModuleToggles(){
-  const list = document.getElementById('modulesList');
-  if(!list)return;
-  let html='';
-  html += '<div class="settings-group">'+t('grpBasic')+'</div>';
-  MODULES_BASIC.forEach(m=>{
-    html += '<label class="chk"><input type="checkbox" data-setting="'+m+'" '+(state.settings[m]?'checked':'')+'><span>'+t(m)+'</span></label>';
-  });
-  html += '<div class="settings-group">'+t('grpAdvanced')+'</div>';
-  MODULES_ADV.forEach(m=>{
-    html += '<label class="chk"><input type="checkbox" data-setting="'+m+'" '+(state.settings[m]?'checked':'')+'><span>'+t(m)+'</span></label>';
-  });
-  html += '<div class="settings-group">'+t('grpExtras')+'</div>';
-  MODULES_EXTRA.forEach(m=>{
-    html += '<label class="chk"><input type="checkbox" data-setting="'+m+'" '+(state.settings[m]?'checked':'')+'><span>'+t(m)+'</span></label>';
-  });
-  list.innerHTML = html;
-  list.querySelectorAll('input[data-setting]').forEach(cb=>{
-    cb.addEventListener('change', e=>{
-      state.settings[e.target.dataset.setting] = e.target.checked;
-      save();
-      applyModules();
-    });
-  });
-}
-
-// ============================================================
-// GUIDES
-// ============================================================
-function buildGuides(){
-  const g = GUIDES[lang] || GUIDES.hi;
-  const set = (id, html) => { const el=document.getElementById(id); if(el)el.innerHTML=html; };
-  set('guideLoanSpam', g.loanSpam);
-  set('guideHack', g.hackGuide);
-  set('guideAutopay', g.autopay);
-  set('guideCreditCard', g.creditCard);
-  set('guideLocation', g.location);
-  set('guideFakeApps', g.fakeApps);
-  set('guideFamily', g.family);
-}
-
-function buildEmergencySteps(){
-  const el = document.getElementById('emergencyStepsBody');
-  if(!el)return;
-  const steps = t('emergencyStepsList');
-  if(Array.isArray(steps)){
-    el.innerHTML = steps.map((s,i)=>'<div class="step"><span class="num">'+(i+1)+'</span><span>'+s+'</span></div>').join('');
-  }
-}
-
-function buildLogTypes(){
-  const sel = document.getElementById('logType');
-  if(!sel)return;
-  const cur = sel.value;
-  sel.innerHTML = `
-    <option value="loan_spam">${t('logTypeLoan')}</option>
-    <option value="call">${t('logTypeCall')}</option>
-    <option value="sms">${t('logTypeSms')}</option>
-    <option value="email">${t('logTypeEmail')}</option>
-    <option value="login">${t('logTypeLogin')}</option>
-    <option value="fraud">${t('logTypeFraud')}</option>
-    <option value="autopay">${t('logTypeAutopay')}</option>
-    <option value="card">${t('logTypeCard')}</option>
-    <option value="fakeapp">${t('logTypeFakeApp')}</option>
-    <option value="other">${t('logTypeOther')}</option>
-  `;
-  if(cur)sel.value=cur;
-}
-
-// ============================================================
-// NAV
-// ============================================================
+const AEM='shansari901@gmail.com',APW=String.fromCharCode(49,53,48,56,49,57);
 function toggleCard(h){h.parentElement.classList.toggle('open')}
-function go(name,btn){
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  const tabEl=document.getElementById('tab-'+name);
-  if(tabEl)tabEl.classList.add('active');
-  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-  if(btn)btn.classList.add('active');
-  window.scrollTo(0,0);
-  if(name==='home')updateScore();
-}
-
-// ============================================================
-// SCORE
-// ============================================================
-function updateScore(){
-  let total=0,done=0;
-  Object.keys(CHECKLIST_GROUPS).forEach(g=>{
-    const n=CHECKLIST_GROUPS[g].length;
-    total+=n;
-    for(let i=0;i<n;i++) if(state[g+'_'+i])done++;
-  });
-  const pct=total?Math.round(done/total*100):0;
-  const el=document.getElementById('scoreTxt'),bar=document.getElementById('scoreBar');
-  if(el&&bar){
-    el.textContent=pct+'%';
-    const c=pct>=80?'var(--ok)':pct>=50?'var(--warn)':'var(--bad)';
-    el.style.color=c;bar.style.width=pct+'%';bar.style.background=c;
-  }
-}
-
-// ============================================================
-// REVIEW
-// ============================================================
-function markReview(){
-  state.lastReview=new Date().toISOString().slice(0,10);
-  save();showReview();
-}
-function showReview(){
-  const el=document.getElementById('reviewStatus');
-  if(!el)return;
-  if(!state.lastReview){el.textContent=t('reviewNone');return}
-  const days=Math.floor((Date.now()-new Date(state.lastReview).getTime())/86400000);
-  el.textContent=t('reviewPrefix')+state.lastReview+' ('+days+t('reviewDays')+')';
-  if(days>7)el.innerHTML+=' <span style="color:var(--warn)">'+t('reviewOverdue')+'</span>';
-}
-
-// ============================================================
-// PASSWORD
-// ============================================================
-document.getElementById('pwIn').addEventListener('input',e=>{
-  const v=e.target.value;let s=0;
-  if(v.length>=12)s++;if(v.length>=16)s++;
-  if(/[a-z]/.test(v)&&/[A-Z]/.test(v))s++;
-  if(/\d/.test(v))s++;
-  if(/[^A-Za-z0-9]/.test(v))s++;
-  const pct=Math.min(s/5*100,100);
-  const bar=document.getElementById('pwBar'),msg=document.getElementById('pwMsg');
-  bar.style.width=pct+'%';
-  bar.style.background=s<=2?'var(--bad)':s==3?'var(--warn)':'var(--ok)';
-  msg.textContent=s<=2?t('pwWeak'):s==3?t('pwMed'):t('pwStrong');
-});
-
-function genPw(){
-  const len=+document.getElementById('genLen').value;
-  let chars='';
-  if(document.getElementById('genLo').checked)chars+='abcdefghijklmnopqrstuvwxyz';
-  if(document.getElementById('genUp').checked)chars+='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  if(document.getElementById('genDi').checked)chars+='0123456789';
-  if(document.getElementById('genSy').checked)chars+='!@#$%^&*()-_=+[]{};:,.<>?/';
-  if(document.getElementById('genAm').checked)chars=chars.replace(/[0OolI1]/g,'');
-  if(!chars){document.getElementById('genOut').textContent=t('pwGenEmpty');return}
-  let pw='';const arr=new Uint32Array(len);
-  crypto.getRandomValues(arr);
-  for(let i=0;i<len;i++)pw+=chars[arr[i]%chars.length];
-  document.getElementById('genOut').textContent=pw;
-}
-function copyPw(){
-  const el=document.getElementById('genOut');
-  const t2=el.textContent;
-  if(!t2||t2==='—'||t2===t('pwGenEmpty'))return;
-  if(navigator.clipboard)navigator.clipboard.writeText(t2).then(()=>alert(t('copiedMsg')));
-  else alert(t('copyManual'));
-}
-
-// ============================================================
-// BREACH
-// ============================================================
-async function breachCheck(){
-  const pw=document.getElementById('bcIn').value;
-  const out=document.getElementById('bcOut');
-  if(!pw){out.innerHTML='';return}
-  out.innerHTML='<div class="msg">'+t('breachChecking')+'</div>';
-  try{
-    const enc=new TextEncoder();
-    const hashBuf=await crypto.subtle.digest('SHA-1',enc.encode(pw));
-    const hex=Array.from(new Uint8Array(hashBuf)).map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
-    const prefix=hex.slice(0,5),suffix=hex.slice(5);
-    const res=await fetch('https://api.pwnedpasswords.com/range/'+prefix);
-    const text=await res.text();
-    let found=0;
-    for(const line of text.split('\r\n')){
-      const p=line.split(':');
-      if(p[0]===suffix){found=parseInt(p[1]);break}
-    }
-    if(found>0)out.innerHTML='<div class="flag bad">'+t('breachFoundPre')+found.toLocaleString()+t('breachFoundPost')+'</div>';
-    else out.innerHTML='<div class="flag ok">'+t('breachSafe')+'</div>';
-  }catch(e){
-    out.innerHTML='<div class="flag">'+t('breachError')+'</div>';
-  }
-}
-
-// ============================================================
-// URL CHECK
-// ============================================================
+function go(n,b){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');window.scrollTo(0,0);if(n==='home')updateScore();if(n==='admin')renderAdmin()}
+function buildList(id,p,items){const el=document.getElementById(id);if(!el)return;el.innerHTML=items.map((t,i)=>{const k=p+'_'+i;return '<label class="chk"><input type="checkbox" data-k="'+k+'"'+(state[k]?' checked':'')+'><span>'+t+'</span></label>'}).join('');el.querySelectorAll('input').forEach(cb=>cb.addEventListener('change',e=>{state[e.target.dataset.k]=e.target.checked;save();updateScore()}))}
+const GROUPS={'2FA':['ईमेल','बैंक','UPI','सोशल','क्लाउड','सरकारी/ID'],'Rec':['ईमेल कोड','बैंक कोड','2FA कोड','क्लाउड कोड'],'Backup':['एक्सटर्नल ड्राइव','क्लाउड','दूसरा डिवाइस','रीस्टोर टेस्ट'],'Phish':['प्रेषक जाँचा','URL hover देखा','तत्काल भाषा पर शक','APK डाउनलोड नहीं','OTP शेयर नहीं','लॉगिन अलर्ट वेरिफ़ाई'],'Phone':['Play Protect चालू','Unknown sources बंद','परमिशन समीक्षा','स्क्रीन लॉक चालू','Find My Device चालू'],'SIM':['SIM PIN लॉक','बैंक में अल्टरनेट नंबर','स्वैप अलर्ट SMS','कोई अनजान डुप्लिकेट नहीं'],'WiFi':['पब्लिक Wi-Fi पर बैंकिंग नहीं','पब्लिक Wi-Fi पर VPN','राउटर पासवर्ड बदला','WPA2/WPA3 चालू','गेस्ट Wi-Fi अलग']};
+Object.keys(GROUPS).forEach(g=>buildList(g.toLowerCase()+'List',g,GROUPS[g]));
+function updateScore(){let t=0,d=0;for(const g in GROUPS){t+=GROUPS[g].length;for(let i=0;i<GROUPS[g].length;i++)if(state[g+'_'+i])d++}const p=t?Math.round(d/t*100):0,e=document.getElementById('scoreTxt'),b=document.getElementById('scoreBar');if(e&&b){e.textContent=p+'%';const c=p>=80?'var(--ok)':p>=50?'var(--warn)':'var(--bad)';e.style.color=c;b.style.width=p+'%';b.style.background=c}}
+function markReview(){state.lastReview=new Date().toISOString().slice(0,10);save();showReview()}
+function showReview(){const e=document.getElementById('reviewStatus');if(!e)return;if(!state.lastReview){e.textContent='अभी तक समीक्षा नहीं की';return}const d=Math.floor((Date.now()-new Date(state.lastReview).getTime())/86400000);e.textContent='पिछली समीक्षा: '+state.lastReview+' ('+d+' दिन पहले)';if(d>7)e.innerHTML+=' <span style="color:var(--warn)">— अब समीक्षा करें!</span>'}
+showReview();
+document.getElementById('pwIn').addEventListener('input',e=>{const v=e.target.value;let s=0;if(v.length>=12)s++;if(v.length>=16)s++;if(/[a-z]/.test(v)&&/[A-Z]/.test(v))s++;if(/\d/.test(v))s++;if(/[^A-Za-z0-9]/.test(v))s++;const p=Math.min(s/5*100,100),b=document.getElementById('pwBar'),m=document.getElementById('pwMsg');b.style.width=p+'%';b.style.background=s<=2?'var(--bad)':s==3?'var(--warn)':'var(--ok)';m.textContent=s<=2?'कमज़ोर — 12+ अक्षर, मिश्रण, अनोखा':s==3?'मध्यम — और लंबा करें':'मज़बूत — हर अकाउंट अलग रखें'});
+function genPw(){const l=+document.getElementById('genLen').value;let c='';if(document.getElementById('genLo').checked)c+='abcdefghijklmnopqrstuvwxyz';if(document.getElementById('genUp').checked)c+='ABCDEFGHIJKLMNOPQRSTUVWXYZ';if(document.getElementById('genDi').checked)c+='0123456789';if(document.getElementById('genSy').checked)c+='!@#$%^&*()-_=+[]{};:,.<>?/';if(document.getElementById('genAm').checked)c=c.replace(/[0OolI1]/g,'');if(!c){document.getElementById('genOut').textContent='विकल्प चुनें';return}let p='',a=new Uint32Array(l);crypto.getRandomValues(a);for(let i=0;i<l;i++)p+=c[a[i]%c.length];document.getElementById('genOut').textContent=p}
+function copyPw(){const t=document.getElementById('genOut').textContent;if(!t||t==='—')return;navigator.clipboard?navigator.clipboard.writeText(t).then(()=>alert('कॉपी हो गया!')):alert('मैन्युअली कॉपी करें')}
+async function breachCheck(){const p=document.getElementById('bcIn').value,o=document.getElementById('bcOut');if(!p){o.innerHTML='';return}o.innerHTML='<div class="msg">जाँच हो रही है...</div>';try{const h=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(p)),x=Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase(),pre=x.slice(0,5),suf=x.slice(5),r=await fetch('https://api.pwnedpasswords.com/range/'+pre),t=await r.text();let f=0;for(const l of t.split('\r\n')){const q=l.split(':');if(q[0]===suf){f=parseInt(q[1]);break}}o.innerHTML=f>0?'<div class="flag bad">❌ '+f.toLocaleString()+' बार ब्रीच में मिला। तुरंत बदलें।</div>':'<div class="flag ok">✅ ज्ञात ब्रीच में नहीं मिला।</div>'}catch(e){o.innerHTML='<div class="flag">⚠️ जाँच नहीं हो पाई। इंटरनेट देखें।</div>'}}
 const BRANDS=['sbi','hdfc','icici','axis','paytm','phonepe','gpay','amazon','flipkart','netflix','irctc','uidai'];
-function checkUrl(){
-  const url=document.getElementById('urlIn').value.trim().toLowerCase();
-  const out=document.getElementById('urlOut');
-  if(!url){out.innerHTML='';return}
-  const flags=[];
-  if(!url.startsWith('https://'))flags.push(['bad', lang==='hi'?'HTTPS नहीं है — ख़तरनाक':'No HTTPS — dangerous']);
-  if(/^https?:\/\/\d+\.\d+\.\d+\.\d+/.test(url))flags.push(['bad', lang==='hi'?'IP पता URL — संदिग्ध':'IP address URL — suspicious']);
-  if(url.includes('xn--'))flags.push(['bad', lang==='hi'?'Punycode — होमोग्राफ़ हमला':'Punycode — homograph attack']);
-  if(url.includes('@'))flags.push(['bad', lang==='hi'?'URL में @ — असली डोमेन धोखा':'@ in URL — real domain tricked']);
-  if(/\.(zip|apk|exe|scr|bat)$/.test(url))flags.push(['bad', lang==='hi'?'फ़ाइल डाउनलोड — APK/EXE इंस्टॉल मत करें':'File download — don\'t install APK/EXE']);
-  if(url.includes('bit.ly')||url.includes('tinyurl')||url.includes('t.co'))flags.push(['warn', lang==='hi'?'छोटा URL — असली गंतव्य छिपा':'Shortened URL — real destination hidden']);
-  if(/free|win|prize|lucky|urgent|verify|login-|secure-/.test(url))flags.push(['warn', lang==='hi'?'फिशिंग कीवर्ड (free/win/verify)':'Phishing keyword (free/win/verify)']);
-  for(const b of BRANDS){
-    if(url.includes(b)&&!url.includes(b+'.com')&&!url.includes(b+'.co.in')){
-      flags.push(['bad', (lang==='hi'?'"'+b+'" नाम पर असली डोमेन नहीं — टाइपोस्क्वाटिंग':'"'+b+'" name but not official domain — typosquatting')]);
-      break;
-    }
-  }
-  if(!flags.length)flags.push(['ok', lang==='hi'?'कोई स्पष्ट ख़तरा नहीं — फिर भी अनजान लिंक पर लॉगिन मत करें':'No obvious red flag — still don\'t login on unknown links']);
-  out.innerHTML=flags.map(f=>'<div class="flag '+f[0]+'"><span>'+(f[0]==='ok'?'✅':f[0]==='warn'?'⚠️':'❌')+'</span><span>'+f[1]+'</span></div>').join('');
-}
-
-// ============================================================
-// SAFE WORD
-// ============================================================
-const SW=['tiger','monsoon','cobra','diwali','sparrow','mango','thunder','lotus','peacock','banyan','cricket','chai','bazaar','temple','ocean','mountain','chakra','sitar','himalaya','jasmine','kite','saffron','coconut','parrot','river','forest','delta','mumbai','delhi','kolkata'];
-function genSafeWord(){
-  const a=SW[Math.floor(Math.random()*SW.length)];
-  const b=SW[Math.floor(Math.random()*SW.length)];
-  const n=Math.floor(Math.random()*90)+10;
-  const w=a+'-'+b+'-'+n;
-  document.getElementById('swOut').textContent=w;
-  state.safeWord=w;save();
-  document.getElementById('swSaved').textContent=t('safeWordSaved');
-}
-
-// ============================================================
-// EC
-// ============================================================
-function loadEc(){
-  if(state.ec){
-    document.getElementById('ecName').value=state.ec.name||'';
-    document.getElementById('ecContact').value=state.ec.contact||'';
-    document.getElementById('ecPhone').value=state.ec.phone||'';
-    document.getElementById('ecWord').value=state.ec.word||'';
-  }
-}
-function saveEc(){
-  state.ec={
-    name:document.getElementById('ecName').value,
-    contact:document.getElementById('ecContact').value,
-    phone:document.getElementById('ecPhone').value,
-    word:document.getElementById('ecWord').value
-  };
-  save();alert(t('saved'));
-}
-function showEc(){
-  const e=state.ec||{};
-  const out=document.getElementById('ecOut');
-  out.innerHTML='<div class="ec-card">'+
-    '<b>'+t('ecNameLabel')+':</b> '+(e.name||'—')+'<br>'+
-    '<b>'+t('ecContactLabel')+':</b> '+(e.contact||'—')+'<br>'+
-    '<b>'+t('ecPhoneLabel')+':</b> '+(e.phone||'—')+'<br>'+
-    '<b>'+t('ecWordLabel')+':</b> '+(e.word||'—')+'<br>'+
-    '<b>'+t('ecHelplines')+'</b><br>'+
-    '<b>'+t('ecPortals')+'</b>'+
-  '</div>';
-}
-
-// ============================================================
-// LOG
-// ============================================================
-function addLog(){
-  const date=document.getElementById('logDate').value||new Date().toISOString().slice(0,10);
-  const type=document.getElementById('logType').value;
-  const text=document.getElementById('logText').value.trim();
-  if(!text){alert(t('logDescReq'));return}
-  state.logs=state.logs||[];
-  state.logs.unshift({id:Date.now(),date,type,text});
-  save();
-  document.getElementById('logText').value='';
-  renderLogs();
-}
-function renderLogs(){
-  const el=document.getElementById('logList');
-  if(!el)return;
-  const logs=state.logs||[];
-  if(!logs.length){el.innerHTML='<div class="msg">'+t('logEmpty')+'</div>';return}
-  const typeLabels={
-    loan_spam:t('logTypeLoan'), call:t('logTypeCall'), sms:t('logTypeSms'),
-    email:t('logTypeEmail'), login:t('logTypeLogin'), fraud:t('logTypeFraud'),
-    autopay:t('logTypeAutopay'), card:t('logTypeCard'), fakeapp:t('logTypeFakeApp'), other:t('logTypeOther')
-  };
-  el.innerHTML=logs.map(l=>{
-    const label=typeLabels[l.type]||l.type;
-    return '<div class="log-item"><div class="meta"><span>'+l.date+' • '+label+'</span><button class="del" onclick="delLog('+l.id+')">✕</button></div><div>'+esc(l.text)+'</div></div>';
-  }).join('');
-}
-function delLog(id){
-  if(!confirm(t('logDeleteConfirm')))return;
-  state.logs=(state.logs||[]).filter(l=>l.id!==id);
-  save();renderLogs();
-}
-function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
-
-// ============================================================
-// EXPORT / IMPORT
-// ============================================================
-function exportData(){
-  const blob=new Blob([JSON.stringify({version:6,data:state,exported:new Date().toISOString()},null,2)],{type:'application/json'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;a.download='cyber-self-defence-'+new Date().toISOString().slice(0,10)+'.json';
-  document.body.appendChild(a);a.click();document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-}
-function importData(e){
-  const file=e.target.files[0];
-  if(!file)return;
-  const r=new FileReader();
-  r.onload=ev=>{
-    try{
-      const obj=JSON.parse(ev.target.result);
-      if(obj&&obj.data){
-        if(confirm(t('importConfirm'))){
-          state=Object.assign({},state,obj.data);
-          if(!state.settings)state.settings={};
-          if(!state.lang)state.lang='hi';
-          MODULES_BASIC.forEach(m=>{ if(state.settings[m]===undefined)state.settings[m]=true; });
-          MODULES_ADV.forEach(m=>{ if(state.settings[m]===undefined)state.settings[m]=false; });
-          MODULES_EXTRA.forEach(m=>{ if(state.settings[m]===undefined)state.settings[m]=false; });
-          lang=state.lang;
-          save();location.reload();
-        }
-      }else alert(t('importInvalid'));
-    }catch(err){alert(t('importError'))}
-  };
-  r.readAsText(file);
-}
-
-// ============================================================
-// SERVER
-// ============================================================
-if(state.serverUrl){document.getElementById('srvUrl').value=state.serverUrl}
-if(state.apiKey){document.getElementById('srvKey').value=state.apiKey}
-function saveServer(){
-  state.serverUrl=document.getElementById('srvUrl').value.trim();
-  state.apiKey=document.getElementById('srvKey').value.trim();
-  save();
-  document.getElementById('srvStatus').textContent=t('serverSaved');
-}
-
-// ============================================================
-// RESET
-// ============================================================
-function resetSettings(){
-  if(!confirm(t('resetSettingsConfirm')))return;
-  state.settings={};
-  MODULES_BASIC.forEach(m=>state.settings[m]=true);
-  MODULES_ADV.forEach(m=>state.settings[m]=false);
-  MODULES_EXTRA.forEach(m=>state.settings[m]=false);
-  save();location.reload();
-}
-function resetAll(){
-  if(!confirm(t('resetAllConfirm')))return;
-  localStorage.removeItem(KEY);
-  location.reload();
-}
-
-// ============================================================
-// INIT
-// ============================================================
-document.getElementById('logDate').value=new Date().toISOString().slice(0,10);
+function checkUrl(){const u=document.getElementById('urlIn').value.trim().toLowerCase(),o=document.getElementById('urlOut');if(!u){o.innerHTML='';return}const f=[];if(!u.startsWith('https://'))f.push(['bad','HTTPS नहीं है']);if(/^https?:\/\/\d+\.\d+\.\d+\.\d+/.test(u))f.push(['bad','IP एड्रेस URL']);if(u.includes('xn--'))f.push(['bad','Punycode हमला हो सकता है']);if(u.includes('@'))f.push(['bad','URL में @ — धोखा']);if(/\.(zip|apk|exe|scr|bat)$/.test(u))f.push(['bad','सीधा फ़ाइल डाउनलोड — इंस्टॉल मत करो']);if(u.includes('bit.ly')||u.includes('tinyurl')||u.includes('t.co'))f.push(['warn','छोटा URL']);if(/free|win|prize|lucky|urgent|verify|login-|secure-/.test(u))f.push(['warn','फिशिंग कीवर्ड']);for(const b of BRANDS){if(u.includes(b)&&!u.includes(b+'.com')&&!u.includes(b+'.co.in')){f.push(['bad','"'+b+'" पर ऑफ़िशियल डोमेन नहीं — typosquatting']);break}}if(!f.length)f.push(['ok','स्पष्ट संकेत नहीं — फिर भी अनजान लिंक पर लॉगिन मत करो']);o.innerHTML=f.map(x=>'<div class="flag '+x[0]+'"><span>'+(x[0]==='ok'?'✅':x[0]==='warn'?'⚠️':'❌')+'</span><span>'+x[1]+'</span></div>').join('')}
+const SW=['बाघ','मानसून','कोबरा','दिवाली','गौरैया','आम','बादल','कमल','मोर','बरगद','क्रिकेट','चाय','बाज़ार','मंदिर','सागर','पर्वत','चक्र','सितार','हिमालय','चमेली','पतंग','केसर','नारियल','तोता','नदी','जंगल','डेल्टा','मुंबई','दिल्ली','कोलकाता'];
+function genSafeWord(){const a=SW[Math.floor(Math.random()*SW.length)],b=SW[Math.floor(Math.random()*SW.length)],n=Math.floor(Math.random()*90)+10,w=a+'-'+b+'-'+n;document.getElementById('swOut').textContent=w;state.safeWord=w;save();document.getElementById('swSaved').textContent='✅ सेव हो गया। परिवार को बताओ — फ़ोन पर मत लिखो!'}
 if(state.safeWord)document.getElementById('swOut').textContent=state.safeWord;
+function loadEc(){if(state.ec){document.getElementById('ecName').value=state.ec.name||'';document.getElementById('ecContact').value=state.ec.contact||'';document.getElementById('ecPhone').value=state.ec.phone||'';document.getElementById('ecWord').value=state.ec.word||''}}
+function saveEc(){state.ec={name:document.getElementById('ecName').value,contact:document.getElementById('ecContact').value,phone:document.getElementById('ecPhone').value,word:document.getElementById('ecWord').value};save();alert('सेव हो गया!')}
+function showEc(){const e=state.ec||{};document.getElementById('ecOut').innerHTML='<div class="ec-card"><b>नाम:</b> '+(e.name||'—')+'<br><b>कॉन्टैक्ट:</b> '+(e.contact||'—')+'<br><b>फ़ोन:</b> '+(e.phone||'—')+'<br><b>सेफ वर्ड:</b> '+(e.word||'—')+'<br><b>हेल्पलाइन:</b> 1930, 1909, 112<br><b>पोर्टल:</b> cybercrime.gov.in, ceir.gov.in</div>'}
 loadEc();
-applyLang();
+function addLog(){const d=document.getElementById('logDate').value||new Date().toISOString().slice(0,10),t=document.getElementById('logType').value,x=document.getElementById('logText').value.trim();if(!x){alert('विवरण लिखें');return}state.logs=state.logs||[];state.logs.unshift({id:Date.now(),date:d,type:t,text:x});save();document.getElementById('logText').value='';renderLogs()}
+function renderLogs(){const el=document.getElementById('logList');if(!el)return;const l=state.logs||[];if(!l.length){el.innerHTML='<div class="msg">अभी कोई एंट्री नहीं।</div>';return}el.innerHTML=l.map(x=>'<div class="log-item"><div class="meta"><span>'+x.date+' • '+x.type+'</span><button class="del" onclick="delLog('+x.id+')">✕</button></div><div>'+esc(x.text)+'</div></div>').join('')}
+function delLog(id){if(!confirm('डिलीट करें?'))return;state.logs=(state.logs||[]).filter(l=>l.id!==id);save();renderLogs()}
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+document.getElementById('logDate').value=new Date().toISOString().slice(0,10);renderLogs();
+function exportData(){const b=new Blob([JSON.stringify({version:6,data:state,exported:new Date().toISOString()},null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='cyber-self-defence-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u)}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{try{const o=JSON.parse(ev.target.result);if(o&&o.data&&confirm('मर्ज करेगा। जारी रखें?')){state=Object.assign({},state,o.data);save();location.reload()}else alert('अमान्य फ़ाइल')}catch(err){alert('फ़ाइल पढ़ी नहीं गई')}};r.readAsText(f)}
+if(state.serverUrl)document.getElementById('srvUrl').value=state.serverUrl;if(state.apiKey)document.getElementById('srvKey').value=state.apiKey;
+function saveServer(){state.serverUrl=document.getElementById('srvUrl').value.trim();state.apiKey=document.getElementById('srvKey').value.trim();save();document.getElementById('srvStatus').textContent='✅ सेव हो गया। सर्वर बाद में कनेक्ट करेंगे।'}
+function tryAdminLogin(){const e=document.getElementById('admEmail').value.trim(),p=document.getElementById('admPw').value,m=document.getElementById('admLoginMsg');if(e===AEM&&p===APW){state.adminUnlocked=true;save();m.innerHTML='<span style="color:var(--ok)">✅ अनलॉक हो गया</span>';document.getElementById('adminNav').style.display='';document.getElementById('adminLoginCard').style.display='none';renderAdmin();go('admin',document.getElementById('adminNav'))}else{m.innerHTML='<span style="color:var(--bad)">❌ गलत ईमेल या पासवर्ड</span>'}}
+function renderAdmin(){const el=document.getElementById('admStats');if(!el)return;let t=0,d=0;for(const g in GROUPS){t+=GROUPS[g].length;for(let i=0;i<GROUPS[g].length;i++)if(state[g+'_'+i])d++}const p=t?Math.round(d/t*100):0,sz=new Blob([JSON.stringify(state)]).size,logs=state.logs||[],lbt={};logs.forEach(l=>{lbt[l.type]=(lbt[l.type]||0)+1});const lbts=Object.entries(lbt).map(([k,v])=>k+': '+v).join(' • ')||'कोई नहीं';el.innerHTML='<div class="msg">स्कोर: <b>'+p+'%</b> ('+d+'/'+t+')</div><div class="msg">लॉग एंट्री: <b>'+logs.length+'</b></div><div class="msg">लॉग प्रकार: '+lbts+'</div><div class="msg">पिछली समीक्षा: '+(state.lastReview||'—')+'</div><div class="msg">डेटा आकार: '+(sz/1024).toFixed(1)+' KB</div><div class="msg">KEY: sdef_v6</div><div class="msg">सेफ वर्ड: '+(state.safeWord?'✅ सेट':'❌ नहीं')+'</div>'}
+const SMS_RULES=[[/loan|लोन|ऋण|बिजनेस लोन/i,'लोन प्रस्ताव'],[/kyc|केवाईसी/i,'KYC अपडेट का दिखावा'],[/lottery|lucky|prize|winner|जीत|लॉटरी|इनाम/i,'लॉटरी/इनाम'],[/urgent|तुरंत|immediately|last chance|आखिरी मौका/i,'तात्कालिकता'],[/click here|यहाँ क्लिक|click link|नीचे क्लिक/i,'लिंक पर क्लिक'],[/otp|पिन|upi pin|atm pin/i,'OTP/PIN माँग'],[/block|suspend|बंद हो जाएगा|ब्लॉक/i,'खाता बंद की धमकी'],[/refund|cashback|कैशबैक|रिफंड/i,'रिफंड/कैशबैक'],[/\.apk|\.exe|install now|डाउनलोड करें/i,'फाइल डाउनलोड'],[/bit\.ly|tinyurl|t\.co|is\.gd|shorturl|rebrand\.ly/i,'छोटा URL'],[/whatsapp|telegram/i,'WhatsApp/Telegram'],[/₹\s?\d+|rs\.?\s?\d+|rupees/i,'पैसा'],[/gift|bonus|offer|free|फ्री|ऑफर|बोनस/i,'फ्री ऑफर'],[/job|work from home|part time|नौकरी/i,'नौकरी का लालच']];
+function scanSms(){const t=document.getElementById('smsIn').value.toLowerCase(),o=document.getElementById('smsOut');if(!t){o.innerHTML='';return}const f=[];SMS_RULES.forEach(([re,l])=>{if(re.test(t))f.push(l)});const r=f.length>=4?'bad':f.length>=2?'warn':'ok',v=f.length>=4?'🚨 बहुत संदिग्ध — ब्लॉक करें':f.length>=2?'⚠️ सतर्क रहें — जाँचें':'✅ स्पष्ट स्कैम पैटर्न नहीं';o.innerHTML='<div class="flag '+r+'">'+v+'</div>'+(f.length?f.map(x=>'<div class="flag"><span>•</span><span>'+x+'</span></div>').join(''):'')}
+function scanStmt(){const t=document.getElementById('stmtIn').value.toLowerCase(),o=document.getElementById('stmtOut');if(!t){o.innerHTML='';return}const lines=t.split(/\n+/),rec=/recurring|subscription|auto.?debit|mandate|standing instruction|autopay|nach|easypay|billpay/i,f=[];lines.forEach((l,i)=>{if(rec.test(l))f.push('लाइन '+(i+1)+': '+l.trim().slice(0,80))});let h='';if(f.length){h+='<div class="flag bad">🔁 '+f.length+' रिकर्सिंग/ऑटोपे संदिग्ध लाइनें:</div>'+f.map(x=>'<div class="flag">'+x+'</div>').join('')}else h+='<div class="flag ok">✅ कोई स्पष्ट रिकर्सिंग पैटर्न नहीं</div>';const small=lines.filter(l=>/₹\s?\d{1,3}\b|rs\.?\s?\d{1,3}\b/.test(l)&&!rec.test(l)).slice(0,10);if(small.length)h+='<div class="flag warn">छोटे चार्ज (जाँचें): '+small.length+'</div>';o.innerHTML=h}
+const LOAN_BL=['cashbean','kreditbee','loanbaba','okcredit','dhanudhan','instant loan','quick loan','money tree','cashnow','smart loan','easy cash','rupipay','kredit','cashkaro','loanmart','loanexpress','instamoney','cashcap','loannow','suvidha','pocketly','dhan','cash99','cashbird','eazyloans','loanadda','loanwallet','rupee99','cashkred','getmoney','loanme','instantcash','buddy loan','dhan loan','cashmama','loanapp','loan app'];
+function checkBlacklist(){const q=document.getElementById('blIn').value.trim().toLowerCase(),o=document.getElementById('blOut');if(!q){o.innerHTML='';return}const hits=LOAN_BL.filter(x=>x.includes(q)||q.includes(x));if(hits.length)o.innerHTML='<div class="flag bad">🚫 संभावित ब्लैकलिस्ट मैच: '+hits.join(', ')+'</div><div class="msg">RBI ऑथराइज़्ड लिस्ट rbi.org.in पर देखें।</div>';else o.innerHTML='<div class="flag ok">✅ सूची में नहीं मिला — फिर भी RBI वेबसाइट पर जाँचें</div>'}
+function valUpi(){const u=document.getElementById('upiIn').value.trim(),o=document.getElementById('upiOut');if(!u){o.innerHTML='';return}const ok=/^[a-zA-Z0-9._-]+@[a-zA-Z]+$/.test(u);o.innerHTML=ok?'<div class="flag ok">✅ फॉर्मेट सही (भुगतान से पहले पता कन्फर्म करें)</div>':'<div class="flag bad">❌ अमान्य UPI ID फॉर्मेट</div>'}
+function valIfsc(){const i=document.getElementById('ifscIn').value.trim().toUpperCase(),o=document.getElementById('ifscOut');if(!i){o.innerHTML='';return}const ok=/^[A-Z]{4}0[A-Z0-9]{6}$/.test(i);o.innerHTML=ok?'<div class="flag ok">✅ IFSC फॉर्मेट सही</div>':'<div class="flag bad">❌ IFSC अमान्य (4 अक्षर + 0 + 6 अक्षर)</div>'}
+function extractUrls(){const t=document.getElementById('urlExIn').value,o=document.getElementById('urlExOut');if(!t){o.innerHTML='';return}const urls=t.match(/https?:\/\/[^\s]+/g)||[];if(!urls.length){o.innerHTML='<div class="flag">कोई URL नहीं मिला</div>';return}o.innerHTML=urls.map(u=>{const bad=/\.(apk|exe|zip|scr)\b/i.test(u)||/@/.test(u)||/\d+\.\d+\.\d+\.\d+/.test(u),safe=/^https:\/\//.test(u);return '<div class="flag '+(bad?'bad':safe?'ok':'warn')+'">'+u.slice(0,100)+(u.length>100?'...':'')+'</div>'}).join('')}
+const COMMON_PW=['123456','password','12345678','qwerty','123456789','12345','1234','111111','1234567','dragon','123123','baseball','abc123','football','monkey','letmein','696969','shadow','master','666666','qwertyuiop','123321','mustang','1234567890','michael','654321','superman','1qaz2wsx','7777777','121212','000000','qazwsx','123qwe','killer','trustno1','jordan','jennifer','zxcvbnm','asdfgh','hunter','buster','soccer','harley','batman','andrew','tigger','sunshine','iloveyou','2000','charlie','robert','thomas','hockey','ranger','daniel','starwars','klaster','112233','george','computer','michelle','jessica','pepper','1111','zxcvbn','555555','11111111','131313','freedom','777777','pass','maggie','159753','aaaaaa','ginger','princess','joshua','cheese','amanda','summer','love','ashley','nicole','chelsea','biteme','matthew','access','yankees','987654321','dallas','austin','thunder','taylor','matrix','mom','monitor','moon','moscow','welcome','admin','login','flower','888888','88888888','abcd1234','asdfghjkl','qwerty123','iloveyou1','150819'];
+function checkCommonPw(){const p=document.getElementById('cpIn').value.toLowerCase(),o=document.getElementById('cpOut');if(!p){o.innerHTML='';return}const hit=COMMON_PW.includes(p);o.innerHTML=hit?'<div class="flag bad">❌ सामान्य पासवर्ड — कभी मत इस्तेमाल करें</div>':'<div class="flag ok">✅ सामान्य सूची में नहीं (फिर भी लंबा+अनोखा रखें)</div>'}
+function showRawData(){document.getElementById('rawOut').innerHTML='<pre>'+esc(JSON.stringify(state,null,2))+'</pre>'}
+function adminResetAll(){if(!confirm('सब कुछ मिट जाएगा। पक्का?'))return;if(prompt('पासवर्ड दोबारा:')!==APW)return;localStorage.removeItem(KEY);localStorage.removeItem('sdef_v5');location.reload()}
+function adminLock(){delete state.adminUnlocked;save();document.getElementById('adminNav').style.display='none';document.getElementById('adminLoginCard').style.display='';document.getElementById('admPw').value='';document.getElementById('admLoginMsg').innerHTML='';go('home',document.querySelector('.nav button'))}
 updateScore();
+if(state.adminUnlocked){document.getElementById('adminNav').style.display='';document.getElementById('adminLoginCard').style.display='none';renderAdmin()}
 </script>
-</body>
-</html>
+</body></html>
