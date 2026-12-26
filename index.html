@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0f172a">
+<title>Cyber Self-Defence</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--text:#e2e8f0;--muted:#94a3b8;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--accent:#38bdf8;--border:#334155}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding-bottom:76px;min-height:100vh}
+header{padding:14px;text-align:center;border-bottom:1px solid var(--border);background:var(--card);position:sticky;top:0;z-index:10}
+header h1{font-size:1.1rem;display:flex;gap:6px;justify-content:center;align-items:center}
+main{padding:12px;max-width:640px;margin:auto}
+.tab{display:none}
+.tab.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:.98rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none}
+.card h2 .arrow{color:var(--muted);font-size:.8rem;transition:.2s}
+.card.open h2 .arrow{transform:rotate(180deg)}
+.card .body{display:none}
+.card.open .body{display:block;margin-top:10px}
+.score{font-size:48px;font-weight:900;text-align:center;margin:4px 0;color:var(--bad)}
+.bar{height:10px;background:var(--border);border-radius:99px;overflow:hidden}
+.bar>div{height:100%;width:0;background:var(--bad);transition:.3s;border-radius:99px}
+label.chk{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;font-size:.9rem;border-bottom:1px solid var(--border);cursor:pointer}
+label.chk:last-child{border-bottom:0}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);margin-top:2px;flex-shrink:0}
+input[type=text],input[type=password]{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:#0f172a;color:var(--text);font-size:16px;outline:none}
+input:focus{border-color:var(--accent)}
+button{padding:12px 16px;border:0;border-radius:10px;background:var(--accent);color:#0f172a;font-weight:700;cursor:pointer;font-size:.95rem;width:100%;font-family:inherit}
+button:active{transform:scale(.97)}
+.msg{font-size:.82rem;color:var(--muted);margin-top:6px;line-height:1.4}
+.flag{display:flex;gap:8px;padding:8px 10px;background:#0f172a;border-radius:8px;margin-top:6px;font-size:.84rem;border-left:3px solid var(--warn);line-height:1.4}
+.flag.bad{border-color:var(--bad)}
+.flag.ok{border-color:var(--ok)}
+.tip{font-size:.9rem;line-height:1.55;padding:6px 0;border-bottom:1px solid var(--border)}
+.tip:last-child{border-bottom:0}
+.nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--border);z-index:20}
+.nav button{flex:1;background:none;color:var(--muted);font-size:.65rem;font-weight:600;padding:8px 2px;border-radius:0;display:flex;flex-direction:column;align-items:center;gap:2px;width:auto}
+.nav button .ico{font-size:1.3rem;line-height:1}
+.nav button.active{color:var(--accent)}
+.lnk{display:block;padding:12px;background:#0f172a;border-radius:10px;margin:6px 0;color:var(--accent);text-decoration:none;font-size:.88rem;border:1px solid var(--border)}
+.lnk small{color:var(--muted);display:block;font-size:.72rem;margin-top:2px}
+.emg{display:flex;gap:12px;padding:14px;background:#0f172a;border-radius:12px;text-decoration:none;color:var(--text);border:1px solid var(--border);margin-bottom:8px;align-items:center}
+.emg:active{background:var(--card)}
+.emg .ico{font-size:1.6rem;flex-shrink:0}
+.emg b{display:block;font-size:.92rem}
+.emg small{color:var(--muted);font-size:.76rem}
+.center{text-align:center}
+.pw-wrap{margin-top:4px}
+@media(max-width:360px){.score{font-size:40px}header h1{font-size:1rem}}
+</style>
+</head>
+<body>
+<header><h1>🛡️ Cyber Self-Defence</h1></header>
+<main>
+
+<!-- ============ DASHBOARD ============ -->
+<section id="tab-dash" class="tab active">
+  <div class="card center">
+    <div class="msg" style="margin:0">Aapka Security Score</div>
+    <div class="score" id="scoreTxt">0%</div>
+    <div class="bar"><div id="scoreBar"></div></div>
+    <div class="msg">Tools tab me checklist complete karo</div>
+  </div>
+  <div class="card open">
+    <h2 onclick="toggleCard(this)">Aaj ke 3 zaroori kaam <span class="arrow">▼</span></h2>
+    <div class="body">
+      <div class="tip">🔑 Har account ka alag strong password use karo</div>
+      <div class="tip">🔐 2FA authenticator app se on karo (SMS se better)</div>
+      <div class="tip">💾 Backup 3-2-1 rule follow karo</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="msg center" style="margin:0">📵 Sab data sirf aapke phone me save hota hai. Koi server nahi.</div>
+  </div>
+</section>
+
+<!-- ============ TOOLS ============ -->
+<section id="tab-tools" class="tab">
+  <div class="card">
+    <h2 onclick="toggleCard(this)">🔑 Password Strength Checker <span class="arrow">▼</span></h2>
+    <div class="body">
+      <input type="password" id="pwIn" placeholder="Password type karo (save nahi hota)" autocomplete="off">
+      <div class="bar" style="margin-top:10px"><div id="pwBar"></div></div>
+      <div class="msg" id="pwMsg">12+ chars, mix, unique use karo</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 onclick="toggleCard(this)">🔐 2FA Tracker <span class="arrow">▼</span></h2>
+    <div class="body" id="twofaList"></div>
+  </div>
+
+  <div class="card">
+    <h2 onclick="toggleCard(this)">💾 Backup 3-2-1 Tracker <span class="arrow">▼</span></h2>
+    <div class="body" id="backupList"></div>
+  </div>
+
+  <div class="card">
+    <h2 onclick="toggleCard(this)">🎣 Phishing Checklist <span class="arrow">▼</span></h2>
+    <div class="body" id="phishList"></div>
+  </div>
+
+  <div class="card">
+    <h2 onclick="toggleCard(this)">🔗 Link Safety Checker <span class="arrow">▼</span></h2>
+    <div class="body">
+      <input type="text" id="urlIn" placeholder="URL paste karo (offline check)" autocomplete="off">
+      <button onclick="checkUrl()" style="margin-top:8px">Check</button>
+      <div id="urlOut" style="margin-top:8px"></div>
+      <div class="msg">Ye offline pattern check hai. 100% guarantee nahi. Unknown link pe login/OTP/PIN kabhi nahi.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 onclick="toggleCard(this)">🧪 Legal Practice Labs <span class="arrow">▼</span></h2>
+    <div class="body">
+      <a class="lnk" href="https://tryhackme.com" target="_blank" rel="noopener">TryHackMe<small>Beginner-friendly rooms</small></a>
+      <a class="lnk" href="https://portswigger.net/web-security" target="_blank" rel="noopener">PortSwigger Academy<small>Web security labs</small></a>
+      <a class="lnk" href="https://overthewire.org/wargames/bandit/" target="_blank" rel="noopener">OverTheWire Bandit<small>Linux basics</small></a>
+      <div class="msg">Sirf authorized labs / apne devices par practice karo.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAMILY ============ -->
+<section id="tab-family" class="tab">
+  <div class="card open">
+    <h2 onclick="toggleCard(this)">👨‍👩‍👧 Bachchon ke liye <span class="arrow">▼</span></h2>
+    <div class="body">
+      <div class="tip">• Screen time + parental controls on karo</div>
+      <div class="tip">• Unknown game/app download mat karne do</div>
+      <div class="tip">• In-game purchase ke liye password maango</div>
+      <div class="tip">• Stranger se chat/meet ki baat karo</div>
+    </div>
+  </div>
+  <div class="card">
+    <h2 onclick="toggleCard(this)">👴 Buzurgon ke liye <span class="arrow">▼</span></h2>
+    <div class="body">
+      <div class="tip">• "Bank se hoon" phone kare to OTP/PIN kabhi mat do</div>
+      <div class="tip">• Lottery/prize call = scam</div>
+      <div class="tip">• UPI "request money" accept mat karo without verify</div>
+      <div class="tip">• Suspicious call turant cut karo, family ko batao</div>
+    </div>
+  </div>
+  <div class="card">
+    <h2 onclick="toggleCard(this)">💑 Ghar ke sabhi members <span class="arrow">▼</span></h2>
+    <div class="body">
+      <div class="tip">• Har account ka alag password + password manager</div>
+      <div class="tip">• Authenticator app se 2FA on karo</div>
+      <div class="tip">• Public Wi-Fi pe banking mat karo</div>
+      <div class="tip">• Bank SMS/email alerts on rakho</div>
+      <div class="tip">• Ek "safe word" family me rakho — call pe verify karne ke liye</div>
+    </div>
+  </div>
+  <div class="card">
+    <h2 onclick="toggleCard(this)">📱 Phone settings <span class="arrow">▼</span></h2>
+    <div class="body">
+      <div class="tip">• Play Protect on rakho</div>
+      <div class="tip">• Unknown sources se install band karo</div>
+      <div class="tip">• App permissions regular review karo</div>
+      <div class="tip">• Screen lock + biometric on rakho</div>
+      <div class="tip">• Phone find/lock feature on rakho</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EMERGENCY ============ -->
+<section id="tab-emg" class="tab">
+  <div class="card open">
+    <h2 onclick="toggleCard(this)">🚨 Fraud ho jaye to — turant steps <span class="arrow">▼</span></h2>
+    <div class="body">
+      <div class="tip"><b>1.</b> Device ko internet se disconnect karo</div>
+      <div class="tip"><b>2.</b> Clean device se email/bank password change karo</div>
+      <div class="tip"><b>3.</b> 2FA enable karo; sabhi sessions logout karo</div>
+      <div class="tip"><b>4.</b> Bank ko call karo — transaction block/freeze</div>
+      <div class="tip"><b>5.</b> Screenshots/evidence save karo</div>
+      <div class="tip"><b>6.</b> Police complaint + cybercrime portal</div>
+    </div>
+  </div>
+  <a class="emg" href="tel:1930"><span class="ico">📞</span><span><b>1930 — Cyber Fraud Helpline</b><small>Turant call karo, 24x7</small></span></a>
+  <a class="emg" href="https://cybercrime.gov.in" target="_blank" rel="noopener"><span class="ico">🌐</span><span><b>cybercrime.gov.in</b><small>Official complaint portal</small></span></a>
+  <a class="emg" href="tel:112"><span class="ico">🆘</span><span><b>112 — Emergency</b><small>Police / Emergency</small></span></a>
+  <div class="card">
+    <div class="msg">Note: Ye app sirf guidance deta hai. Bank/police ki official process follow karo. Kisi ko bhi OTP/PIN/UPI PIN mat do — koi bank phone pe nahi maangta.</div>
+  </div>
+</section>
+
+</main>
+
+<nav class="nav">
+  <button class="active" onclick="go('dash',this)"><span class="ico">🏠</span>Dashboard</button>
+  <button onclick="go('tools',this)"><span class="ico">🛠️</span>Tools</button>
+  <button onclick="go('family',this)"><span class="ico">👨‍👩‍👧</span>Family</button>
+  <button onclick="go('emg',this)"><span class="ico">🚨</span>Emergency</button>
+</nav>
+
+<script>
+const KEY='sdef_v1';
+let state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){state={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+
+function toggleCard(h){h.parentElement.classList.toggle('open')}
+
+function go(name,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  window.scrollTo(0,0);
+  if(name==='dash')updateScore();
+}
+
+function buildList(id,prefix,items){
+  const el=document.getElementById(id);
+  el.innerHTML=items.map((t,i)=>{
+    const k=prefix+'_'+i;
+    return '<label class="chk"><input type="checkbox" data-k="'+k+'"'+(state[k]?' checked':'')+'><span>'+t+'</span></label>';
+  }).join('');
+  el.querySelectorAll('input').forEach(cb=>cb.addEventListener('change',e=>{
+    state[e.target.dataset.k]=e.target.checked;
+    save();updateScore();
+  }));
+}
+
+buildList('twofaList','2FA',['Email','Bank','UPI','Social Media','Cloud Storage','Government/ID']);
+buildList('backupList','Backup',['Copy 1: External drive','Copy 2: Cloud','Copy 3: Second device/media','Restore test kiya']);
+buildList('phishList','Phish',['Sender email/domain check kiya','Link hover karke URL dekha','Urgency/panic language pe doubt kiya','Attachment/APK download nahi kiya','OTP/PIN kisi ko nahi diya','Unknown login alert verify kiya']);
+
+function updateScore(){
+  const groups={'2FA':6,'Backup':4,'Phish':6};
+  let total=0,done=0;
+  for(const g in groups){
+    for(let i=0;i<groups[g];i++){
+      total++;
+      if(state[g+'_'+i])done++;
+    }
+  }
+  const pct=total?Math.round(done/total*100):0;
+  const el=document.getElementById('scoreTxt');
+  const bar=document.getElementById('scoreBar');
+  if(el&&bar){
+    el.textContent=pct+'%';
+    const c=pct>=80?'var(--ok)':pct>=50?'var(--warn)':'var(--bad)';
+    el.style.color=c;bar.style.width=pct+'%';bar.style.background=c;
+  }
+}
+
+document.getElementById('pwIn').addEventListener('input',e=>{
+  const v=e.target.value;
+  let s=0;
+  if(v.length>=12)s++;
+  if(v.length>=16)s++;
+  if(/[a-z]/.test(v)&&/[A-Z]/.test(v))s++;
+  if(/\d/.test(v))s++;
+  if(/[^A-Za-z0-9]/.test(v))s++;
+  const pct=Math.min(s/5*100,100);
+  const bar=document.getElementById('pwBar');
+  const msg=document.getElementById('pwMsg');
+  bar.style.width=pct+'%';
+  bar.style.background=s<=2?'var(--bad)':s==3?'var(--warn)':'var(--ok)';
+  msg.textContent=s<=2?'Weak — 12+ chars, mix, unique use karo.':s==3?'Medium — aur lamba/unique banao.':'Strong-looking — har account alag rakho.';
+});
+
+const BRANDS=['sbi','hdfc','icici','axis','paytm','phonepe','gpay','amazon','flipkart','netflix','irctc','uidai'];
+function checkUrl(){
+  const url=document.getElementById('urlIn').value.trim().toLowerCase();
+  const out=document.getElementById('urlOut');
+  if(!url){out.innerHTML='';return}
+  const flags=[];
+  if(!url.startsWith('https://'))flags.push(['bad','HTTPS nahi hai — khatarnak']);
+  if(/^https?:\/\/\d+\.\d+\.\d+\.\d+/.test(url))flags.push(['bad','IP address URL — suspicious']);
+  if(url.includes('xn--'))flags.push(['bad','Punycode (xn--) — homograph attack ho sakta hai']);
+  if(url.includes('@'))flags.push(['bad','URL me @ hai — real domain dhoka de sakta hai']);
+  if(/\.(zip|apk|exe|scr|bat)$/.test(url))flags.push(['bad','Direct file download — APK/EXE install mat karo']);
+  if(url.includes('bit.ly')||url.includes('tinyurl')||url.includes('t.co'))flags.push(['warn','Shortened URL — real destination chhupa hai']);
+  if(/free|win|prize|lucky|urgent|verify|login-|secure-/.test(url))flags.push(['warn','Phishing-style keyword (free/win/verify)']);
+  for(const b of BRANDS){
+    if(url.includes(b)&&!url.includes(b+'.com')&&!url.includes(b+'.co.in')){
+      flags.push(['bad','"'+b+'" naam hai par official domain nahi — typosquatting']);
+      break;
+    }
+  }
+  if(!flags.length)flags.push(['ok','Koi obvious red flag nahi — phir bhi unknown link pe login mat karo']);
+  out.innerHTML=flags.map(f=>'<div class="flag '+f[0]+'"><span>'+(f[0]==='ok'?'✅':f[0]==='warn'?'⚠️':'❌')+'</span><span>'+f[1]+'</span></div>').join('');
+}
+
+updateScore();
+</script>
+</body>
+</html>
